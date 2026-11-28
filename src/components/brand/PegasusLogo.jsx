@@ -5,7 +5,7 @@ const LOGO_WIDTH = 103;
 const LOGO_HEIGHT = 88;
 
 /**
- * The branch logo. The old circular pegasus.jpg mark (with its
+ * The branch logo. The old circular pegasus.webp mark (with its
  * cursor-tracking parallax and hover turn) has been retired, so this is now a
  * plain image: no client state, no animation loop, no listener.
  */

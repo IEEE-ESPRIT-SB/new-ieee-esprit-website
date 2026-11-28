@@ -160,7 +160,7 @@ const Testimonials = () => {
                       height={120}
                       className="author-photo-large"
                       onError={(e) => {
-                        e.target.src = '/assets/testimonials/default-avatar.jpg';
+                        e.target.src = '/assets/testimonials/default-avatar.webp';
                       }}
                     />
                     <div className="image-glow-large"></div>

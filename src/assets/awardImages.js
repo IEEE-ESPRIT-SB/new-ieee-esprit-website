@@ -1,24 +1,24 @@
 // This file will be used to list all award images
 export function getAwardImages() {
   const awardFileNames = [
-    'IEEE Outstanding Branch Counselor and Branch Chapter Advisor Award 2022.jpg',
-    'IEEE R8 Medium Student Branch Chapter of the Year Award .jpg',
-    'IEEE Region 8 Large Student Branch Chapter of the Year 2021 Award.jpg',
-    'IEEE Tunisia Section Outstanding LARGE Student Branch Award 2021.jpg',
-    'IEEE Tunisia Section Women In Engineering Affinity Group Award 2021.jpg',
-    'IEEE WIE Student Branch Affinity Group of the Year Award.jpg',
-    'none.jpg',
-    'none1.jpg',
-    'R8 Large Student Branch Chapter of the Year Award 2022 .JPG',
-    'Region 8 SIGHT Student Branch of the Year 2022 Award.jpg',
-    'The Darrel Chong Student Activity Award Bronze 2022.jpg',
-    'The Most Inspiring IEEE Region 8 SIGHT DAY 2023 celebration.jpg'
+    'IEEE Outstanding Branch Counselor and Branch Chapter Advisor Award 2022.webp',
+    'IEEE R8 Medium Student Branch Chapter of the Year Award .webp',
+    'IEEE Region 8 Large Student Branch Chapter of the Year 2021 Award.webp',
+    'IEEE Tunisia Section Outstanding LARGE Student Branch Award 2021.webp',
+    'IEEE Tunisia Section Women In Engineering Affinity Group Award 2021.webp',
+    'IEEE WIE Student Branch Affinity Group of the Year Award.webp',
+    'none.webp',
+    'none1.webp',
+    'R8 Large Student Branch Chapter of the Year Award 2022 .webp',
+    'Region 8 SIGHT Student Branch of the Year 2022 Award.webp',
+    'The Darrel Chong Student Activity Award Bronze 2022.webp',
+    'The Most Inspiring IEEE Region 8 SIGHT DAY 2023 celebration.webp'
   ];
   
   const mappedFiles = awardFileNames.map((filename, index) => ({
     id: index,
     src: `/assets/awards/${filename}`,
-    alt: filename.replace('.jpg', '').replace('.JPG', '')
+    alt: filename.replace(/\.webp$/i, '')
   }));
 
   return mappedFiles;
