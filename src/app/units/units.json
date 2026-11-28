@@ -1,14 +1,15 @@
 {
   "AESS": {
-    "name": "AESS",
-    "subName": "Aerospace Engineering Student Society",
-    "description": "IEEE AESS Student Branch Chapters offer a variety of activities and events, including technical talks and presentations, professional development workshops, networking events, and social activities. They also participate in a number of national and international competitions, such as the IEEE AESS Student Design Competition and the IEEE AESS Student Conference.",
+    "name": "AESS / MTT-S",
+    "subName": "Aerospace Engineering & Microwave Theory and Techniques Societies",
+    "description": "IEEE AESS Student Branch Chapters offer a variety of activities and events, including technical talks and presentations, professional development workshops, networking events, and social activities. They also participate in a number of national and international competitions, such as the IEEE AESS Student Design Competition and the IEEE AESS Student Conference. The MTT-S Student Branch is a community of students passionate about microwave engineering. Through workshops, talks, and projects, members deepen their knowledge and explore applications in the field. It provides networking opportunities and career development in microwave technology. Join the MTT-S Student Branch to connect with like-minded individuals and stay updated with the latest advancements in microwave theory and technology.",
     "url": "https://www.facebook.com/AESSESPRIT",
     "website": "https://aess-esprit.ieee.tn",
-    "numberOfMembers": 45,
-    "numberOfActivities": 77,
+    "numberOfMembers": 69,
+    "numberOfActivities": 103,
     "foundation": "2021",
-    "color" : "#025C99"
+    "color": "#025C99",
+    "logo": "/images/AESS-MTTSColor.png"
   },
   "CIS": {
     "name": "CIS",
@@ -19,7 +20,8 @@
     "numberOfMembers": 211,
     "numberOfActivities": 43,
     "foundation": "2022",
-    "color" : "#65aecf"
+    "color": "#65aecf",
+    "logo": "/images/CIS Color.png"
   },
   "CS": {
     "name": "CS",
@@ -30,7 +32,20 @@
     "numberOfMembers": 374,
     "numberOfActivities": 90,
     "foundation": "2018",
-    "color" : "#faa41a"
+    "color": "#faa41a",
+    "logo": "/images/CS Color.png"
+  },
+  "EMBS": {
+    "name": "EMBS",
+    "subName": "Engineering in Medicine and Biological Society",
+    "description": "The EMBS Student Branch is a community of students interested in applying engineering and technology to healthcare and biology. Through workshops, talks and hands-on projects, members explore biomedical instrumentation, medical imaging and biosignal analysis, while building a network around engineering for health.",
+    "url": "",
+    "website": "",
+    "numberOfMembers": 0,
+    "numberOfActivities": 0,
+    "foundation": "",
+    "color": "#0E8F7E",
+    "logo": "/images/EMBS Color.png"
   },
   "IIP": {
     "name": "IAS IES PES",
@@ -41,18 +56,8 @@
     "numberOfMembers": 400,
     "numberOfActivities": 272,
     "foundation": "2023",
-    "color" : "#008d49"
-  },
-  "MTT-S": {
-    "name": "MTT-S",
-    "subName": "Microwave Theory and Techniques Society",
-    "description": "The MTT-S Student Branch is a community of students passionate about microwave engineering. Through workshops, talks, and projects, members deepen their knowledge and explore applications in the field. It provides networking opportunities and career development in microwave technology. Join the MTT-S Student Branch to connect with like-minded individuals and stay updated with the latest advancements in microwave theory and technology.",
-    "url": "https://www.facebook.com/MTTSESPRIT/",
-    "website": "https://mtts-esprit.ieee.tn",
-    "numberOfMembers": 24,
-    "numberOfActivities": 26,
-    "foundation": "2022",
-    "color" : "#00609c"
+    "color": "#008d49",
+    "logo": "/images/ies-ias-pes.png"
   },
   "RAS": {
     "name": "RAS",
@@ -63,7 +68,8 @@
     "numberOfMembers": 180,
     "numberOfActivities": 72,
     "foundation": "2020",
-    "color" : "#60256a"
+    "color": "#60256a",
+    "logo": "/images/RAS Color.png"
   },
   "SIGHT": {
     "name": "SIGHT",
@@ -74,7 +80,8 @@
     "numberOfMembers": 787,
     "numberOfActivities": 102,
     "foundation": "2021",
-    "color" : "#e87722"
+    "color": "#e87722",
+    "logo": "/images/SIGHT Color.png"
   },
   "WIE": {
     "name": "WIE",
@@ -85,6 +92,7 @@
     "numberOfMembers": 81,
     "numberOfActivities": 90,
     "foundation": "2018",
-    "color" : "#74308c"
+    "color": "#74308c",
+    "logo": "/images/WIE-01.png"
   }
 }

@@ -168,7 +168,7 @@ const Testimonials = () => {
 
                   {/* Author Details - Below image */}
                   <div className="author-details-centered">
-                    <h4 className="author-name">{testimonial.name}</h4>
+                    <h3 className="author-name">{testimonial.name}</h3>
                     <p className="author-role">{testimonial.role}</p>
                     <span className="author-year">{testimonial.year}</span>
                   </div>

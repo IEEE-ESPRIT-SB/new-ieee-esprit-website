@@ -59,6 +59,22 @@
   }
 }
 
+/* The wrapper is a real <button> so keyboard and assistive tech get the
+   behaviour for free, which means the UA button styling has to be undone. */
+button.avatarWrapper {
+  appearance: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+button.avatarWrapper:focus-visible {
+  outline: 3px solid var(--text-accent, #b388ff);
+  outline-offset: 4px;
+}
+
 .avatarWrapper {
   background: radial-gradient(circle, #1e1c7c 60%, #0a0b30 100%);
   border-radius: 50%;

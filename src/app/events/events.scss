@@ -1,10 +1,10 @@
-/* Advanced Events Page Styles with Premium Typography */
+﻿/* Advanced Events Page Styles with Premium Typography */
 
 /* CSS Custom Properties for Typography Scale */
 :root {
-  /* Premium Font Stack */
-  --font-display: 'Playfair Display', 'Times New Roman', serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* Premium Font Stack â€” provided by next/font, see src/app/layout.jsx */
+  --font-display: var(--font-editorial, 'Cormorant Garamond', Georgia, serif);
+  --font-body: var(--font-sans-editorial, 'Montserrat', system-ui, sans-serif);
   --font-mono: 'JetBrains Mono', 'Monaco', 'Cascadia Code', monospace;
   
   /* Sophisticated Typography Scale */
@@ -163,7 +163,7 @@
   margin: 0 auto 2.5rem auto;
   line-height: 1.6;
   letter-spacing: 0.02em;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans-editorial, 'Montserrat', system-ui, sans-serif);
 }
 
 .events-metrics-container {
@@ -205,7 +205,7 @@
   font-weight: 500;
   color: rgba(148, 163, 184, 0.9);
   letter-spacing: 0.05em;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans-editorial, 'Montserrat', system-ui, sans-serif);
 }
 
 /* Search and Filter Section */
@@ -236,7 +236,7 @@
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   backdrop-filter: blur(20px);
   outline: none;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans-editorial, 'Montserrat', system-ui, sans-serif);
   
   &:focus {
     border-color: var(--accent-primary);
@@ -280,7 +280,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans-editorial, 'Montserrat', system-ui, sans-serif);
   
   &:hover {
     background: rgba(255, 255, 255, 0.12);
@@ -316,11 +316,6 @@
   margin: 2rem 0 1.5rem 0;
   gap: 2rem;
   flex-wrap: wrap;
-}
-
-.events-page-size-selector {
-  min-width: 200px;
-  flex: 0 0 auto;
 }
 
 /* Events Grid */
@@ -473,7 +468,7 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans-editorial, 'Montserrat', system-ui, sans-serif);
 }
 
 .event-cta-button {
@@ -494,7 +489,7 @@
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   overflow: hidden;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans-editorial, 'Montserrat', system-ui, sans-serif);
   
   &:hover {
     transform: scale(1.05) translateY(-2px);
@@ -549,7 +544,7 @@
   line-height: 1.6;
   max-width: 600px;
   margin: 0 auto;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans-editorial, 'Montserrat', system-ui, sans-serif);
 }
 
 .events-no-results-bg {
@@ -630,7 +625,7 @@
   font-weight: 500;
   color: rgba(148, 163, 184, 0.9);
   letter-spacing: 0.05em;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans-editorial, 'Montserrat', system-ui, sans-serif);
 }
 
 /* Pagination */
@@ -827,89 +822,70 @@
   }
 }
 
-/* Enhanced React-Select Styles for Events Page */
-.events-select-container {
-  .react-select__control {
-    background: rgba(30, 28, 124, 0.45) !important;
-    border-radius: 1.5rem !important;
-    border: 2px solid rgba(255, 255, 255, 0.18) !important;
-    color: var(--text-primary, #fff) !important;
-    min-width: 180px;
-    font-family: var(--font-body) !important;
-    font-weight: 600 !important;
-    font-size: 1.08rem !important;
-    box-shadow: 0 2px 12px 0 rgba(63, 81, 181, 0.10) !important;
-    backdrop-filter: blur(8px);
-    transition: all 0.25s !important;
-    
-    &--is-focused {
-      border-color: var(--accent-primary, #3f51b5) !important;
-      box-shadow: 0 0 0 4px rgba(63, 81, 181, 0.18) !important;
-    }
+/* Native page-size select — replaces the previous react-select dropdown. */
+.events-page-size-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 190px;
+  padding: 0.35rem 0.5rem 0.35rem 1.1rem;
+  background: rgba(30, 28, 124, 0.45);
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  border-radius: 1.5rem;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 12px 0 rgba(63, 81, 181, 0.1);
+  font-family: var(--font-body);
+  transition: border-color 0.25s, box-shadow 0.25s;
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.32);
   }
-  
-  .react-select__value-container {
-    color: var(--text-primary, #fff) !important;
-    padding-left: 1.1rem !important;
-  }
-  
-  .react-select__single-value {
-    color: var(--text-primary, #fff) !important;
-    font-weight: 700 !important;
-  }
-  
-  .react-select__input {
-    color: var(--text-primary, #fff) !important;
-  }
-  
-  .react-select__dropdown-indicator {
-    color: #b8beea !important;
-    transition: color 0.2s !important;
-    
-    &:hover {
-      color: var(--accent-primary, #3f51b5) !important;
-    }
-  }
-  
-  .react-select__indicator-separator {
-    background: rgba(255, 255, 255, 0.12) !important;
-  }
-  
-  .react-select__menu {
-    background: rgba(30, 28, 124, 0.98) !important;
-    border-radius: 18px !important;
-    color: #fff !important;
-    margin-top: 6px !important;
-    box-shadow: 0 8px 32px 0 rgba(63, 81, 181, 0.18) !important;
-    padding: 0.25rem 0 !important;
-    min-width: 180px !important;
-  }
-  
-  .react-select__option {
-    background: transparent !important;
-    color: #e2e8f0 !important;
-    font-weight: 500 !important;
-    border-radius: 14px !important;
-    font-family: var(--font-body) !important;
-    font-size: 1.08rem !important;
-    padding: 0.75rem 1.5rem !important;
-    transition: background 0.18s, color 0.18s !important;
-    cursor: pointer !important;
-    margin: 0 0.25rem !important;
-    
-    &--is-selected {
-      background: linear-gradient(135deg, var(--accent-primary, #3f51b5) 60%, var(--accent-secondary, #9c27b0) 100%) !important;
-      color: #fff !important;
-      font-weight: 700 !important;
-    }
-    
-    &--is-focused:not(.react-select__option--is-selected) {
-      background: rgba(63, 81, 181, 0.18) !important;
-      color: #fff !important;
-    }
-  }
-  
-  .react-select__menu-list {
-    padding: 0 !important;
+
+  &:focus-within {
+    border-color: var(--accent-primary, #3f51b5);
+    box-shadow: 0 0 0 4px rgba(63, 81, 181, 0.18);
   }
 }
+
+.events-page-size-label {
+  color: #b8beea;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.events-page-size-select {
+  flex: 1;
+  min-width: 0;
+  appearance: none;
+  padding: 0.55rem 2.4rem 0.55rem 0.9rem;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23b8beea' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5 6 6.5l5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.7rem center;
+  background-size: 0.65rem;
+  border: 0;
+  border-radius: 1.1rem;
+  color: var(--text-primary, #fff);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  text-align: left;
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-primary, #3f51b5);
+    outline-offset: 2px;
+  }
+
+  /* Colour the native dropdown list to match the palette. */
+  option {
+    background: #1e1c7c;
+    color: #f0f0ff;
+    font-family: var(--font-body);
+  }
+}
+

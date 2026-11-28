@@ -1,0 +1,93 @@
+/* Custom pointer. The native arrow is hidden on fine-pointer devices only, so
+   touch and stylus keep their normal behaviour and the logo never becomes the
+   only way to see where a tap lands. */
+
+@media (min-width: 768px) and (pointer: fine) {
+  html,
+  body,
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  label,
+  [role='button'] {
+    cursor: none;
+  }
+}
+
+/* Idle state: the branch logo is the pointer. */
+.editorial-cursor-mark {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 71;
+  pointer-events: none;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 26px;
+  filter: drop-shadow(0 2px 6px rgba(2, 4, 41, 0.85));
+  will-change: transform;
+  transition: opacity 0.25s ease, scale 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  scale: 1;
+}
+
+.editorial-cursor-mark[data-active='true'] {
+  scale: 1.25;
+}
+
+.editorial-cursor-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Interactive state: labelled ring. */
+.editorial-cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 70;
+  pointer-events: none;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid rgba(240, 240, 255, 0.4);
+  transition:
+    width 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    height 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.4s ease,
+    background-color 0.5s ease,
+    border-color 0.5s ease;
+  will-change: transform;
+}
+
+@media (min-width: 768px) and (pointer: fine) {
+  .editorial-cursor-mark,
+  .editorial-cursor-ring {
+    display: flex;
+  }
+}
+
+.editorial-cursor-ring[data-active='true'] {
+  background: rgba(240, 240, 255, 0.94);
+  border-color: transparent;
+}
+
+.editorial-cursor-label {
+  font-family: var(--font-sans-editorial, 'Montserrat', sans-serif);
+  font-size: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #020429;
+  white-space: nowrap;
+  user-select: none;
+  transition: opacity 0.3s ease;
+}

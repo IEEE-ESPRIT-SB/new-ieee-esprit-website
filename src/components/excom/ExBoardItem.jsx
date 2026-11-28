@@ -9,7 +9,6 @@ const ExBoardItem = ({ name, role, img, fb, insta, linkedin }) => {
   const imagePath = `/assets/ExCom/${img}`;
   const [showPopup, setShowPopup] = useState(false);
   const [mounted, setMounted] = useState(false);
-  const timeoutRef = useRef(null);
   const avatarButtonRef = useRef(null);
   const closeBtnRef = useRef(null);
   const modalRef = useRef(null);
@@ -23,17 +22,13 @@ const ExBoardItem = ({ name, role, img, fb, insta, linkedin }) => {
   const handleImageClick = useCallback((e) => {
     e.stopPropagation();
     setShowPopup(true);
-    setAriaMessage(`Photo de ${name} agrandie. Appuyez sur Échap pour fermer.`);
-    timeoutRef.current = setTimeout(() => {
-      setShowPopup(false);
-    }, 2250);
+    setAriaMessage(`Enlarged photo of ${name}. Press Escape to close.`);
     document.body.style.overflow = 'hidden';
   }, [name]);
 
   const handleClose = useCallback(() => {
     setShowPopup(false);
-    setAriaMessage('Agrandissement fermé.');
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    setAriaMessage('Enlarged photo closed.');
     document.body.style.overflow = '';
     if (avatarButtonRef.current) avatarButtonRef.current.focus();
   }, []);
@@ -75,7 +70,6 @@ const ExBoardItem = ({ name, role, img, fb, insta, linkedin }) => {
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = '';
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
     };
   }, [showPopup, handleKeyDown]);
 
@@ -90,7 +84,7 @@ const ExBoardItem = ({ name, role, img, fb, insta, linkedin }) => {
       onClick={handleClose}
       aria-modal="true"
       role="dialog"
-      aria-label={`Agrandissement de la photo de ${name}`}
+      aria-label={`Enlarged photo of ${name}`}
       ref={modalRef}
     >
       <div className={styles.popupContent} onClick={e => e.stopPropagation()}>
@@ -105,13 +99,13 @@ const ExBoardItem = ({ name, role, img, fb, insta, linkedin }) => {
           priority
         />
         <button
+          type="button"
           className={styles.closeBtn}
           onClick={handleClose}
           ref={closeBtnRef}
-          autoFocus
-          aria-label="Fermer l'agrandissement"
+          aria-label={`Close enlarged photo of ${name}`}
         >
-          Fermer
+          Close
         </button>
       </div>
     </div>
@@ -122,13 +116,11 @@ const ExBoardItem = ({ name, role, img, fb, insta, linkedin }) => {
       <div aria-live="polite" style={{position: 'absolute', left: '-9999px', height: 0, width: 0, overflow: 'hidden'}}>{ariaMessage}</div>
       {mounted && popupContent && createPortal(popupContent, document.body)}
       <div className={styles.card}>
-        <div
+        <button
+          type="button"
           className={`${styles.avatarWrapper} ${styles.clickableAvatar}`}
           onClick={handleImageClick}
-          tabIndex={0}
-          role="button"
-          aria-label={`Voir la photo de ${name}`}
-          onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && handleImageClick(e)}
+          aria-label={role ? `View photo of ${name}, ${role}` : `View photo of ${name}`}
           ref={avatarButtonRef}
         >
           <Image
@@ -140,9 +132,9 @@ const ExBoardItem = ({ name, role, img, fb, insta, linkedin }) => {
             style={{ objectFit: 'cover' }}
             loading="lazy"
           />
-        </div>
+        </button>
         <div className={styles.info}>
-          <h3 className={styles.name}>{name}</h3>
+          <h2 className={styles.name}>{name}</h2>
           {role && (
             <div className={styles.roleContainer}>
               <p className={styles.role}>
@@ -152,17 +144,17 @@ const ExBoardItem = ({ name, role, img, fb, insta, linkedin }) => {
           )}
           <div className={styles.socials}>
             {fb && (
-              <a href={fb} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <a href={fb} target="_blank" rel="noopener noreferrer" aria-label={`${name} on Facebook`}>
                 <FaFacebookF />
               </a>
             )}
             {insta && (
-              <a href={insta} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <a href={insta} target="_blank" rel="noopener noreferrer" aria-label={`${name} on Instagram`}>
                 <FaInstagram />
               </a>
             )}
             {linkedin && (
-              <a href={linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <a href={linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${name} on LinkedIn`}>
                 <FaLinkedinIn />
               </a>
             )}

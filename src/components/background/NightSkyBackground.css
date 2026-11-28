@@ -1,0 +1,117 @@
+/* Night-sky backdrop: painted with background layers instead of blurred
+   elements so the browser composites it once rather than re-blurring six
+   large boxes on every frame. */
+
+.night-sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: #070825;
+}
+
+/* Soft colour glows that replace the previous `filter: blur(40px)` circles. */
+.night-sky__glow {
+  position: absolute;
+  inset: -10%;
+  background:
+    radial-gradient(38% 42% at 12% 52%, rgba(10, 11, 48, 0.85) 0%, transparent 70%),
+    radial-gradient(38% 42% at 88% 52%, rgba(44, 26, 90, 0.8) 0%, transparent 70%),
+    radial-gradient(42% 34% at 50% 2%, rgba(20, 22, 84, 0.7) 0%, transparent 72%),
+    radial-gradient(34% 30% at 50% 98%, rgba(30, 28, 124, 0.65) 0%, transparent 72%),
+    radial-gradient(28% 24% at 78% 26%, rgba(44, 26, 90, 0.3) 0%, transparent 74%),
+    radial-gradient(28% 24% at 20% 74%, rgba(20, 22, 84, 0.35) 0%, transparent 74%);
+}
+
+/* Dense star field: three dot layers, no DOM per star. */
+.night-sky::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.4px 1.4px at 12% 22%, rgba(253, 253, 253, 0.85) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 47% 8%, rgba(184, 190, 234, 0.7) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 73% 38%, rgba(253, 253, 253, 0.7) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 31% 57%, rgba(184, 190, 234, 0.6) 50%, transparent 51%),
+    radial-gradient(1.1px 1.1px at 88% 74%, rgba(253, 253, 253, 0.7) 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 64% 88%, rgba(184, 190, 234, 0.65) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 6% 84%, rgba(253, 253, 253, 0.6) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 56% 44%, rgba(253, 253, 253, 0.55) 50%, transparent 51%),
+    radial-gradient(1.7px 1.7px at 81% 12%, rgba(184, 190, 234, 0.5) 50%, transparent 51%),
+    radial-gradient(1.1px 1.1px at 24% 92%, rgba(253, 253, 253, 0.6) 50%, transparent 51%);
+  background-size: 340px 300px;
+  background-repeat: repeat;
+  animation: star-drift 220s linear infinite;
+}
+
+/* Second, offset layer gives parallax depth for the price of one paint. */
+.night-sky::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.1px 1.1px at 22% 12%, rgba(253, 253, 253, 0.45) 50%, transparent 51%),
+    radial-gradient(1px 1px at 67% 66%, rgba(184, 190, 234, 0.4) 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 92% 44%, rgba(253, 253, 253, 0.4) 50%, transparent 51%),
+    radial-gradient(1px 1px at 38% 34%, rgba(253, 253, 253, 0.35) 50%, transparent 51%);
+  background-size: 520px 470px;
+  background-repeat: repeat;
+  animation: star-drift 380s linear infinite;
+}
+
+@keyframes star-drift {
+  to {
+    background-position:
+      340px 300px,
+      520px 470px;
+  }
+}
+
+.night-sky .star {
+  position: absolute;
+  border-radius: 50%;
+  background-color: var(--white, #fdfdfd);
+  color: var(--white, #fdfdfd);
+  z-index: 2;
+  animation-name: twinkle;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+
+.night-sky .star-glowing {
+  filter: blur(0.5px);
+}
+
+.night-sky .shooting-star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background-color: var(--white, #fdfdfd);
+  border-radius: 50%;
+  opacity: 0;
+  z-index: 3;
+  animation-name: shoot;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.night-sky .shooting-star::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100px;
+  height: 1px;
+  background: linear-gradient(180deg, var(--white, #fdfdfd), transparent);
+  transform: translateX(-100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .night-sky::before,
+  .night-sky::after,
+  .night-sky .star,
+  .night-sky .shooting-star {
+    animation: none !important;
+  }
+}

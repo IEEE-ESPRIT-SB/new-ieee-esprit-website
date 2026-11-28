@@ -1,15 +1,13 @@
 'use client';
-import { useEffect, useState, useRef, useMemo } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import Image from 'next/image';
 import Preloader from '../../components/Preloader';
-import Navbar from '../../components/navbar/Navbar';
-import NightSkyBackground from '../../components/background/NightSkyBackground';
+import SiteNav from '../../components/navbar/EditorialNav';
 import eventsData from '../../assets/events.json';
+import useContentReady from '../../lib/useContentReady';
 import './events.scss';
 import Pagination from '../../components/events/Pagination';
-import dynamic from 'next/dynamic';
-import Head from 'next/head';
 
 // Import sophisticated icon components
 import { 
@@ -20,22 +18,17 @@ import {
   AcademicCapIcon,
   TrophyIcon,
   UserGroupIcon,
-  ArrowRightIcon,
   FilterIcon,
   EventIcon
 } from '../../components/EventIcons';
 
-// Import dynamique de react-select pour réduire le JS runtime côté client
-const Select = dynamic(() => import('react-select'), { ssr: false });
-
 export default function EventsPage() {
   const [preloading, setPreloading] = useState(true);
   const [loadingComplete, setLoadingComplete] = useState(false);
+  const contentReady = useContentReady();
   const [events, setEvents] = useState([]);
   const [activeFilter, setActiveFilter] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
-  const [_windowWidth, setWindowWidth] = useState(1200);
-  const _splineRef = useRef();
 
   // Debounced search state
   const [debouncedSearch, setDebouncedSearch] = useState(searchTerm);
@@ -53,20 +46,16 @@ export default function EventsPage() {
   useEffect(() => { setCurrentPage(1); }, [activeFilter, debouncedSearch, pageSize]);
 
   useEffect(() => {
-    const preloadTimer = setTimeout(() => {
-      setPreloading(false);
+    if (!contentReady) return undefined;
+    setPreloading(false);
 
-      const completeTimer = setTimeout(() => {
-        setLoadingComplete(true);
-      }, 500);
+    const completeTimer = setTimeout(() => {
+      setLoadingComplete(true);
+    }, 150);
 
-      // Clear second timer if component unmounts before it fires
-      return () => clearTimeout(completeTimer);
-    }, 500);
+    return () => clearTimeout(completeTimer);
+  }, [contentReady]);
 
-    // Clear first timer if component unmounts before it fires
-    return () => clearTimeout(preloadTimer);
-  }, []);
 
   // Load events data
   useEffect(() => {
@@ -113,18 +102,6 @@ export default function EventsPage() {
     return filteredEvents.slice(startIndex, startIndex + pageSize);
   }, [filteredEvents, currentPage, pageSize]);
 
-  // Mouse move handler for interactive effects
-  const handleMouseMove = (e) => {
-    const { clientX, clientY } = e;
-    setWindowWidth(window.innerWidth);
-    
-    // Add subtle parallax or cursor following effects here if needed
-    const _mouseX = (clientX / window.innerWidth) * 100;
-    const _mouseY = (clientY / window.innerHeight) * 100;
-    
-    // You can use mouseX and mouseY for advanced effects
-  };
-
   const filterOptions = [
     { key: 'all', label: 'All Events', icon: FilterIcon },
     { key: 'workshops', label: 'Workshops', icon: AcademicCapIcon },
@@ -134,27 +111,15 @@ export default function EventsPage() {
 
   return (
     <>
-      <Head>
-        <title>Events - IEEE ESPRIT Student Branch</title>
-        <meta name="description" content="Discover extraordinary events, workshops, and competitions organized by IEEE ESPRIT Student Branch. Join our vibrant community of innovation and excellence." />
-        <meta name="keywords" content="IEEE ESPRIT, events, workshops, competitions, technology, engineering, student branch" />
-        <meta property="og:title" content="Events - IEEE ESPRIT Student Branch" />
-        <meta property="og:description" content="Discover extraordinary events, workshops, and competitions organized by IEEE ESPRIT Student Branch." />
-        <meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="canonical" href="https://ieee-esprit.tn/events" />
-      </Head>
       <AnimatePresence mode="wait">
         {preloading && <Preloader />}
       </AnimatePresence>
       
-      <NightSkyBackground />
 
       {/* Main content container */}
-      <main className={`events-content-container ${loadingComplete ? 'loaded' : ''}`} onMouseMove={handleMouseMove}>
+      <main className={`events-content-container ${loadingComplete ? 'loaded' : ''}`}>
         {/* Navigation */}
-        <Navbar active="events" />
+        <SiteNav />
 
         {/* Events content */}
         <section className="events-main-section">
@@ -178,7 +143,7 @@ export default function EventsPage() {
             </motion.div>
 
             {/* Main Title with Sophisticated Typography */}
-            <h1 className="events-main-title">
+            <h1 className="events-main-title display-lg">
               Extraordinary Events
             </h1>
 
@@ -286,17 +251,21 @@ export default function EventsPage() {
 
           {/* Sélecteur du nombre de cards par page */}
           <div className="events-page-size-container">
-            <div className="events-page-size-selector events-select-container">
-              <Select
-                options={pageSizeOptions}
-                value={pageSizeOptions.find(opt => opt.value === pageSize)}
-                onChange={opt => setPageSize(opt.value)}
-                instanceId="event-page-size-select"
-                aria-label="Number of events per page"
-                isSearchable={false}
-                classNamePrefix="react-select"
-              />
-            </div>
+            <label className="events-page-size-field" htmlFor="events-page-size">
+              <span className="events-page-size-label">Show</span>
+              <select
+                id="events-page-size"
+                className="events-page-size-select"
+                value={pageSize}
+                onChange={(e) => setPageSize(Number(e.target.value))}
+              >
+                {pageSizeOptions.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </label>
           </div>
 
           {/* Affichage des événements paginés */}
@@ -316,7 +285,7 @@ export default function EventsPage() {
                 {/* Event Image - Optimized */}
                 <div className="event-image-container">
                   <Image
-                    src={`/assets/events/${event.img || event.image || 'default.jpg'}`}
+                    src={`/assets/events/${event.img || event.image || 'default.webp'}`}
                     alt={event.title}
                     fill
                     className="event-image"
@@ -335,9 +304,10 @@ export default function EventsPage() {
                 {/* Event Content */}
                 <div className="event-content">
                   {/* Event Title with Sophisticated Typography */}
-                  <h3 className="event-title">
+                    <h2 className="event-title">
+
                     {event.title}
-                  </h3>
+                  </h2>
 
                   {/* Event Meta Information */}
                   <div className="event-meta">
@@ -362,30 +332,6 @@ export default function EventsPage() {
                   <p className="event-description">
                     {event.description}
                   </p>
-
-                  {/* Premium Call-to-Action Button */}
-                  <motion.button
-                    whileHover={{ scale: 1.05, y: -2 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="event-cta-button"
-                  >
-                    <span>Learn More</span>
-                    <ArrowRightIcon size={16} className="icon-hover-lift" />
-                    
-                    {/* Button Shimmer Effect */}
-                    <motion.div
-                      className="event-button-shimmer"
-                      animate={{
-                        left: ['-100%', '100%']
-                      }}
-                      transition={{
-                        duration: 2,
-                        repeat: Infinity,
-                        repeatDelay: 3,
-                        ease: 'easeInOut'
-                      }}
-                    />
-                  </motion.button>
                 </div>
 
                 {/* Floating Elements */}
@@ -423,9 +369,9 @@ export default function EventsPage() {
               </motion.div>
 
               {/* Title */}
-              <h3 className="events-no-results-title">
+              <h2 className="events-no-results-title">
                 No Events Found
-              </h3>
+              </h2>
 
               {/* Description */}
               <p className="events-no-results-description">

@@ -87,6 +87,11 @@ a:not([class]) {
   --text-tertiary: #e6e6ff;
   --text-quaternary: #d0d0ff;
   --text-muted: #b8beea;
+  /* Accent used for TEXT and icons only. The brand purple #7f00ff is kept for
+     borders, gradients and glows, but on the navy background it only reaches
+     ~2.3:1, which is unreadable as type. This tint clears WCAG AA at 7.4:1. */
+  --text-accent: #b388ff;
+
   
   /* Typography scale */
   --text-xs: clamp(0.75rem, 1.5vw, 0.875rem);

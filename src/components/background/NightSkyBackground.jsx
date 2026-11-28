@@ -1,229 +1,70 @@
-'use client';
-import { useEffect, useState } from 'react';
+import './NightSkyBackground.css';
+
+/**
+ * Static night-sky backdrop.
+ *
+ * Deliberately free of effects: no `useState`, no resize listener and no
+ * `Math.random` at render time, so it can render on the server and produces a
+ * hydration-safe, deterministic DOM.
+ *
+ * The star field and the colour glows are painted with `background-image`
+ * layers, and every animation is a pure CSS keyframe. The whole component
+ * therefore costs three elements on the compositor instead of ~150 nodes and
+ * six `filter: blur(40px)` layers.
+ */
+
+// Fixed positions so server and client markup always match.
+const TWINKLING_STARS = [
+  { x: 8, y: 14, size: 2, glow: false, duration: 7.5, delay: 0 },
+  { x: 19, y: 62, size: 3, glow: true, duration: 11, delay: 1.4 },
+  { x: 27, y: 31, size: 2, glow: false, duration: 6.2, delay: 0.6 },
+  { x: 34, y: 78, size: 2, glow: false, duration: 9.4, delay: 2.7 },
+  { x: 43, y: 9, size: 3, glow: true, duration: 12.5, delay: 0.3 },
+  { x: 52, y: 47, size: 2, glow: false, duration: 5.8, delay: 3.9 },
+  { x: 61, y: 22, size: 2, glow: false, duration: 8.1, delay: 1.9 },
+  { x: 68, y: 71, size: 3, glow: true, duration: 10.6, delay: 0.9 },
+  { x: 76, y: 40, size: 2, glow: false, duration: 6.9, delay: 4.4 },
+  { x: 84, y: 18, size: 2, glow: false, duration: 7.8, delay: 2.2 },
+  { x: 91, y: 66, size: 3, glow: true, duration: 11.8, delay: 1.1 },
+  { x: 96, y: 33, size: 2, glow: false, duration: 6.5, delay: 3.3 },
+];
+
+// Staggered so the streaks never land at the same moment.
+const SHOOTING_STARS = [
+  { x: 12, y: 8, duration: 2.6, delay: 1.8 },
+  { x: 58, y: 14, duration: 3.1, delay: 11.2 },
+  { x: 78, y: 6, duration: 2.3, delay: 23.4 },
+];
 
 export default function NightSkyBackground() {
-  const [stars, setStars] = useState([]);
-  const [shootingStars, setShootingStars] = useState([]);
-  const [coloredCircles, setColoredCircles] = useState([]);
-  const [isClient, setIsClient] = useState(false);
-
-  // Initialize client-side rendering
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
-  // Generate colored circles for background gradient
-  useEffect(() => {
-    if (!isClient) return;
-    
-    const generateColoredCircles = () => {
-      const colors = {
-        darkBlue: '#0a0b30',
-        mediumBlue: '#141654',
-        brightBlue: '#1e1c7c',
-        purple: '#2c1a5a'
-      };
-      
-      const newCircles = [
-        {
-          id: 'circle-0',
-          x: -10,
-          y: 50,
-          size: 800,
-          opacity: 0.8,
-          color: colors.darkBlue
-        },
-        {
-          id: 'circle-1',
-          x: 110,
-          y: 50,
-          size: 800,
-          opacity: 0.8,
-          color: colors.purple
-        },
-        {
-          id: 'circle-2',
-          x: 50,
-          y: 0,
-          size: 700,
-          opacity: 0.7,
-          color: colors.mediumBlue
-        },
-        {
-          id: 'circle-3',
-          x: 50,
-          y: 100,
-          size: 500,
-          opacity: 0.7,
-          color: colors.brightBlue
-        },
-        {
-          id: 'circle-4',
-          x: 80,
-          y: 25,
-          size: 500,
-          opacity: 0.2,
-          color: colors.purple
-        },
-        {
-          id: 'circle-5',
-          x: 20,
-          y: 75,
-          size: 500,
-          opacity: 0.4,
-          color: colors.mediumBlue
-        }
-      ];
-      
-      setColoredCircles(newCircles);
-    };
-    
-    generateColoredCircles();
-  }, [isClient]);
-
-  // Generate random stars
-  useEffect(() => {
-    if (!isClient) return;
-    
-    const generateStars = () => {
-      const starCount = Math.min(150, Math.floor(window.innerWidth * window.innerHeight / 10000));
-      const newStars = [];
-      const starColors = ['#FDFDFD', '#b8beea'];
-      const glowingStarsCount = Math.floor(starCount * 0.1); // Fixed percentage instead of random
-
-      for (let i = 0; i < starCount; i++) {
-        const x = Math.random() * 100;
-        const y = Math.random() * 100;
-        const size = Math.random() * 2 + 1;
-        const delay = Math.random() * 4;
-        const color = starColors[Math.floor(Math.random() * starColors.length)];
-        const opacity = Math.random() * 0.6 + 0.4;
-        const isGlowing = i < glowingStarsCount;
-
-        newStars.push({
-          id: `star-${i}`,
-          x,
-          y,
-          size,
-          delay,
-          color,
-          opacity,
-          isGlowing
-        });
-      }
-
-      setStars(newStars);
-    };
-
-    generateStars();
-
-    const handleResize = () => {
-      generateStars();
-    };
-
-    window.addEventListener('resize', handleResize);
-
-    return () => {
-      window.removeEventListener('resize', handleResize);
-    };
-  }, [isClient]);
-
-  // Create shooting stars
-  useEffect(() => {
-    if (!isClient) return;
-    
-    let shootingStarId = 0;
-
-    const createShootingStar = () => {
-      const x = Math.random() * 50;
-      const y = Math.random() * 30;
-      const duration = Math.random() * 4 + 2;
-
-      const newShootingStar = {
-        id: `shooting-star-${shootingStarId++}`,
-        x,
-        y,
-        duration
-      };
-
-      setShootingStars(prev => [...prev, newShootingStar]);
-
-      setTimeout(() => {
-        setShootingStars(prev => prev.filter(star => star.id !== newShootingStar.id));
-      }, duration * 1000);
-    };
-
-    createShootingStar();
-
-    const interval = setInterval(() => {
-      createShootingStar();
-    }, (Math.random() * 5000 + 3000));
-
-    return () => clearInterval(interval);
-  }, [isClient]);
-
-  // Don't render anything on server-side to avoid hydration issues
-  if (!isClient) {
-    return (
-      <div className="night-sky fixed inset-0 -z-10" style={{ 
-        background: 'linear-gradient(135deg, #0a0b30 0%, #141654 25%, #1e1c7c 50%, #2c1a5a 100%)',
-        opacity: 1, 
-        transition: 'opacity 0.5s ease-in-out' 
-      }} />
-    );
-  }
-
   return (
-    <div className="night-sky fixed inset-0 -z-10" style={{ opacity: 1, transition: 'opacity 0.5s ease-in-out' }}>
-      {/* Colored circles for background gradient */}
-      {coloredCircles.map(circle => (
-        <div
-          key={circle.id}
-          style={{
-            left: `${circle.x}%`,
-            top: `${circle.y}%`,
-            width: '0',
-            height: '0',
-            backgroundColor: 'transparent',
-            borderRadius: '50%',
-            position: 'absolute',
-            boxShadow: `0 0 ${circle.size / 2}px ${circle.size / 2}px ${circle.color}`,
-            opacity: circle.opacity * 0.7,
-            filter: 'blur(40px)',
-            zIndex: 1,
-            transform: 'translate(-50%, -50%)'
-          }}
-        />
-      ))}
+    <div className="night-sky" aria-hidden="true">
+      <div className="night-sky__glow" />
 
-      {/* Stars */}
-      {stars.map(star => (
-        <div
-          key={star.id}
-          className="star"
+      {TWINKLING_STARS.map((star) => (
+        <span
+          key={`${star.x}-${star.y}`}
+          className={star.glow ? 'star star-glowing' : 'star'}
           style={{
             left: `${star.x}%`,
             top: `${star.y}%`,
             width: `${star.size}px`,
             height: `${star.size}px`,
-            backgroundColor: star.color,
-            opacity: star.opacity,
+            animationDuration: `${star.duration}s`,
             animationDelay: `${star.delay}s`,
-            animation: star.isGlowing ? `twinkle-glow ${50 + Math.random()}s infinite ease-in-out` : `twinkle ${1 + Math.random()}s infinite ease-in-out`,
-            zIndex: 2
           }}
         />
       ))}
 
-      {/* Shooting stars */}
-      {shootingStars.map(star => (
-        <div
-          key={star.id}
+      {SHOOTING_STARS.map((star) => (
+        <span
+          key={`${star.x}-${star.y}`}
           className="shooting-star"
           style={{
             left: `${star.x}%`,
             top: `${star.y}%`,
-            animation: `shoot ${star.duration}s linear forwards`
+            animationDuration: `${star.duration}s`,
+            animationDelay: `${star.delay}s`,
           }}
         />
       ))}

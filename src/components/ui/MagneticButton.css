@@ -1,0 +1,71 @@
+.magnetic {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* The padded box is painted by .magnetic__inner, but without this the anchor
+   stays an inline box sized to the text alone, which reports a ~19px target
+   instead of the full 51px the user sees. It also undoes the UA button
+   styling for the no-href variant. */
+.magnetic > a,
+.magnetic > button {
+  display: inline-flex;
+  appearance: none;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.magnetic > a:focus-visible,
+.magnetic > button:focus-visible {
+  outline: 3px solid var(--text-accent, #b388ff);
+  outline-offset: 3px;
+}
+
+.magnetic__inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 2rem;
+  font-family: var(--font-sans-editorial, 'Montserrat', sans-serif);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  transition:
+    background-color 0.5s ease,
+    border-color 0.5s ease,
+    color 0.5s ease;
+  will-change: transform;
+}
+
+.magnetic__inner--outline {
+  border: 1px solid rgba(240, 240, 255, 0.28);
+  color: #ffffff;
+  background: rgba(7, 8, 37, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.magnetic__inner--outline:hover {
+  border-color: rgba(127, 0, 255, 0.7);
+  background: rgba(127, 0, 255, 0.12);
+}
+
+.magnetic__inner--solid {
+  border: 1px solid transparent;
+  color: #ffffff;
+  background: linear-gradient(90deg, #b92031, #7f00ff);
+}
+
+.magnetic__arrow {
+  color: #0094ff;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.magnetic:hover .magnetic__arrow {
+  transform: translate(3px, -3px);
+}

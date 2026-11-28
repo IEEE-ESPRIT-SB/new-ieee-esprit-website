@@ -1,0 +1,40 @@
+import Link from "next/link";
+import "./not-found.css";
+
+const SUGGESTIONS = [
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about_us" },
+  { label: "Events", href: "/events" },
+  { label: "Units", href: "/units" },
+  { label: "Awards", href: "/awards" },
+];
+
+export const metadata = {
+  title: "Page Not Found | IEEE ESPRIT SB",
+  description:
+    "The page you are looking for does not exist. Explore IEEE ESPRIT Student Branch instead.",
+  robots: { index: false, follow: true },
+};
+
+export default function NotFound() {
+  return (
+    <main className="notfound">
+      <p className="notfound__code">404</p>
+      <h1 className="notfound__title">This page has drifted out of orbit</h1>
+      <p className="notfound__copy">
+        The address you followed does not match anything on the IEEE ESPRIT
+        Student Branch site. Try one of the sections below.
+      </p>
+
+      <ul className="notfound__links">
+        {SUGGESTIONS.map((item) => (
+          <li key={item.href}>
+            <Link href={item.href} className="notfound__link">
+              {item.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}

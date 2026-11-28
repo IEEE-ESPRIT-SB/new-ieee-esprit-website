@@ -6,9 +6,9 @@
 // ============================
 
 :root {
-  // Premium Font Stack
-  --font-display: 'Playfair Display', 'Times New Roman', serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  // Premium Font Stack — provided by next/font, see src/app/layout.jsx
+  --font-display: var(--font-editorial, 'Cormorant Garamond', Georgia, serif);
+  --font-body: var(--font-sans-editorial, 'Montserrat', system-ui, sans-serif);
   
   // Sophisticated Typography Scale
   --text-xs: clamp(0.75rem, 0.9vw, 0.875rem);
@@ -371,13 +371,13 @@ body {
   }
   
   .hero-title {
-    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    font-size: clamp(2.5rem, 6vw, 3.5rem);
+    font-family: var(--font-editorial, 'Cormorant Garamond', Georgia, serif);
+    font-size: clamp(3rem, 8vw, 6.5rem);
     color: #ffffff;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-    text-align: center;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 0.9;
+    text-align: left;
     margin-bottom: 1rem;
     padding: 0 1rem;
     word-break: break-word;
@@ -504,6 +504,32 @@ body {
         background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
         transition: transform 0.6s ease;
       }
+    }
+
+    // Society logos are mostly wide wordmarks (up to ~4.6:1) while WIE is a
+    // square badge, so the plate spans the card and the artwork is contained
+    // inside it rather than forced into a fixed square.
+    .unit-icon--logo {
+      width: 100%;
+      height: 76px;
+      padding: 0 1rem;
+
+      .unit-icon__logo {
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        display: block;
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+          filter 0.4s ease;
+      }
+    }
+
+    .unit-card:hover .unit-icon--logo .unit-icon__logo,
+    .unit-card.hovered .unit-icon--logo .unit-icon__logo {
+      transform: scale(1.04);
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.35));
     }
     
     .unit-name {
@@ -641,7 +667,7 @@ body {
     }
     
     .cta-button {
-      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
       color: #ffffff;
       border: none;
       border-radius: 16px;

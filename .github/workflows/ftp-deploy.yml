@@ -1,0 +1,90 @@
+name: Deploy to FTP
+
+on:
+  push:
+    branches:
+      - main
+  # Manual trigger, useful for a first deploy or a re-push without a commit.
+  workflow_dispatch:
+
+# Never let two deploys race each other on the FTP server.
+concurrency:
+  group: ftp-deploy
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      # This project is Vite, so `npm run build` emits ./dist/ (there is no
+      # Next.js ./out/ here). Every static asset in public/ is copied verbatim
+      # into dist/, which is exactly what gets uploaded.
+      - name: Build
+        run: npm run build
+
+      - name: Check build output exists
+        run: |
+          test -f dist/index.html || { echo "::error::dist/index.html missing - build failed?"; exit 1; }
+
+      # Guards the "all images are .webp" rule. Assets in public/ are copied
+      # into dist/ untouched, so anything non-webp in the upload is either a
+      # regression or a file that was never converted.
+      - name: Verify all images are WebP
+        run: |
+          offenders=$(find dist -type f \
+            \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \
+               -o -iname '*.gif' -o -iname '*.bmp' -o -iname '*.avif' \
+               -o -iname '*.tif' -o -iname '*.tiff' \) | sort)
+          if [ -n "$offenders" ]; then
+            echo "::error::Non-WebP images found in dist:"
+            echo "$offenders"
+            echo "Convert them with: python tools/images_to_webp.py"
+            exit 1
+          fi
+          echo "All $(find dist -type f -iname '*.webp' | wc -l) images are WebP."
+
+      # .htaccess ships from public/ and handles the SPA rewrite, so verify it
+      # made it into the build rather than silently missing from the upload.
+      - name: Verify .htaccess was bundled
+        run: |
+          test -f dist/.htaccess || { echo "::error::dist/.htaccess missing - SPA routing will 404"; exit 1; }
+          grep -q 'RewriteEngine' dist/.htaccess || { echo "::error::dist/.htaccess has no rewrite rules"; exit 1; }
+          echo ".htaccess present with rewrite rules."
+
+      - name: Deploy (FTP)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.6
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftp
+          port: '21'
+          security: loose
+          timeout: 60000
+          log-level: verbose
+          local-dir: ./dist/
+          # Falls back to the known path if the optional secret is not set.
+          server-dir: ${{ secrets.FTP_SERVER_DIR || '/esprit.ieee.tn/' }}
+          # dist/ only ever contains the build, but be explicit. Note that
+          # .htaccess must NOT be excluded - it carries the SPA rewrite.
+          exclude: |
+            .git
+            .github
+            .kilo
+          dry-run: false

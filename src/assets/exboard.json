@@ -1,77 +1,74 @@
 [
     {
-      "name": "Adam Lassidi ",
-      "email": "adam.lassidi@ieee.org",
-      "position": "Chairman",
-      "fb": "https://www.facebook.com/LDA99Y",
-      "insta": "https://www.instagram.com/adam_with.an_a/",
-      "linkedin": "https://www.linkedin.com/in/adam-lassidi-647793272/",
-      "img": "adam.webp"
+        "name": "Yosr Samaali",
+        "email": "yosr.samaali@ieee.org",
+        "position": "Chairman",
+        "fb": "https://www.facebook.com/yosr.samaali.2025",
+        "insta": "https://www.instagram.com/yosr.samaali_/",
+        "linkedin": "https://www.linkedin.com/in/yosr-samaali-08aa322a5/",
+        "img": "chairSB.webp"
     },
     {
-      "name": "Yosr Samaali",
-      "email": "yosr.samaali@ieee.org",
-      "position": "Vice Chair",
-      "fb": "https://www.facebook.com/yosr.samaali.2025",
-      "insta": "https://www.instagram.com/yosr.samaali_/",
-      "linkedin": "https://www.linkedin.com/in/yosr-samaali-08aa322a5/ ",
-      "img": "yosr.webp"
+        "name": "Firas Salhi",
+        "email": "salhi.firas@ieee.org",
+        "position": "Vice Chair",
+        "fb": "https://www.facebook.com/firas.salhi.425567",
+        "insta": "",
+        "linkedin": "",
+        "img": "viceChair.webp"
     },
     {
-      "name": "Ilyes Ben Hammouda",
-      "email": "ilyes.benhammouda@ieee.org",
-      "position": "Secretary",
-      "fb": "https://www.facebook.com/Ilyes.Ben.Hammouda.02",
-      "insta": "https://www.instagram.com/ily3s.bh/",
-      "linkedin": "https://www.linkedin.com/in/ilyes-bh/",
-      "img": "ilyes.webp"
+        "name": "Nourine Raddadi",
+        "email": "nourine.raddadi@ieee.org",
+        "position": "Secretary",
+        "fb": "https://www.facebook.com/nourineraddadi/",
+        "insta": "",
+        "linkedin": "https://www.linkedin.com/in/nourine-raddadi/",
+        "img": "secretery.webp"
     },
     {
-      "name": "Maram bessaoud",
-      "email": "maram.bessaoud@ieee.org",
-      "position": "Treasurer",
-      "fb": "https://www.facebook.com/maram.be.359",
-      "insta": "https://www.instagram.com/marambsd/",
-      "linkedin": "",
-      "img": "maram.jpeg"
+        "name": "Amen allah klouz",
+        "email": "amenallah.klouz@ieee.org",
+        "position": "Treasurer",
+        "fb": "https://www.facebook.com/amenallah.klouz.2025",
+        "insta": "https://www.instagram.com/amen_klouz/",
+        "linkedin": "https://www.linkedin.com/in/amen-klouz-96ab54344/",
+        "img": "treso.webp"
     },
     {
-      "name": "Mahmoud Belghaïeb ",
-      "email": "mahmoud.belghaieb@ieee.org",
-      "position": "Human Resources",
-      "fb": "https://www.facebook.com/MahmoudBel.17",
-      "insta": "https://www.instagram.com/mahmoud.belg/",
-      "linkedin": "https://www.linkedin.com/in/mahmoud-belghaieb-45bb64306/",
-      "img": "mahmoud.webp"
+        "name": "Adem Fennani",
+        "email": "adem.fennani@ieee.org",
+        "position": "Human Resources",
+        "fb": "https://www.facebook.com/share/17d9MeWx1A/",
+        "insta": "https://www.instagram.com/adem_fennani?igsh=aWZhNngxanpxbTNs",
+        "linkedin": "https://www.linkedin.com/in/adem-fennani",
+        "img": "RH.webp"
     },
     {
-      "name": "Amina Bayoudh",
-      "email": "amina.bayoudh@ieee.org",
-      "position": "Media Manager",
-      "fb": "https://www.facebook.com/aminabayoudh.o",
-      "insta": "https://www.instagram.com/amina.bayoudh_/",
-      "linkedin": "",
-      "img": "amina.jpeg"
+        "name": "Amina Bayoudh",
+        "email": "amina.bayoudh@ieee.org",
+        "position": "Media Manager",
+        "fb": "https://www.facebook.com/aminabayoudh.o",
+        "insta": "https://www.instagram.com/amina.bayoudh_/",
+        "linkedin": "",
+        "img": "mediamanager.webp"
     },
     {
-      "name": "Mohamed Mehdi Lakhzouri",
-      "email": "mahdi.lakhzouri@ieee.org",
-      "position": "webmaster",
-      "fb": "https://www.facebook.com/Mehdi.lakhzouri/",
-      "insta": "https://www.instagram.com/mahdi_lakhzouri/",
-      "linkedin": "https://www.linkedin.com/in/mohamed-mehdi-lakhzouri-6945a324a/",
-      "img": "mehdi.webp"
+        "name": "Mimouna Med Aziz",
+        "email": "medazizmimouna@ieee.org",
+        "position": "Webmaster",
+        "fb": "https://www.facebook.com/aziz.mimouna.3/",
+        "insta": "https://www.instagram.com/aziz_mimouna/",
+        "linkedin": "https://www.linkedin.com/in/mimouna-med-aziz-274a5530a/",
+        "img": "webmaster.webp"
     },
     {
-      "name": "Mohamed Bouzayani",
-      "email": "Mohamed.bouzayani@ieee.org",
-      "position": "project manager",
-      "fb": "https://www.facebook.com/mouhammed2000",
-      "insta": null,
-      "linkedin": "https://www.linkedin.com/in/mohamed-bouzayani/",
-      "img": "bouzayeni.webp"
+        "name": "Hamouda Ben Abdennebi",
+        "email": "hamouda.ben.abdennebi@ieee.org",
+        "position": "Vice Chair Technical Activities",
+        "fb": "https://www.facebook.com/hamouda.benabdennebi/",
+        "insta": "https://www.instagram.com/hamouda_ben_abdennebi/",
+        "linkedin": "https://www.linkedin.com/in/hamouda-ben-abdennebi-0177a2252/",
+        "img": "vicechairTechnicalactivities.webp"
     }
-
-    
-  ]
-  
+]

@@ -1,0 +1,227 @@
+/**
+ * ============================================================================
+ *  FLYING PEGASUS — presentation layer
+ * ============================================================================
+ *  The canvas is fixed and never intercepts input. Only the toggle pill opts
+ *  back into pointer events, so links, buttons and text underneath stay usable.
+ * ============================================================================
+ */
+
+.pegasus-overlay {
+  --pegasus-z: 30;
+  --pegasus-size: 34vw;
+  --pegasus-ink: #f3edff;
+  --pegasus-accent: #b388ff;
+  --pegasus-warm: #ffcf9c;
+
+  position: fixed;
+  inset: 0;
+  z-index: var(--pegasus-z);
+  pointer-events: none;
+  /* A new layer so the canvas animation never repaints the page behind it. */
+  contain: layout style;
+}
+
+.pegasus-overlay__stage {
+  position: absolute;
+  inset: 0;
+  opacity: 1;
+  transition: opacity 480ms ease;
+}
+
+/* The canvas covers the viewport but is inert. `height` is explicit because
+   the site reset gives every canvas `height: auto`. */
+.pegasus-overlay__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+
+/* Static stand-in: same box as the 3D plane so the swap has no jump. The warm
+   rim keeps the cut-out legible on the navy backdrop without a plate. */
+.pegasus-overlay__fallback {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--pegasus-size);
+  max-width: none;
+  height: auto;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  user-select: none;
+  opacity: 1;
+  transition: opacity 700ms ease;
+  filter: drop-shadow(0 0 44px rgba(255, 176, 102, 0.22))
+    drop-shadow(0 0 16px rgba(140, 118, 255, 0.26));
+}
+
+/* Before the texture has decoded, and whenever GL is unavailable, the static
+   image carries the whole layer. */
+.pegasus-overlay[data-state="loading"] .pegasus-overlay__canvas,
+.pegasus-overlay[data-state="fallback"] .pegasus-overlay__canvas {
+  opacity: 0;
+}
+
+.pegasus-overlay[data-state="live"] .pegasus-overlay__canvas {
+  opacity: 1;
+}
+
+.pegasus-overlay[data-state="live"] .pegasus-overlay__fallback {
+  opacity: 0;
+}
+
+/* Toggle. Sits below the navbar in the stack but above the page, and is the
+   only interactive node in this layer. */
+.pegasus-overlay__toggle {
+  position: absolute;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.72rem 0.5rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(179, 136, 255, 0.24);
+  background: rgba(7, 8, 37, 0.62);
+  color: rgba(243, 237, 255, 0.74);
+  font-family: var(--font-sans-editorial, "Montserrat", system-ui, sans-serif);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: color 220ms ease, border-color 220ms ease, background-color 220ms ease,
+    opacity 220ms ease, transform 220ms ease;
+}
+
+.pegasus-overlay__toggle:hover {
+  color: #fff;
+  border-color: rgba(179, 136, 255, 0.5);
+  background: rgba(12, 13, 52, 0.8);
+}
+
+.pegasus-overlay__toggle:focus-visible {
+  outline: 2px solid var(--pegasus-accent);
+  outline-offset: 3px;
+}
+
+.pegasus-overlay__toggle:active {
+  transform: scale(0.97);
+}
+
+.pegasus-overlay__toggle svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: var(--pegasus-warm);
+}
+
+.pegasus-overlay__switch {
+  width: 22px;
+  height: 12px;
+  flex: none;
+  border-radius: 999px;
+  background: rgba(179, 136, 255, 0.32);
+  position: relative;
+  transition: background-color 220ms ease;
+}
+
+.pegasus-overlay__switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 12px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f6f1ff;
+  transition: transform 220ms ease, background-color 220ms ease;
+}
+
+/* While the figure crosses copy it steps back so the words stay legible. The
+   live canvas does this in its shader; this rule covers the static fallback,
+   which has no shader. */
+.pegasus-overlay[data-dim="true"]:not([data-state="live"]) .pegasus-overlay__fallback {
+  opacity: 0.22;
+}
+
+/* Off: the stage disappears, the pill stays so the visitor can bring it back. */
+.pegasus-overlay[data-enabled="false"] .pegasus-overlay__stage {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Suspended: hidden by the host page (the hero already has its own Pegasus)
+   but still enabled — the toggle keeps its normal, active styling. */
+.pegasus-overlay[data-suspended="true"] .pegasus-overlay__stage {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Nothing to show yet, so the pill would only be confusing: take it out of
+   the tab order as well. */
+.pegasus-overlay[data-suspended="true"] .pegasus-overlay__toggle {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.pegasus-overlay[data-enabled="false"] .pegasus-overlay__toggle {
+  color: rgba(243, 237, 255, 0.5);
+  border-color: rgba(179, 136, 255, 0.14);
+}
+
+.pegasus-overlay[data-enabled="false"] .pegasus-overlay__switch {
+  background: rgba(179, 136, 255, 0.16);
+}
+
+.pegasus-overlay[data-enabled="false"] .pegasus-overlay__switch::after {
+  transform: translateX(-10px);
+  background: rgba(246, 241, 255, 0.55);
+}
+
+.pegasus-overlay[data-enabled="false"] .pegasus-overlay__toggle svg {
+  color: rgba(255, 207, 156, 0.5);
+}
+
+@media (max-width: 767px) {
+  .pegasus-overlay__toggle {
+    gap: 0.4rem;
+    padding: 0.45rem 0.6rem 0.45rem 0.5rem;
+    font-size: 0.58rem;
+  }
+
+  .pegasus-overlay__switch {
+    width: 20px;
+  }
+
+  .pegasus-overlay__switch::after {
+    left: 11px;
+  }
+}
+
+/* Respecting the preference is handled in JS (slower beat, no particles), but
+   the CSS chrome should also stop insisting. */
+@media (prefers-reduced-motion: reduce) {
+  .pegasus-overlay__toggle,
+  .pegasus-overlay__toggle *,
+  .pegasus-overlay__stage,
+  .pegasus-overlay__canvas,
+  .pegasus-overlay__fallback {
+    transition-duration: 1ms;
+  }
+}
+
+@media print {
+  .pegasus-overlay {
+    display: none;
+  }
+}
