@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-      images: ["/og.png"],
+      images: ["/og.webp"],
     title: "Our Units - IEEE ESPRIT SB",
     description:
       "Explore our various IEEE Technical Societies, each dedicated to a specialized area of engineering and technology.",

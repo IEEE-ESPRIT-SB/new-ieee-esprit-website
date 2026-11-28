@@ -15,7 +15,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-      images: ["/og.png"],
+      images: ["/og.webp"],
     title: "Events - IEEE ESPRIT Student Branch",
     description:
       "Discover extraordinary events, workshops, and competitions organized by IEEE ESPRIT Student Branch.",

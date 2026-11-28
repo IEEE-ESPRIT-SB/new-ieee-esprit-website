@@ -14,7 +14,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-      images: ["/og.png"],
+      images: ["/og.webp"],
     title: "About Us | IEEE ESPRIT SB",
     description:
       "Découvrez l'équipe, les distinctions et l'impact d'IEEE ESPRIT Student Branch.",
@@ -32,7 +32,7 @@ const organizationJsonLd = {
   "@type": "Organization",
   name: "IEEE ESPRIT Student Branch",
   url: "https://ieee-esprit.tn",
-  logo: "https://ieee-esprit.tn/ieee-logo.png",
+  logo: "https://ieee-esprit.tn/ieee-logo.webp",
   sameAs: [
     "https://www.facebook.com/IEEE.ESPRIT.SB/",
     "https://www.instagram.com/ieee.esprit.sb/",

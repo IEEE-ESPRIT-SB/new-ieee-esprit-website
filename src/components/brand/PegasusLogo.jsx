@@ -1,6 +1,6 @@
 import "./PegasusLogo.css";
 
-/** Intrinsic size of the trimmed pegas-01-01.png (994x849 of art). */
+/** Intrinsic size of the trimmed pegas-01-01.webp (994x849 of art). */
 const LOGO_WIDTH = 103;
 const LOGO_HEIGHT = 88;
 

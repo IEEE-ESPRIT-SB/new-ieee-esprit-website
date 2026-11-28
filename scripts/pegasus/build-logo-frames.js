@@ -1,7 +1,7 @@
 /**
- * Builds the flying frame sequence from public/images/PEGASUS.PNG.
+ * Builds the flying frame sequence from public/images/PEGASUS.webp.
  *
- * That file is a 736x736 JPEG (despite the extension) of the branch's Pegasus
+ * That file is the branch's Pegasus
  * logo rendered on a near-black backdrop. It has no alpha, so the first job is
  * to recover a matte from the luminance: the backdrop sits below ~24, the lit
  * figure above ~110. Luminance-as-coverage keeps the soft smoky edge of the
@@ -36,7 +36,7 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.join(__dirname, "..", "..");
-const SRC = path.join(ROOT, "public", "images", "PEGASUS.PNG");
+const SRC = path.join(ROOT, "public", "images", "PEGASUS.webp");
 const CUTOUT_PATH = path.join(ROOT, "public", "images", "pegasus-logo.webp");
 const SHEET_PATH = path.join(ROOT, "public", "images", "pegasus-logo-flight.webp");
 const MANIFEST = path.join(ROOT, "src", "lib", "pegasusFrames.js");

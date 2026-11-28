@@ -9,7 +9,7 @@
     "numberOfActivities": 103,
     "foundation": "2021",
     "color": "#025C99",
-    "logo": "/images/AESS-MTTSColor.png"
+    "logo": "/images/AESS-MTTSColor.webp"
   },
   "CIS": {
     "name": "CIS",
@@ -21,7 +21,7 @@
     "numberOfActivities": 43,
     "foundation": "2022",
     "color": "#65aecf",
-    "logo": "/images/CIS Color.png"
+    "logo": "/images/CIS Color.webp"
   },
   "CS": {
     "name": "CS",
@@ -33,7 +33,7 @@
     "numberOfActivities": 90,
     "foundation": "2018",
     "color": "#faa41a",
-    "logo": "/images/CS Color.png"
+    "logo": "/images/CS Color.webp"
   },
   "EMBS": {
     "name": "EMBS",
@@ -45,7 +45,7 @@
     "numberOfActivities": 0,
     "foundation": "",
     "color": "#0E8F7E",
-    "logo": "/images/EMBS Color.png"
+    "logo": "/images/EMBS Color.webp"
   },
   "IIP": {
     "name": "IAS IES PES",
@@ -57,7 +57,7 @@
     "numberOfActivities": 272,
     "foundation": "2023",
     "color": "#008d49",
-    "logo": "/images/ies-ias-pes.png"
+    "logo": "/images/ies-ias-pes.webp"
   },
   "RAS": {
     "name": "RAS",
@@ -69,7 +69,7 @@
     "numberOfActivities": 72,
     "foundation": "2020",
     "color": "#60256a",
-    "logo": "/images/RAS Color.png"
+    "logo": "/images/RAS Color.webp"
   },
   "SIGHT": {
     "name": "SIGHT",
@@ -81,7 +81,7 @@
     "numberOfActivities": 102,
     "foundation": "2021",
     "color": "#e87722",
-    "logo": "/images/SIGHT Color.png"
+    "logo": "/images/SIGHT Color.webp"
   },
   "WIE": {
     "name": "WIE",
@@ -93,6 +93,6 @@
     "numberOfActivities": 90,
     "foundation": "2018",
     "color": "#74308c",
-    "logo": "/images/WIE-01.png"
+    "logo": "/images/WIE-01.webp"
   }
 }

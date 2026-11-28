@@ -1,9 +1,9 @@
-// Generator for `public/og.png`.
+// Generator for `public/og.webp`.
 //
 // This used to live at `src/app/opengraph-image.tsx` as a Next.js file
 // convention, but that exports an extensionless `opengraph-image` file, so the
 // generated meta tag became `.../opengraph-image?<hash>` which most crawlers
-// will not render. The rendered PNG now lives at `public/og.png` and the
+// will not render. The rendered image now lives at `public/og.webp` and the
 // metadata in `src/app/layout.jsx` points at it directly.
 //
 // To regenerate: run `next build`, then copy `dist/opengraph-image` from a

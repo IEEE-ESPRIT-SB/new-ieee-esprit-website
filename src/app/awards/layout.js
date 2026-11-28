@@ -14,7 +14,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-      images: ["/og.png"],
+      images: ["/og.webp"],
     title: "Awards - IEEE ESPRIT SB",
     description:
       "Recognition received by IEEE ESPRIT Student Branch chapters for innovation, engagement and service.",

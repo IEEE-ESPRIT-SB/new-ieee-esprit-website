@@ -5,9 +5,9 @@
 export const SITE_URL = "https://ieee-esprit.tn";
 
 export const OG_IMAGE = {
-  url: "/og.png",
+  url: "/og.webp",
   width: 1200,
   height: 630,
-  type: "image/png",
+  type: "image/webp",
   alt: "IEEE ESPRIT Student Branch — the largest student branch in the IEEE Tunisia Section and Region 8",
 };
