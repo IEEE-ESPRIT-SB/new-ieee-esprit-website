@@ -32,9 +32,8 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      # This project is Vite, so `npm run build` emits ./dist/ (there is no
-      # Next.js ./out/ here). Every static asset in public/ is copied verbatim
-      # into dist/, which is exactly what gets uploaded.
+      # Next.js static export (output: 'export', distDir: 'dist' in next.config.ts).
+      # `npm run build` emits ./dist/ and copies public/ assets into it.
       - name: Build
         run: npm run build
 
@@ -59,11 +58,10 @@ jobs:
           fi
           echo "All $(find dist -type f -iname '*.webp' | wc -l) images are WebP."
 
-      # .htaccess ships from public/ and handles the SPA rewrite, so verify it
-      # made it into the build rather than silently missing from the upload.
+      # .htaccess ships from public/ for Apache hosting; verify it made it into dist/.
       - name: Verify .htaccess was bundled
         run: |
-          test -f dist/.htaccess || { echo "::error::dist/.htaccess missing - SPA routing will 404"; exit 1; }
+          test -f dist/.htaccess || { echo "::error::dist/.htaccess missing from dist"; exit 1; }
           grep -q 'RewriteEngine' dist/.htaccess || { echo "::error::dist/.htaccess has no rewrite rules"; exit 1; }
           echo ".htaccess present with rewrite rules."
 
