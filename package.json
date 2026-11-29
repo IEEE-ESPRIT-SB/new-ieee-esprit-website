@@ -6,15 +6,10 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "pegasus:frames": "node scripts/pegasus/build-frames.js",
-    "pegasus:verify": "node scripts/pegasus/verify-frames.js",
-    "pegasus:sync": "node scripts/pegasus/sync-overlay.js"
+    "lint": "next lint"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "^6.7.2",
-    "@react-three/drei": "^10.7.9",
-    "@react-three/fiber": "^9.8.1",
     "framer-motion": "^12.23.0",
     "gsap": "^3.15.0",
     "lucide-react": "^0.525.0",
@@ -24,9 +19,7 @@
     "react-icons": "^5.5.0",
     "react-paginate": "^8.3.0",
     "sass": "^1.89.2",
-    "swiper": "^11.2.10",
-    "three": "^0.186.1",
-    "typewriter-effect": "^2.22.0"
+    "swiper": "^11.2.10"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",

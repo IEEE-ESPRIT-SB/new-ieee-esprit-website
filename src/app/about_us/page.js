@@ -9,6 +9,7 @@ import AwardsCarousel from '../../components/awards/AwardsCarousel';
 import LocationSection from '../../components/location/LocationSection';
 import StatisticsSection from '../../components/stats/StatisticsSection';
 import { SectionHeading, Reveal } from '../../components/ui/Reveal';
+import PageHero from '../../components/shared/PageHero';
 import exboard from '../../assets/exboard.json';
 import './about.css';
 
@@ -63,14 +64,18 @@ export default function AboutUs() {
 
       <SiteNav />
 
-      <main className={`editorial-page about-main ${loadingComplete ? 'loaded' : ''}`}>
+      <main id="main-content" className={`about-main ${loadingComplete ? 'loaded' : ''}`}>
+        <PageHero
+          chip="About Us"
+          title="Meet Our Executive Committee"
+          subtitle="The officers who lead IEEE ESPRIT Student Branch year to year, coordinating chapters and driving impact across Region 8."
+        />
         <section className="editorial-section">
           <div className="editorial-shell">
             <SectionHeading
               index="01"
               title="Executive Committee"
-              as="h1"
-              lede="The officers who run the branch year to year, and the chapters they coordinate with."
+              lede="The team behind the branch's vision, operations, and community."
             />
 
             <Reveal delay={0.1}>

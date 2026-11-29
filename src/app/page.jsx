@@ -1,255 +1,244 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, ChevronDown, Cpu, Globe, Network, Trophy, Users, Calendar, MapPin } from "lucide-react";
 import SiteNav from "../components/navbar/EditorialNav";
-import MagneticButton from "../components/ui/MagneticButton";
-import { FadeIn, Reveal } from "../components/ui/Reveal";
-import "./hero.css";
+import Container from "../components/shared/Container";
+import Section from "../components/shared/Section";
+import SectionHeader from "../components/shared/SectionHeader";
+import ScrollReveal from "../components/shared/ScrollReveal";
+import StatCard from "../components/shared/StatCard";
+import GradientBlob from "../components/shared/GradientBlob";
+import Button from "../components/shared/Button";
+import eventsData from "../assets/events.json";
 import "./home.css";
 
-const PegasusIntro = dynamic(() => import("../components/three/PegasusIntro"), {
-  ssr: false,
-});
-
-gsap.registerPlugin(ScrollTrigger);
-
-/*
- * The Pegasus is no longer mounted here. One figure flies for the whole site,
- * from the global `PegasusOverlay` layer (see `src/app/layout.jsx`), so the home
- * page does not need a second copy of the same mark. `PegasusFigure` is still
- * in the repo: import it and its CSS here, render it inside `.hero-stage__art`,
- * and restore the pinned timeline in the effect below to bring the dive back.
- */
-
-const FACTS = [
-  { index: "01", label: "Founded", value: "2017" },
-  { index: "02", label: "Members", value: "1200+" },
-  { index: "03", label: "Units", value: "08" },
+const STATS = [
+  { value: 315, suffix: "+", label: "Members", description: "Active student members across all chapters" },
+  { value: 8, suffix: "", label: "Chapters", description: "Technical and affinity chapters" },
+  { value: 170, suffix: "+", label: "Activities", description: "Workshops, competitions and events yearly" },
+  { value: 2017, suffix: "", label: "Founded", description: "Serving ESPRIT students since 2017" },
 ];
 
-// Mirrors the eight entries in `src/assets/units.json`. `IIP` is a single unit
-// that brings together the IAS, IES and PES societies.
-const CHAPTERS = [
-  "AESS / MTT-S",
-  "CIS",
-  "CS",
-  "EMBS",
-  "IIP",
-  "RAS",
-  "SIGHT",
-  "WIE",
+const INITIATIVES = [
+  { icon: Cpu, title: "Technical Workshops", description: "Hands-on sessions in AI, embedded systems, software, robotics, and emerging technologies led by students and industry experts.", color: "#7f00ff" },
+  { icon: Trophy, title: "Competitions", description: "Hackathons, coding challenges, and engineering contests that push members to build, compete, and excel.", color: "#6366f1" },
+  { icon: Globe, title: "Community Impact", description: "Outreach, humanitarian technology, and initiatives that use engineering skills for real social good.", color: "#a855f7" },
+  { icon: Network, title: "Professional Network", description: "Connections with IEEE Tunisia Section, Region 8, industry partners, and a global community of engineers.", color: "#b388ff" },
 ];
 
-const INDEX = [
-  {
-    index: "01",
-    title: "About us",
-    href: "/about_us",
-    copy: "The executive committee, the statistics, and where to find us on campus.",
-  },
-  {
-    index: "02",
-    title: "Events",
-    href: "/events",
-    copy: "Fifty-one events across workshops, competitions and community gatherings.",
-  },
-  {
-    index: "03",
-    title: "Units",
-    href: "/units",
-    copy: "Eight chapters, each with its own programme.",
-  },
+const REASONS = [
+  { icon: Network, title: "Regional Impact", description: "The largest student branch in the IEEE Tunisia Section and Region 8, with a track record of excellence and recognition.", color: "#7f00ff" },
+  { icon: Cpu, title: "Learn by Building", description: "From workshops to real projects, members gain practical skills across multiple technical domains and IEEE societies.", color: "#6366f1" },
+  { icon: Users, title: "A Driven Community", description: "Join hundreds of passionate students, collaborate across eight chapters, and grow as an engineer and leader.", color: "#b388ff" },
 ];
 
 export default function Home() {
-  const [introRevealed, setIntroRevealed] = useState(false);
-  const [introDone, setIntroDone] = useState(false);
-  const heroRef = useRef(null);
-  const introRef = useRef(null);
-
-  useEffect(() => {
-    if (!introDone) return undefined;
-    const hero = heroRef.current;
-    const intro = introRef.current;
-    if (!hero || !intro) return undefined;
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-
-    const ctx = gsap.context(() => {
-      // The page content arrives once the hero has been left behind. Without a
-      // figure to dive with, there is nothing to pin: the hero simply scrolls
-      // away and the flying layer keeps going above it.
-      gsap.fromTo(
-        intro,
-        { y: 70, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.9,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: intro,
-            start: "top 88%",
-            once: true,
-          },
-        }
-      );
-    }, hero);
-
-    // Fonts can settle after mount and move the trigger.
-    const refresh = () => ScrollTrigger.refresh();
-    if (document.fonts?.ready) document.fonts.ready.then(refresh);
-    window.addEventListener("load", refresh);
-
-    return () => {
-      window.removeEventListener("load", refresh);
-      ctx.revert();
-    };
-  }, [introDone]);
-
+  const reduceMotion = useReducedMotion();
+  const featured = (Array.isArray(eventsData) ? eventsData : []).filter((e) => e.img).slice(0, 3);
 
   return (
     <>
-      <PegasusIntro
-        onReveal={() => setIntroRevealed(true)}
-        onComplete={() => setIntroDone(true)}
-      />
-
       <SiteNav />
+      <main id="main-content">
+        {/* Hero */}
+        <section className="home-hero">
+          <div aria-hidden="true" className="home-hero__grid mesh-grid" />
+          <GradientBlob color="accent" size="xl" className="home-hero__blob home-hero__blob--a" />
+          <GradientBlob color="blue" size="xl" className="home-hero__blob home-hero__blob--b" />
+          <GradientBlob color="violet" size="md" className="home-hero__blob home-hero__blob--c" />
+          <div aria-hidden="true" className="wash-vignette" />
 
-      <main
-        ref={heroRef}
-        className="hero-stage"
-        style={{
-          opacity: introRevealed ? 1 : 0,
-          transition: introRevealed ? "none" : "opacity 0.2s ease-out",
-        }}
-      >
-        {/* Ambient bloom where the hero mark used to sit. The only Pegasus on
-            the site is the flying layer, mounted once in the root layout. */}
-        <div className="hero-stage__art" aria-hidden="true">
-          <div className="hero-stage__glow" />
-        </div>
+          <Container size="mid" className="home-hero__content">
+           
 
-        <div className="editorial-shell hero-stage__inner">
-          {introDone ? (
-            <>
-              <div className="hero-stage__eyebrow">
-                
+            <motion.h1
+              className="home-hero__title"
+              initial={reduceMotion ? false : { opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+            >
+              IEEE ESPRIT
+              <span className="home-hero__title-accent gradient-text"> Student Branch</span>
+            </motion.h1>
 
-                <FadeIn delay={0} y={16}>
-                  <h1
-                    className="hero-stage__title display-xl"
-                    aria-label="IEEE ESPRIT Student Branch"
-                    data-pegasus-anchor="true"
-                  >
-                    <span className="hero-stage__line">IEEE ESPRIT</span>
-                    <span className="hero-stage__line hero-stage__line--indent">Student Branch</span>
-                  </h1>
-                </FadeIn>
-              </div>
+            <motion.p
+              className="home-hero__subtitle"
+              initial={reduceMotion ? false : { opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
+              The largest student branch in the IEEE Tunisia Section and in Region 8. Founded in 2017, we empower ESPRIT students through eight chapters, technical excellence, and community impact.
+            </motion.p>
 
-              <FadeIn delay={0.55} className="hero-stage__foot">
-                <p className="body-dim hero-stage__lede">
-                  IEEE ESPRIT Student Branch was the largest student branch in the IEEE Tunisia Section
-                  and in Region 8. Founded in 2017, it now runs eight chapters and more than a
-                  hundred and seventy activities a year.
-                </p>
+            <motion.div
+              className="home-hero__actions"
+              initial={reduceMotion ? false : { opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+            >
+              <Button to="/about_us" variant="primary" glow>Discover Us <ArrowRight size={18} aria-hidden="true" /></Button>
+              <Button to="/events" variant="ghost">Explore Events</Button>
+            </motion.div>
 
-                <dl className="hero-stage__facts">
-                  {FACTS.map((fact) => (
-                    <div key={fact.index}>
-                      <dt className="label">
-                        <span className="hero-stage__fact-index" style={{ marginRight: "0.5rem" }}>
-                          {fact.index}
-                        </span>
-                        {fact.label}
-                      </dt>
-                      <dd className="hero-stage__fact-value">{fact.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </FadeIn>
+            <motion.div
+              className="home-hero__stats"
+              initial={reduceMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.5 }}
+            >
+              {[{ v: "300+", l: "Members" }, { v: "8", l: "Chapters" }, { v: "170+", l: "Activities/Year" }].map((s) => (
+                <div key={s.l} className="home-hero__stat">
+                  <div className="home-hero__stat-value">{s.v}</div>
+                  <div className="home-hero__stat-label">{s.l}</div>
+                </div>
+              ))}
+            </motion.div>
+          </Container>
 
-              <FadeIn delay={0.75} className="hero-stage__actions">
-                <MagneticButton href="/about_us" label="About us" cursor="Go" variant="solid" />
-                <MagneticButton href="/units" label="Our units" cursor="Go" />
-                <MagneticButton href="/events" label="Events" cursor="Go" />
-              </FadeIn>
+          <motion.div
+            aria-hidden="true"
+            className="home-hero__scroll"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1 }}
+          >
+            <span className="home-hero__scroll-text">Scroll</span>
+            <ChevronDown size={16} className="home-hero__scroll-icon" />
+          </motion.div>
+        </section>
 
-              <FadeIn delay={0.95} className="hero-stage__scroll">
-                <span className="hero-stage__scroll-track" aria-hidden="true">
-                  <span className="hero-stage__scroll-mark" />
-                </span>
-                <span className="label">Scroll</span>
-              </FadeIn>
-            </>
-          ) : (
-            <div className="hero-stage__eyebrow" aria-hidden="true" style={{ visibility: "hidden" }}>
-              <h1 className="hero-stage__title display-xl">
-                <span className="hero-stage__line">IEEE ESPRIT</span>
-                <span className="hero-stage__line hero-stage__line--indent">Student Branch</span>
-              </h1>
+        {/* Stats */}
+        <Section tone="deep" wash="top">
+          <Container>
+            <div className="home-stats-grid">
+              {STATS.map((stat, i) => (
+                <ScrollReveal key={stat.label} delay={i * 0.1} className="h-full">
+                  <StatCard {...stat} className="h-full" />
+                </ScrollReveal>
+              ))}
             </div>
-          )}
-        </div>
-      </main>
+          </Container>
+        </Section>
 
-      <section ref={introRef} className="home-intro editorial-section">
-        <div className="editorial-shell">
-          <div className="editorial-heading">
-            <Reveal>
-              <p className="home-intro__lede">
-                We are the <em>largest</em> student branch in the IEEE Tunisia Section and in
-                Region&nbsp;8.
-              </p>
-            </Reveal>
+        {/* Initiatives */}
+        <Section>
+          <Container>
+            <ScrollReveal>
+              <SectionHeader
+                chip="What We Do"
+                title="Building the Future Together"
+                subtitle="A full ecosystem of learning, building, and competing — designed to turn ESPRIT students into engineers who lead with impact."
+                className="home-section-header"
+              />
+            </ScrollReveal>
+            <div className="home-initiatives-grid">
+              {INITIATIVES.map((item, i) => {
+                const Icon = item.icon;
+                return (
+                  <ScrollReveal key={item.title} delay={i * 0.1} className="h-full">
+                    <div className="glass home-initiative-card card-hover" style={{ borderColor: `${item.color}22` }}>
+                      <div className="home-initiative-card__icon" style={{ background: `${item.color}18` }}>
+                        <Icon size={24} style={{ color: item.color }} aria-hidden="true" />
+                      </div>
+                      <h3 className="home-initiative-card__title">{item.title}</h3>
+                      <p className="home-initiative-card__desc">{item.description}</p>
+                    </div>
+                  </ScrollReveal>
+                );
+              })}
+            </div>
+          </Container>
+        </Section>
 
-            <Reveal delay={0.1}>
-              <p className="body-dim home-intro__body">
-                Founded in 2017, IEEE ESPRIT Student Branch has grown into eight chapters,
-                running more than a hundred and seventy activities a year.
-              </p>
-            </Reveal>
+        {/* Why */}
+        <Section tone="deep" wash="bottom-right">
+          <Container>
+            <ScrollReveal>
+              <SectionHeader
+                chip="Why IEEE ESPRIT SB"
+                title="Where Ambition Meets Opportunity"
+                subtitle="More than a student branch — a community, a launchpad, and a place to grow your technical and leadership potential."
+                className="home-section-header"
+              />
+            </ScrollReveal>
+            <div className="home-why-grid">
+              {REASONS.map((item, i) => {
+                const Icon = item.icon;
+                return (
+                  <ScrollReveal key={item.title} delay={i * 0.12} className="h-full">
+                    <div className="glass home-why-card card-hover">
+                      <div className="home-why-card__line" style={{ color: item.color }} aria-hidden="true" />
+                      <div className="home-why-card__icon" style={{ background: `${item.color}15` }}>
+                        <Icon size={28} style={{ color: item.color }} aria-hidden="true" />
+                      </div>
+                      <h3 className="home-why-card__title">{item.title}</h3>
+                      <p className="home-why-card__desc">{item.description}</p>
+                    </div>
+                  </ScrollReveal>
+                );
+              })}
+            </div>
+          </Container>
+        </Section>
 
-            <Reveal delay={0.2}>
-              <ul className="home-intro__chapters" aria-label="Chapters">
-                {CHAPTERS.map((chapter) => (
-                  <li key={chapter} className="home-intro__chapter">
-                    {chapter}
-                  </li>
+        {/* Featured Events */}
+        {featured.length > 0 && (
+          <Section>
+            <Container>
+              <div className="home-events-head">
+                <ScrollReveal>
+                  <SectionHeader chip="Latest Events" title="From Workshops to the Big Stage" subtitle="Real events. Real impact. Real community." align="left" />
+                </ScrollReveal>
+                <ScrollReveal direction="left">
+                  <Link href="/events" className="home-events-all">
+                    View all events <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                </ScrollReveal>
+              </div>
+              <div className="home-events-grid">
+                {featured.map((event, i) => (
+                  <ScrollReveal key={`${event.title}-${i}`} delay={i * 0.1} className="h-full">
+                    <Link href="/events" className="glass home-event-card card-hover">
+                      <div className="home-event-card__img-wrap">
+                        <img src={`/assets/events/${event.img}`} alt={event.title} loading="lazy" className="home-event-card__img" />
+                        <div className="home-event-card__img-overlay" />
+                        <span className="home-event-card__cat">{event.category || "Event"}</span>
+                      </div>
+                      <div className="home-event-card__body">
+                        <div className="home-event-card__meta">
+                          <span><Calendar size={12} aria-hidden="true" /> {event.date || event.dateLabel || ""}</span>
+                          <span><MapPin size={12} aria-hidden="true" /> {event.location}</span>
+                        </div>
+                        <h3 className="home-event-card__title">{event.title}</h3>
+                        <p className="home-event-card__desc">{event.description || "Details coming soon."}</p>
+                      </div>
+                    </Link>
+                  </ScrollReveal>
                 ))}
-              </ul>
-            </Reveal>
-          </div>
+              </div>
+            </Container>
+          </Section>
+        )}
 
-          <Reveal delay={0.3} className="home-intro__note">
-            <p className="label">In short</p>
-            <p className="body-dim">
-              Eight chapters, one branch, and a calendar of workshops, competitions and
-              community events maintained by student volunteers.
-            </p>
-          </Reveal>
-
-          <nav className="home-index" aria-label="Site sections">
-            {INDEX.map((cell) => (
-              <a
-                key={cell.href}
-                href={cell.href}
-                className="home-index__cell"
-                data-cursor="Go"
-              >
-                <span className="home-index__index label label-accent">{cell.index}</span>
-                <span className="home-index__title">{cell.title}</span>
-                <span className="home-index__copy body-dim">{cell.copy}</span>
-              </a>
-            ))}
-          </nav>
-        </div>
-      </section>
+        {/* CTA */}
+        <Section tone="deep">
+          <GradientBlob color="accent" size="lg" className="home-cta-blob home-cta-blob--a" />
+          <GradientBlob color="blue" size="lg" className="home-cta-blob home-cta-blob--b" />
+          <Container size="reading" className="home-cta">
+            <ScrollReveal>
+              <span className="chip">Join the Community</span>
+              <h2 className="home-cta__title">Ready to Make an Impact?</h2>
+              <p className="home-cta__text">Become part of the largest IEEE student branch in Tunisia and Region 8. Learn, build, compete, and grow with us.</p>
+              <div className="home-cta__actions">
+                <Button href="https://www.facebook.com/IEEE.ESPRIT.SB/" variant="primary" glow>Get in Touch <ArrowRight size={18} aria-hidden="true" /></Button>
+                <Button to="/units" variant="ghost">Explore Units</Button>
+              </div>
+            </ScrollReveal>
+          </Container>
+        </Section>
+      </main>
     </>
   );
 }

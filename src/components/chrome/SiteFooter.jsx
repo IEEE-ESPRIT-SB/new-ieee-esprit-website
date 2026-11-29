@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Facebook, Instagram, Linkedin, Mail, MapPin } from "lucide-react";
+import PegasusLogo from "../brand/PegasusLogo";
 import "./SiteFooter.css";
 
 const NAV = [
@@ -9,76 +11,88 @@ const NAV = [
   { label: "Awards", href: "/awards" },
 ];
 
-const SOCIAL = [
-  {
-    label: "Facebook",
-    href: "https://www.facebook.com/IEEE.ESPRIT.SB/",
-  },
-  {
-    label: "Instagram",
-    href: "https://www.instagram.com/ieee.esprit.sb/",
-  },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/company/ieee-esprit-sb/",
-  },
+const CHAPTERS = ["AESS", "CIS", "CS", "EMBS", "IAS / IES / PES", "RAS", "SIGHT", "WIE"];
+
+const IEEE_LINKS = [
+  { href: "https://www.ieee.org", label: "IEEE.org" },
+  { href: "https://ieee.tn", label: "IEEE Tunisia Section" },
+  { href: "https://esprit.tn", label: "ESPRIT" },
+];
+
+const SOCIALS = [
+  { href: "https://www.facebook.com/IEEE.ESPRIT.SB/", label: "Facebook", icon: Facebook },
+  { href: "https://www.instagram.com/ieee.esprit.sb/", label: "Instagram", icon: Instagram },
+  { href: "https://www.linkedin.com/company/ieee-esprit-sb/", label: "LinkedIn", icon: Linkedin },
 ];
 
 export default function SiteFooter() {
   return (
-    <footer className="site-footer">
-      <div className="site-footer__inner">
-        <div className="site-footer__brand">
-          <Link href="/" className="site-footer__wordmark">
-            <span className="site-footer__wordmark-ieee">IEEE</span>
-            <span className="site-footer__wordmark-esprit">ESPRIT</span>
-            <span className="site-footer__wordmark-sb">Student Branch</span>
+    <footer className="ras-footer">
+      <div className="site-container ras-footer__grid">
+        <div className="ras-footer__brand">
+          <Link href="/" className="ras-footer__brand-link" aria-label="IEEE ESPRIT Student Branch — home">
+            <PegasusLogo size={48} />
+            <div className="ras-footer__brand-text">
+              <span className="ras-footer__brand-name">IEEE ESPRIT SB</span>
+              <span className="ras-footer__brand-sub">Student Branch</span>
+            </div>
           </Link>
-          <p className="site-footer__tagline">
-            The largest student branch in the IEEE Tunisia Section and Region 8.
+          <p className="ras-footer__desc">
+            The largest student branch in the IEEE Tunisia Section and Region 8. Empowering students through technology, innovation, and community since 2017.
           </p>
+          <div className="ras-footer__socials">
+            {SOCIALS.map(({ href, label, icon: Icon }) => (
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} (opens in a new tab)`} className="ras-footer__social">
+                <Icon size={18} aria-hidden="true" />
+              </a>
+            ))}
+          </div>
         </div>
 
-        <nav className="site-footer__nav" aria-label="Footer">
-          <h2 className="site-footer__heading">Explore</h2>
-          <ul className="site-footer__list">
-            {NAV.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className="site-footer__link">
-                  {item.label}
-                </Link>
+        <div>
+          <h3 className="ras-footer__heading">Quick Links</h3>
+          <ul className="ras-footer__list">
+            {NAV.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="ras-footer__link">{link.label}</Link>
               </li>
             ))}
           </ul>
-        </nav>
+        </div>
 
-        <div className="site-footer__social">
-          <h2 className="site-footer__heading">Follow</h2>
-          <ul className="site-footer__list">
-            {SOCIAL.map((item) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  className="site-footer__link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {item.label}
-                  <span className="site-footer__external" aria-hidden="true">
-                    &#8599;
-                  </span>
-                  <span className="sr-only">(opens in a new tab)</span>
-                </a>
+        <div>
+          <h3 className="ras-footer__heading">Chapters</h3>
+          <ul className="ras-footer__list">
+            {CHAPTERS.map((name) => (
+              <li key={name}>
+                <Link href="/units" className="ras-footer__link">{name}</Link>
               </li>
             ))}
           </ul>
+        </div>
+
+        <div>
+          <h3 className="ras-footer__heading">IEEE</h3>
+          <ul className="ras-footer__list">
+            {IEEE_LINKS.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} target="_blank" rel="noopener noreferrer" className="ras-footer__link">{link.label}</a>
+              </li>
+            ))}
+          </ul>
+          <div className="ras-footer__contact">
+            <p className="ras-footer__contact-item"><MapPin size={14} aria-hidden="true" /> ESPRIT, Ariana, Tunisia</p>
+            <a href="mailto:ieee.esprit.sb@esprit.tn" className="ras-footer__contact-item ras-footer__link"><Mail size={14} aria-hidden="true" /> ieee.esprit.sb@esprit.tn</a>
+          </div>
         </div>
       </div>
 
-      <p className="site-footer__legal">
-        &copy; {new Date().getFullYear()} IEEE ESPRIT Student Branch. Tunisia
-        Section, Region 8.
-      </p>
+      <div className="site-container">
+        <div className="ras-footer__bottom">
+          <p>&copy; {new Date().getFullYear()} IEEE ESPRIT Student Branch. All rights reserved.</p>
+          <p>Part of the <a href="https://ieee.tn" target="_blank" rel="noopener noreferrer" className="ras-footer__link">IEEE Tunisia Section</a></p>
+        </div>
+      </div>
     </footer>
   );
 }

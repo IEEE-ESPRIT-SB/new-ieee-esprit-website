@@ -14,13 +14,13 @@ import {
   SearchIcon, 
   CalendarIcon, 
   LocationIcon, 
-  SparklesIcon,
   AcademicCapIcon,
   TrophyIcon,
   UserGroupIcon,
   FilterIcon,
   EventIcon
 } from '../../components/EventIcons';
+import PageHero from '../../components/shared/PageHero';
 
 export default function EventsPage() {
   const [preloading, setPreloading] = useState(true);
@@ -117,77 +117,32 @@ export default function EventsPage() {
       
 
       {/* Main content container */}
-      <main className={`events-content-container ${loadingComplete ? 'loaded' : ''}`}>
+      <main id="main-content" className={`events-content-container ${loadingComplete ? 'loaded' : ''}`}>
         {/* Navigation */}
         <SiteNav />
 
+        <PageHero
+          chip="Events"
+          title="Extraordinary Events"
+          subtitle="Discover our journey of innovation, collaboration, and excellence through workshops, competitions, and community gatherings."
+        >
+          <div className="events-metrics-container" style={{ marginTop: '2rem', justifyContent: 'center' }}>
+            {[
+              { icon: EventIcon, number: '50+', label: 'Events' },
+              { icon: UserGroupIcon, number: '500+', label: 'Participants' },
+              { icon: TrophyIcon, number: '25+', label: 'Awards' }
+            ].map((metric) => (
+              <div key={metric.label} className="events-metric-item">
+                <metric.icon size={18} className="icon-hover-glow" />
+                <span className="events-metric-number">{metric.number}</span>
+                <span className="events-metric-label">{metric.label}</span>
+              </div>
+            ))}
+          </div>
+        </PageHero>
+
         {/* Events content */}
         <section className="events-main-section">
-          {/* Hero Section */}
-          <motion.div 
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: loadingComplete ? 1 : 0, y: loadingComplete ? 0 : 50 }}
-            transition={{ duration: 1, delay: 0.5 }}
-            className="events-hero-header"
-          >
-            {/* Elegant Overline */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: loadingComplete ? 1 : 0, y: loadingComplete ? 0 : 20 }}
-              transition={{ duration: 0.8, delay: 0.7 }}
-              className="events-overline"
-            >
-              <SparklesIcon size={16} className="icon-pulse" />
-              IEEE ESPRIT Student Branch
-              <SparklesIcon size={16} className="icon-pulse" />
-            </motion.div>
-
-            {/* Main Title with Sophisticated Typography */}
-            <h1 className="events-main-title display-lg">
-              Extraordinary Events
-            </h1>
-
-            {/* Refined Subtitle */}
-            <motion.p 
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: loadingComplete ? 1 : 0, y: loadingComplete ? 0 : 30 }}
-              transition={{ duration: 1, delay: 0.9 }}
-              className="events-subtitle"
-            >
-              Discover the remarkable journey of innovation, collaboration, and excellence through our 
-              carefully curated collection of events, workshops, and community gatherings.
-            </motion.p>
-
-            {/* Call-to-Action Metrics */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: loadingComplete ? 1 : 0, scale: loadingComplete ? 1 : 0.9 }}
-              transition={{ duration: 0.8, delay: 1.1 }}
-              className="events-metrics-container"
-            >
-              {[
-                { icon: EventIcon, number: '50+', label: 'Events' },
-                { icon: UserGroupIcon, number: '500+', label: 'Participants' },
-                { icon: TrophyIcon, number: '25+', label: 'Awards' }
-              ].map((metric, index) => (
-                <motion.div
-                  key={metric.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 1.3 + index * 0.1 }}
-                  className="events-metric-item"
-                >
-                  <metric.icon size={18} className="icon-hover-glow" />
-                  <span className="events-metric-number">
-                    {metric.number}
-                  </span>
-                  <span className="events-metric-label">
-                    {metric.label}
-                  </span>
-                </motion.div>
-              ))}
-            </motion.div>
-          </motion.div>
 
           {/* Search and Filter Section */}
           <motion.div 

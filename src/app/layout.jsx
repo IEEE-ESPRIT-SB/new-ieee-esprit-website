@@ -1,10 +1,11 @@
 import "./globals.css";
 import "./editorial.css";
-import { Montserrat } from "next/font/google";
+import "./design-system.css";
+import { Montserrat, Plus_Jakarta_Sans, Sora } from "next/font/google";
 import SiteChrome from "../components/chrome/SiteChrome";
 import SiteFooter from "../components/chrome/SiteFooter";
-import NightSkyBackground from "../components/background/NightSkyBackground";
-import PegasusOverlay from "../components/three/PegasusOverlay";
+import BackgroundFX from "../components/shared/BackgroundFX";
+
 import { OG_IMAGE } from "../lib/siteMeta";
 
 const montserrat = Montserrat({
@@ -15,6 +16,20 @@ const montserrat = Montserrat({
   fallback: ["system-ui", "arial", "sans-serif"],
   adjustFontFallback: true,
   variable: "--font-sans-editorial",
+});
+
+const sora = Sora({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+  variable: "--font-display-sora",
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-body-jakarta",
 });
 
 export const metadata = {
@@ -57,14 +72,14 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={montserrat.variable}
+      className={`${montserrat.variable} ${sora.variable} ${plusJakarta.variable}`}
       style={{
         '--font-editorial': editorialSerif,
         '--font-sans-editorial': editorialSans,
-        '--font-display': editorialSerif,
-        '--font-primary': editorialSans,
-        '--font-body': editorialSans,
-        '--font-main': editorialSans,
+        '--font-display': `var(--font-display-sora), 'Sora', system-ui, sans-serif`,
+        '--font-primary': `var(--font-body-jakarta), 'Plus Jakarta Sans', system-ui, sans-serif`,
+        '--font-body': `var(--font-body-jakarta), 'Plus Jakarta Sans', system-ui, sans-serif`,
+        '--font-main': `var(--font-body-jakarta), 'Plus Jakarta Sans', system-ui, sans-serif`,
       }}
     >
       <head>
@@ -76,13 +91,12 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
-        <NightSkyBackground />
+        <BackgroundFX />
         <SiteChrome />
-        {children}
+        <div className="page-shell">
+          {children}
+        </div>
         <SiteFooter />
-        {/* Full-screen, non-blocking mascot. Sits under the navbar and never
-            captures pointer events, so it cannot get in the way of the page. */}
-        <PegasusOverlay />
       </body>
     </html>
   );

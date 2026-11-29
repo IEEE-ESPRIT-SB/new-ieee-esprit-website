@@ -1,12 +1,13 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ExternalLink, Users, Calendar, Globe, ArrowRight, Sparkles, Zap, Target } from 'lucide-react';
+import { ExternalLink, Users, Calendar, Globe, ArrowRight, Zap, Target } from 'lucide-react';
 import Preloader from '../../components/Preloader';
 import SiteNav from '../../components/navbar/EditorialNav';
 import unitsData from './units.json';
 import { ensureContrast, readableTextOn } from '../../lib/color';
 import useContentReady from '../../lib/useContentReady';
+import PageHero from '../../components/shared/PageHero';
 import './units.scss';
 
 // The card surface the unit colours sit on, used to verify contrast. Teal sits
@@ -109,67 +110,35 @@ export default function UnitsPage() {
       <SiteNav />
 
       {/* Main Content */}
-      <main className={`editorial-page ${loadingComplete ? 'loaded' : ''}`}>
-        {/* Hero Section */}
-        <motion.section
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: loadingComplete ? 1 : 0, y: loadingComplete ? 0 : 50 }}
-          transition={{ duration: 1.2, delay: 0.3, ease: "easeOut" }}
-          className="hero-section"
+      <main id="main-content" className={`${loadingComplete ? 'loaded' : ''}`}>
+        <PageHero
+          chip="Our Units"
+          title="Chapters & Societies"
+          subtitle="Explore our IEEE technical societies and affinity groups, each dedicated to a specialized area of engineering and technology."
         >
-          <div className="editorial-shell">
-            <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 1, delay: 0.5 }}
-              className="hero-badge"
-            >
-              <Sparkles size={18} aria-hidden="true" />
-              <span>Discover our units</span>
-            </motion.div>
-
-            <motion.h1
-              initial={{ opacity: 0, y: 30, scale: 0.9 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 1.2, delay: 0.6, ease: "easeOut" }}
-              className="hero-title display-xl"
-            >
-              Our Units
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.8 }}
-              className="hero-subtitle body-dim"
-            >
-              Explore our various IEEE Technical Societies, each dedicated to a specialized area of
-              engineering and technology.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 1 }}
-              className="stats-container"
-            >
-              <div className="stat-item">
-                <div className="stat-number">{units.length}</div>
-                <div className="stat-label">Units</div>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: loadingComplete ? 1 : 0, scale: loadingComplete ? 1 : 0.9 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="stats-container"
+            style={{ marginTop: '2rem' }}
+          >
+            <div className="stat-item">
+              <div className="stat-number">{units.length}</div>
+              <div className="stat-label">Units</div>
+            </div>
+            <div className="stat-item">
+              <div className="stat-number">1200+</div>
+              <div className="stat-label">Members</div>
+            </div>
+            <div className="stat-item">
+              <div className="stat-number">
+                {units.reduce((sum, [, unit]) => sum + unit.numberOfActivities, 0)}
               </div>
-              <div className="stat-item">
-                <div className="stat-number">1200</div>
-                <div className="stat-label">Members</div>
-              </div>
-              <div className="stat-item">
-                <div className="stat-number">
-                  {units.reduce((sum, [, unit]) => sum + unit.numberOfActivities, 0)}
-                </div>
-                <div className="stat-label">Activities</div>
-              </div>
-            </motion.div>
-          </div>
-        </motion.section>
+              <div className="stat-label">Activities</div>
+            </div>
+          </motion.div>
+        </PageHero>
 
         {/* Units Grid */}
         <motion.section

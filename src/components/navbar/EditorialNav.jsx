@@ -1,205 +1,121 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
+import { Menu, X } from "lucide-react";
 import PegasusLogo from "../brand/PegasusLogo";
 import "./EditorialNav.css";
-import "./MenuOverlay.css";
 
 const LINKS = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about_us" },
-  { label: "Events", href: "/events" },
-  { label: "Units", href: "/units" },
-  { label: "Awards", href: "/awards" },
+  { href: "/", label: "Home" },
+  { href: "/about_us", label: "About" },
+  { href: "/events", label: "Events" },
+  { href: "/units", label: "Units" },
+  { href: "/awards", label: "Awards" },
 ];
 
-const TRANSITION = { duration: 0.75, ease: [0.16, 1, 0.3, 1] };
-
-function MenuOverlay({ open, onClose, returnFocusTo }) {
-  const panel = useRef(null);
-
-  useEffect(() => {
-    if (!open) return undefined;
-
-    const previous = document.body.style.overflow;
-    document.documentElement.style.overflow = "hidden";
-    document.body.style.overflow = "hidden";
-
-    // Focus is restored to the toggle itself rather than to whatever happened
-    // to be active when the overlay mounted. Capturing `activeElement` is not
-    // enough: a programmatic open never focuses the button, so the captured
-    // element would be the body and focus would be dropped on close.
-    const previouslyFocused = returnFocusTo?.current ?? document.activeElement;
-
-    // `offsetParent` is null for anything inside a fixed-position subtree on
-    // some engines, and elements inside a `visibility: hidden` subtree still
-    // report a rect, so test the rect and the computed visibility instead.
-    const focusables = () =>
-      Array.from(
-        panel.current?.querySelectorAll(
-          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
-        ) ?? []
-      ).filter((node) => {
-        if (node.getClientRects().length === 0) return false;
-        return getComputedStyle(node).visibility !== 'hidden';
-      });
-
-    // Focus after the opening frame has been committed, otherwise the panel can
-    // still be mid-transition and the call is silently dropped by the browser.
-    const focusFrame = requestAnimationFrame(() => {
-      focusables()[0]?.focus();
-    });
-
-    const onKey = (event) => {
-      if (event.key === "Escape") {
-        onClose();
-        return;
-      }
-
-      if (event.key !== "Tab") return;
-
-      const items = focusables();
-      if (items.length === 0) return;
-
-      const first = items[0];
-      const last = items[items.length - 1];
-
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    };
-
-    window.addEventListener("keydown", onKey);
-
-    return () => {
-      cancelAnimationFrame(focusFrame);
-      window.removeEventListener("keydown", onKey);
-      document.documentElement.style.overflow = "";
-      document.body.style.overflow = previous;
-      if (previouslyFocused instanceof HTMLElement) previouslyFocused.focus();
-    };
-  }, [open, onClose, returnFocusTo]);
-
-  return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          ref={panel}
-          className="editorial-menu"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Site menu"
-          initial={{ clipPath: "inset(0% 0% 100% 0%)", opacity: 0 }}
-          animate={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
-          exit={{ clipPath: "inset(0% 0% 100% 0%)", opacity: 0 }}
-          transition={TRANSITION}
-        >
-          <div className="editorial-shell editorial-menu__inner">
-            <span className="label" style={{ marginBottom: "2.5rem" }}>
-              Index
-            </span>
-
-            <ul style={{ listStyle: "none" }}>
-              {LINKS.map((link, index) => (
-                <li key={link.href} className="editorial-menu__item">
-                  <a
-                    href={link.href}
-                    onClick={onClose}
-                    data-cursor="Go"
-                    className="editorial-menu__link"
-                  >
-                    <span className="editorial-menu__index label">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span className="editorial-menu__label display-lg">{link.label}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-
-            <div className="editorial-menu__foot">
-              <div>
-                <span className="label">IEEE ESPRIT Student Branch</span>
-                <p className="body-dim" style={{ maxWidth: "22rem", marginTop: "0.75rem" }}>
-                  ESPRIT, Ariana, Tunisia — the largest student branch in the IEEE Tunisia Section.
-                </p>
-              </div>
-              <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
-                <PegasusLogo size={36} />
-                <span className="label label-bright">Est. 2017</span>
-              </div>
-            </div>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-}
-
 export default function SiteNav() {
-  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
-  const toggleRef = useRef(null);
-
-  const close = useCallback(() => setOpen(false), []);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => { setMobileOpen(false); }, [pathname]);
+
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [mobileOpen]);
+
   return (
     <>
-      <header className="editorial-nav" data-scrolled={scrolled}>
-        <div className="editorial-shell">
-          <nav className="editorial-nav__bar" aria-label="Primary">
-            <a href="/" data-cursor="Top" aria-label="IEEE ESPRIT SB — home">
-              <PegasusLogo size={40} />
-            </a>
+      <header className={`ras-nav ${scrolled ? "ras-nav--scrolled glass-strong" : "ras-nav--top"}`}>
+        <nav className="site-container ras-nav__inner" aria-label="Main navigation">
+          <Link href="/" className="ras-nav__brand" aria-label="IEEE ESPRIT Student Branch — home">
+            <PegasusLogo size={42} />
+            <span className="ras-nav__brand-text">
+              <span className="ras-nav__brand-ieee">IEEE</span>
+              <span className="ras-nav__brand-name">ESPRIT SB</span>
+            </span>
+          </Link>
 
-            <ul className="editorial-nav__links">
-              {LINKS.map((link) => (
+          <ul className="ras-nav__links">
+            {LINKS.map((link) => {
+              const isActive = pathname === link.href;
+              return (
                 <li key={link.href}>
-                  <a
-                    href={link.href}
-                    data-cursor="Go"
-                    data-active={pathname === link.href}
-                    className="link-underline label label-bright editorial-nav__link"
-                  >
+                  <Link href={link.href} className={`ras-nav__link ${isActive ? "ras-nav__link--active" : ""}`}>
                     {link.label}
-                  </a>
+                    {isActive && (
+                      <motion.span layoutId="nav-underline" className="ras-nav__underline" />
+                    )}
+                  </Link>
                 </li>
-              ))}
-            </ul>
+              );
+            })}
+          </ul>
 
+          <div className="ras-nav__actions">
+            <a href="https://www.facebook.com/IEEE.ESPRIT.SB/" target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm ras-nav__cta">
+              Join Us
+            </a>
             <button
-              ref={toggleRef}
               type="button"
-              className="editorial-nav__toggle"
-              onClick={() => setOpen((value) => !value)}
-              aria-expanded={open}
-              aria-label={open ? "Close menu" : "Open menu"}
-              data-cursor={open ? "Close" : "Menu"}
+              className="ras-nav__mobile-toggle"
+              onClick={() => setMobileOpen((o) => !o)}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-nav"
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
             >
-              <span className="editorial-nav__toggle-bars" aria-hidden="true">
-                <span className="editorial-nav__toggle-bar" style={{ top: 0 }} />
-                <span className="editorial-nav__toggle-bar" style={{ top: 12 }} />
-              </span>
+              {mobileOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
-          </nav>
-        </div>
+          </div>
+        </nav>
       </header>
 
-      <MenuOverlay open={open} onClose={close} returnFocusTo={toggleRef} />
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            id="mobile-nav"
+            initial={{ opacity: 0, y: -16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -16 }}
+            transition={{ duration: 0.25 }}
+            className="ras-nav__mobile glass-strong"
+          >
+            <nav className="site-container ras-nav__mobile-inner" aria-label="Mobile navigation">
+              <ul className="ras-nav__mobile-list">
+                {LINKS.map((link, i) => {
+                  const isActive = pathname === link.href;
+                  return (
+                    <motion.li
+                      key={link.href}
+                      initial={{ opacity: 0, x: -12 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: i * 0.05 }}
+                    >
+                      <Link href={link.href} className={`ras-nav__mobile-link ${isActive ? "ras-nav__mobile-link--active" : ""}`}>
+                        {link.label}
+                      </Link>
+                    </motion.li>
+                  );
+                })}
+              </ul>
+              <a href="https://www.facebook.com/IEEE.ESPRIT.SB/" target="_blank" rel="noopener noreferrer" className="btn btn-primary ras-nav__mobile-cta">
+                Join Us
+              </a>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }
