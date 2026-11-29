@@ -79,7 +79,7 @@ h1.awards-page__title {
 
 @media (max-width: 420px) {
   .display-xl {
-    font-size: clamp(2.2rem, 11vw, 3.5rem);
+    font-size: clamp(1.9rem, 10.5vw, 3.5rem);
   }
 }
 

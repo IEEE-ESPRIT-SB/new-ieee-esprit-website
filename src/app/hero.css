@@ -66,9 +66,18 @@
 }
 
 @media (max-width: 420px) {
-  .hero-stage__title {
+  .hero-stage__title,
+  .hero-stage__title.display-xl {
     max-width: 100%;
-    font-size: clamp(2.2rem, 11.5vw, 3rem);
+    font-size: clamp(1.85rem, 10.5vw, 3rem);
+    line-height: 0.92;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero-stage__title,
+  .hero-stage__title.display-xl {
+    font-size: clamp(1.7rem, 10vw, 2.4rem);
   }
 }
 

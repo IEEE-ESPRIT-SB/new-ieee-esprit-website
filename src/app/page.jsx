@@ -138,11 +138,7 @@ export default function Home() {
           {introDone ? (
             <>
               <div className="hero-stage__eyebrow">
-                <FadeIn delay={0.15} className="label" style={{ marginTop: "0.75rem" }}>
-                  Est.&nbsp;2017
-                  <br />
-                  Tunisia&nbsp;Section&nbsp;&amp;&nbsp;Region&nbsp;8
-                </FadeIn>
+                
 
                 <FadeIn delay={0} y={16}>
                   <h1
@@ -158,7 +154,7 @@ export default function Home() {
 
               <FadeIn delay={0.55} className="hero-stage__foot">
                 <p className="body-dim hero-stage__lede">
-                  IEEE ESPRIT Student Branch is the largest student branch in the IEEE Tunisia Section
+                  IEEE ESPRIT Student Branch was the largest student branch in the IEEE Tunisia Section
                   and in Region 8. Founded in 2017, it now runs eight chapters and more than a
                   hundred and seventy activities a year.
                 </p>
