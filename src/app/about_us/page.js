@@ -1,8 +1,6 @@
 ﻿'use client';
 import { useEffect, useState } from 'react';
-import { AnimatePresence } from 'framer-motion';
-import Preloader from '../../components/Preloader';
-import useContentReady from '../../lib/useContentReady';
+import { usePegasusReady } from '../../components/pegasus-loader/PegasusLoader';
 import SiteNav from '../../components/navbar/EditorialNav';
 import ExBoardItem from '../../components/excom/ExBoardItem';
 import AwardsCarousel from '../../components/awards/AwardsCarousel';
@@ -14,21 +12,9 @@ import exboard from '../../assets/exboard.json';
 import './about.css';
 
 export default function AboutUs() {
-  const [preloading, setPreloading] = useState(true);
-  const [loadingComplete, setLoadingComplete] = useState(false);
+  usePegasusReady();
   const [windowWidth, setWindowWidth] = useState(1200);
-  const contentReady = useContentReady();
 
-  useEffect(() => {
-    if (!contentReady) return undefined;
-    setPreloading(false);
-
-    const completeTimer = setTimeout(() => {
-      setLoadingComplete(true);
-    }, 150);
-
-    return () => clearTimeout(completeTimer);
-  }, [contentReady]);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -58,13 +44,9 @@ export default function AboutUs() {
 
   return (
     <>
-      <AnimatePresence mode="wait">
-        {preloading && <Preloader />}
-      </AnimatePresence>
-
       <SiteNav />
 
-      <main id="main-content" className={`about-main ${loadingComplete ? 'loaded' : ''}`}>
+      <main id="main-content">
         <PageHero
           chip="About Us"
           title="Meet Our Executive Committee"

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ChevronDown, Cpu, Globe, Network, Trophy, Users, Calendar, MapPin } from "lucide-react";
+import { usePegasusReady } from "../components/pegasus-loader/PegasusLoader";
 import SiteNav from "../components/navbar/EditorialNav";
 import Container from "../components/shared/Container";
 import Section from "../components/shared/Section";
@@ -35,6 +36,7 @@ const REASONS = [
 ];
 
 export default function Home() {
+  usePegasusReady();
   const reduceMotion = useReducedMotion();
   const featured = (Array.isArray(eventsData) ? eventsData : []).filter((e) => e.img).slice(0, 3);
 

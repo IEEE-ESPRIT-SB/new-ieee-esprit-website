@@ -1,11 +1,10 @@
 'use client';
 import { useEffect, useState, useMemo } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import Image from 'next/image';
-import Preloader from '../../components/Preloader';
+import { usePegasusReady } from '../../components/pegasus-loader/PegasusLoader';
 import SiteNav from '../../components/navbar/EditorialNav';
 import eventsData from '../../assets/events.json';
-import useContentReady from '../../lib/useContentReady';
 import './events.scss';
 import Pagination from '../../components/events/Pagination';
 
@@ -23,10 +22,7 @@ import {
 import PageHero from '../../components/shared/PageHero';
 
 export default function EventsPage() {
-  const [preloading, setPreloading] = useState(true);
-  const [loadingComplete, setLoadingComplete] = useState(false);
-  const contentReady = useContentReady();
-  const [events, setEvents] = useState([]);
+  usePegasusReady();
   const [activeFilter, setActiveFilter] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -45,23 +41,6 @@ export default function EventsPage() {
   // Reset page to 1 when filter/search/pageSize changes
   useEffect(() => { setCurrentPage(1); }, [activeFilter, debouncedSearch, pageSize]);
 
-  useEffect(() => {
-    if (!contentReady) return undefined;
-    setPreloading(false);
-
-    const completeTimer = setTimeout(() => {
-      setLoadingComplete(true);
-    }, 150);
-
-    return () => clearTimeout(completeTimer);
-  }, [contentReady]);
-
-
-  // Load events data
-  useEffect(() => {
-    setEvents(eventsData);
-  }, []);
-
   // Debounce effect for search input
   useEffect(() => {
     const handler = setTimeout(() => setDebouncedSearch(searchTerm), 300);
@@ -70,7 +49,7 @@ export default function EventsPage() {
 
   // Memoized filtered events for performance
   const filteredEvents = useMemo(() => {
-    let filtered = events;
+    let filtered = eventsData;
     if (debouncedSearch) {
       filtered = filtered.filter(event =>
         event.title.toLowerCase().includes(debouncedSearch.toLowerCase()) ||
@@ -93,7 +72,7 @@ export default function EventsPage() {
       });
     }
     return filtered;
-  }, [events, debouncedSearch, activeFilter]);
+  }, [debouncedSearch, activeFilter]);
 
   // Pagination calculations
   const pageCount = Math.ceil(filteredEvents.length / pageSize);
@@ -111,13 +90,8 @@ export default function EventsPage() {
 
   return (
     <>
-      <AnimatePresence mode="wait">
-        {preloading && <Preloader />}
-      </AnimatePresence>
-      
-
       {/* Main content container */}
-      <main id="main-content" className={`events-content-container ${loadingComplete ? 'loaded' : ''}`}>
+      <main id="main-content">
         {/* Navigation */}
         <SiteNav />
 
@@ -147,7 +121,7 @@ export default function EventsPage() {
           {/* Search and Filter Section */}
           <motion.div 
             initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: loadingComplete ? 1 : 0, y: loadingComplete ? 0 : 30 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.7 }}
             className="events-search-filter-section"
           >
@@ -232,7 +206,7 @@ export default function EventsPage() {
               <motion.div
                 key={event.title}
                 initial={{ opacity: 0, y: 50, scale: 0.9 }}
-                animate={{ opacity: loadingComplete ? 1 : 0, y: loadingComplete ? 0 : 50, scale: loadingComplete ? 1 : 0.9 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ duration: 0.6, delay: 0.9 + index * 0.1 }}
                 whileHover={{ y: -10, scale: 1.02 }}
                 className="event-card"
@@ -341,7 +315,7 @@ export default function EventsPage() {
           {/* Refined Stats Section */}
           <motion.section
             initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: loadingComplete ? 1 : 0, y: loadingComplete ? 0 : 50 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 1.5 }}
             className="events-stats-section"
           >
@@ -349,7 +323,7 @@ export default function EventsPage() {
             <div className="events-stats-bg" />
 
             {[
-              { number: events.length, label: 'Total Events', icon: EventIcon, color: '#3f51b5' },
+              { number: eventsData.length, label: 'Total Events', icon: EventIcon, color: '#3f51b5' },
               { number: '500+', label: 'Participants', icon: UserGroupIcon, color: '#9c27b0' },
               { number: '50+', label: 'Workshops', icon: AcademicCapIcon, color: '#00bcd4' },
               { number: '25+', label: 'Awards', icon: TrophyIcon, color: '#ff9800' }
