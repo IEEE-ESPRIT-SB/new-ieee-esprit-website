@@ -127,8 +127,10 @@ h1.awards-page__title {
   position: relative;
   z-index: 10;
   width: 100%;
+  max-width: 100%;
   padding-top: clamp(6.5rem, 14vh, 9rem);
   padding-bottom: clamp(3rem, 8vh, 6rem);
+  overflow-x: clip;
 }
 
 .hero-badge {
