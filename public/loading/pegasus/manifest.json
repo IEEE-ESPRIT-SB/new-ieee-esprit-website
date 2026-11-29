@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "filename": "202611292250.mp4",
+    "sha256": "88dc75bd65d3167870a3153751efc7f27536194324cdbf96d6c1bd3a3b6c1f2a",
+    "width": 1280,
+    "height": 720
+  },
+  "durationSeconds": 8.033333,
+  "fps": 24,
+  "frameCount": 194,
+  "firstUsableFrame": {
+    "sourceIndex": 21,
+    "sourceTimestamp": 0.766
+  },
+  "lastUsableFrame": {
+    "sourceIndex": 262,
+    "sourceTimestamp": 8.799333
+  },
+  "wingSweepSourceTimestamp": 8.332667,
+  "wingCoverage": {
+    "sourceTimestamp": 8.799333,
+    "playbackSeconds": 8.033333,
+    "frame": 194
+  },
+  "poster": {
+    "url": "/loading/pegasus/da950e792b02e62b/poster.webp",
+    "bytes": 26798
+  },
+  "variants": {
+    "desktop": {
+      "width": 1280,
+      "height": 720,
+      "frameUrlPattern": "/loading/pegasus/da950e792b02e62b/desktop/frame-{index}.webp",
+      "bytes": 8429328
+    },
+    "mobile": {
+      "width": 800,
+      "height": 450,
+      "frameUrlPattern": "/loading/pegasus/da950e792b02e62b/mobile/frame-{index}.webp",
+      "bytes": 4909014
+    }
+  },
+  "video": {
+    "url": "/loading/pegasus/da950e792b02e62b/cinematic.mp4",
+    "mime": "video/mp4",
+    "width": 960,
+    "height": 540,
+    "durationSeconds": 8.233008,
+    "bytes": 1395526
+  }
+}

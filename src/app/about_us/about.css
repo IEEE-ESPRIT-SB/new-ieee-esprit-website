@@ -1,15 +1,5 @@
 /* About Us Page - Mobile-First Responsive Design */
 
-/* Main container styles */
-.about-main {
-  opacity: 0;
-  transition: opacity 0.5s ease-in-out 0.3s;
-}
-
-.about-main.loaded {
-  opacity: 1;
-}
-
 /* Section styles */
 .about-section {
   padding: 2rem 0 3rem 0;

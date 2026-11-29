@@ -1,12 +1,11 @@
 'use client';
-import { useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useMemo, useState } from 'react';
+import { motion } from 'framer-motion';
 import { ExternalLink, Users, Calendar, Globe, ArrowRight, Zap, Target } from 'lucide-react';
-import Preloader from '../../components/Preloader';
+import { usePegasusReady } from '../../components/pegasus-loader/PegasusLoader';
 import SiteNav from '../../components/navbar/EditorialNav';
 import unitsData from './units.json';
 import { ensureContrast, readableTextOn } from '../../lib/color';
-import useContentReady from '../../lib/useContentReady';
 import PageHero from '../../components/shared/PageHero';
 import './units.scss';
 
@@ -40,20 +39,10 @@ interface Unit {
 }
 
 export default function UnitsPage() {
-  const [preloading, setPreloading] = useState(true);
-  const [loadingComplete, setLoadingComplete] = useState(false);
-  const contentReady = useContentReady();
+  usePegasusReady();
   const [hoveredCard, setHoveredCard] = useState<string | null>(null);
 
   const units = useMemo(() => Object.entries(unitsData as Record<string, Unit>), []);
-
-    useEffect(() => {
-      if (!contentReady) return undefined;
-      setPreloading(false);
-      const completeTimer = setTimeout(() => setLoadingComplete(true), 150);
-      return () => clearTimeout(completeTimer);
-    }, [contentReady]);
-
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -103,14 +92,10 @@ export default function UnitsPage() {
 
   return (
     <>
-      <AnimatePresence mode="wait">
-        {preloading && <Preloader />}
-      </AnimatePresence>
-
       <SiteNav />
 
       {/* Main Content */}
-      <main id="main-content" className={`${loadingComplete ? 'loaded' : ''}`}>
+      <main id="main-content">
         <PageHero
           chip="Our Units"
           title="Chapters & Societies"
@@ -118,7 +103,7 @@ export default function UnitsPage() {
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: loadingComplete ? 1 : 0, scale: loadingComplete ? 1 : 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
             className="stats-container"
             style={{ marginTop: '2rem' }}
@@ -144,7 +129,7 @@ export default function UnitsPage() {
         <motion.section
           variants={containerVariants}
           initial="hidden"
-          animate={loadingComplete ? "visible" : "hidden"}
+          animate="visible"
           className="units-grid editorial-shell"
         >
           {units.map(([key, unit]) => {
@@ -312,7 +297,7 @@ export default function UnitsPage() {
         {/* Call to Action */}
         <motion.section
           initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: loadingComplete ? 1 : 0, y: loadingComplete ? 0 : 50 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.5 }}
           className="cta-section"
         >

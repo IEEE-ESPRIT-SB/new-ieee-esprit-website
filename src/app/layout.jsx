@@ -2,6 +2,8 @@ import "./globals.css";
 import "./editorial.css";
 import "./design-system.css";
 import { Montserrat } from "next/font/google";
+import PegasusLoader from "../components/pegasus-loader/PegasusLoader";
+import { bootstrapScript } from "../components/pegasus-loader/policy";
 import SiteChrome from "../components/chrome/SiteChrome";
 import SiteFooter from "../components/chrome/SiteFooter";
 import BackgroundFX from "../components/shared/BackgroundFX";
@@ -58,6 +60,8 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
+      data-pegasus-static=""
       className={montserrat.variable}
       style={{
         '--font-editorial': editorialSerif,
@@ -69,6 +73,7 @@ export default function RootLayout({ children }) {
       }}
     >
       <head>
+        {bootstrapScript && <script dangerouslySetInnerHTML={{ __html: bootstrapScript }} />}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
@@ -77,12 +82,14 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
-        <BackgroundFX />
-        <SiteChrome />
-        <div className="page-shell">
-          {children}
-        </div>
-        <SiteFooter />
+        <PegasusLoader>
+          <BackgroundFX />
+          <SiteChrome />
+          <div className="page-shell">
+            {children}
+          </div>
+          <SiteFooter />
+        </PegasusLoader>
       </body>
     </html>
   );

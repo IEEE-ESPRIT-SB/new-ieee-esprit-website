@@ -1,0 +1,120 @@
+html[data-pegasus-static] .home-hero__content > [style],
+html[data-pegasus-static] .page-hero__inner > [style] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.pegasus-site {
+  display: contents;
+}
+
+html[data-pegasus-boot],
+html[data-pegasus-boot] body,
+html[data-pegasus-active],
+html[data-pegasus-active] body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+html[data-pegasus-boot] .pegasus-site {
+  visibility: hidden;
+}
+
+html[data-pegasus-boot] body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  background: #06111e;
+}
+
+dialog.pegasus-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #06111e;
+  color: white;
+  opacity: 1;
+  cursor: auto;
+  transition-property: opacity;
+  transition-timing-function: ease-in-out;
+}
+
+.pegasus-loader::backdrop {
+  background: transparent;
+}
+
+.pegasus-loader[data-phase='revealing'] {
+  opacity: 0;
+}
+
+.pegasus-loader__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+@media (orientation: portrait) {
+  .pegasus-loader__media {
+    object-position: var(--pegasus-portrait-focus) center;
+  }
+}
+
+.pegasus-loader__video:not([data-visible]),
+.pegasus-loader__canvas:not([data-visible]) {
+  visibility: hidden;
+}
+
+.pegasus-loader__skip {
+  position: absolute;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 999px;
+  background: rgb(6 17 30 / 82%);
+  color: #fff;
+  font: 500 0.8rem / 1.25 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.pegasus-loader__skip:hover {
+  background: #06111e;
+}
+
+.pegasus-loader__skip:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+.pegasus-loader__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.pegasus-loader {
+    transition-duration: 0ms !important;
+  }
+}
