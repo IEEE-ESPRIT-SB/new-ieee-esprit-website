@@ -6,6 +6,11 @@ const dialog = page => page.locator('dialog.pegasus-loader');
 const site = page => page.locator('.pegasus-site');
 const video = page => dialog(page).locator('video');
 
+// Keep acceptance tests independent of the existing third-party font CDN.
+test.beforeEach(async ({ page }) => {
+  await page.route('https://fonts.googleapis.com/**', route => route.fulfill({ contentType: 'text/css', body: '' }));
+});
+
 async function dismissed(page) {
   await expect(dialog(page)).toHaveCount(0);
   await expect(site(page)).not.toHaveAttribute('inert', '');
@@ -34,6 +39,11 @@ test('first visit reveals at coverage, frees media, and does not replay on navig
   const evidence = process.env.PEGASUS_EVIDENCE_DIR;
   if (evidence) await mkdir(evidence, { recursive: true });
   const cdp = evidence ? await page.context().newCDPSession(page) : null;
+  const fadeFrames = [];
+  cdp?.on('Page.screencastFrame', ({ data, metadata, sessionId }) => {
+    fadeFrames.push({ data, time: metadata.timestamp * 1000 });
+    void cdp.send('Page.screencastFrameAck', { sessionId }).catch(() => {});
+  });
   async function capture(filename) {
     if (!cdp) return;
     const { data } = await cdp.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
@@ -50,6 +60,7 @@ test('first visit reveals at coverage, frees media, and does not replay on navig
       window.pegasusPlaybackMetrics = {
         firstFrameMs: performance.getEntriesByName('pegasus-first-frame')[0]?.startTime,
         mediaTime: media.currentTime,
+        coverageAtMs: performance.timeOrigin + performance.now(),
         reason: loader.dataset.reason,
         totalVideoFrames,
         droppedVideoFrames,
@@ -76,21 +87,23 @@ test('first visit reveals at coverage, frees media, and does not replay on navig
     await capture(filename);
   }
 
+  if (cdp) await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, everyNthFrame: 1 });
   await page.waitForFunction(() => window.pegasusPlaybackMetrics, null, { polling: 'raf', timeout: 12_000 });
   await capture('05-feather-coverage.png');
-  if (evidence) {
-    await page.waitForFunction(() => {
-      const loader = document.querySelector('.pegasus-loader');
-      return loader && Number(getComputedStyle(loader).opacity) < 0.65;
-    }, null, { polling: 'raf', timeout: 1500 });
-    await capture('06-reveal.png');
-  }
   const metrics = await page.evaluate(() => window.pegasusPlaybackMetrics);
   expect(metrics.reason).toBe('coverage');
   expect(metrics.mediaTime).toBeGreaterThanOrEqual(8.03);
   await testInfo.attach('playback metrics', { body: JSON.stringify(metrics), contentType: 'application/json' });
 
   await dismissed(page);
+  if (cdp) {
+    await cdp.send('Page.stopScreencast');
+    const midpoint = metrics.coverageAtMs + 175;
+    const middle = fadeFrames.filter(frame => Math.abs(frame.time - midpoint) < 95)
+      .sort((a, b) => Math.abs(a.time - midpoint) - Math.abs(b.time - midpoint))[0];
+    expect(middle).toBeDefined();
+    await writeFile(join(evidence, '06-reveal.jpg'), Buffer.from(middle.data, 'base64'));
+  }
   await expect(page.locator('video')).toHaveCount(0);
   await expect(page.getByRole('main')).toBeFocused();
   await expect(page.getByRole('link', { name: 'Explore Events' })).toBeVisible();

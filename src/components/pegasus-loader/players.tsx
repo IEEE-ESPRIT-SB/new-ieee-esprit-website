@@ -45,7 +45,7 @@ export function CanvasPlayer({ manifest, signal, dispatch, variant }: PlayerProp
       const drawHeight = current.height * scale;
       context.imageSmoothingEnabled = true;
       context.imageSmoothingQuality = 'high';
-      const focusX = height > width ? settings.portraitFocus : 0.5;
+      const focusX = height >= width ? settings.portraitFocus : 0.5;
       context.drawImage(current.image, (canvasWidth - drawWidth) * focusX, (canvasHeight - drawHeight) / 2,
         drawWidth, drawHeight);
     }

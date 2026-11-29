@@ -52,6 +52,8 @@ The schema-1 manifest stores the source hash and dimensions, original timestamps
 
 The 960 px evaluation yielded 4.38 MB at 18 FPS, 5.89 MB at 24 FPS, and 7.34 MB at 30 FPS using WebP quality 70. At 18 FPS, the fast wing strokes had fewer intermediate poses. The 24 FPS Canvas version uses two resolutions and lower transfer than the 30 FPS sequence. The optimized MP4 is smaller than either complete WebP set and is the automatic choice for this source. A visit requests one backend plus the poster and manifest. Data Saver and 2G bypass all three. The frame path uses WebP to match the repository's static-export image guard.
 
+The default media request set totals 1.42 MB including the poster and manifest. In a single headless Chrome 157 comparison at 1440 × 900 against the local production export, with the third-party font stylesheet stubbed, the first playback frame appeared about 308 ms after navigation for MP4 and 287 ms for Canvas. The poster responses finished at 244 ms and 192 ms respectively. MP4 displayed 245 frames with one dropped frame, and Canvas drew all 194 frames. Both reached the wipe about 8.3 seconds after navigation. These are local measurements, with transfer and decode timing dependent on the device and connection.
+
 Estimated Canvas residency is at most nine decoded RGBA images, about 33.2 MB for desktop or 13.0 MB for mobile, plus up to 6 MB for the canvas backing store. In-flight decoders and browser caches have their own overhead. A 960 × 540 YUV 4:2:0 video surface is about 0.78 MB, with the native decoder's pool and GPU allocations managed by the browser.
 
 ## Settings

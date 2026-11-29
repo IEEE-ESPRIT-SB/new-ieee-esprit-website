@@ -80,10 +80,11 @@ function PegasusOverlay({ state, dispatch }: { state: Lifecycle; dispatch: Dispa
         const target = previous instanceof HTMLElement && previous !== document.body && previous.isConnected
           ? previous : document.querySelector<HTMLElement>('main h1, main');
         if (!target) return;
-        const temporarilyFocusable = target.tabIndex < 0 && !target.hasAttribute('tabindex');
-        if (temporarilyFocusable) target.tabIndex = -1;
+        if (!target.hasAttribute('tabindex') && target.tabIndex < 0) {
+          target.tabIndex = -1;
+          target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true });
+        }
         target.focus({ preventScroll: true });
-        if (temporarilyFocusable) target.removeAttribute('tabindex');
       });
     };
   }, []);
