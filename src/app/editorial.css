@@ -7,6 +7,12 @@
   padding-inline: 1.5rem;
 }
 
+@media (max-width: 480px) {
+  .editorial-shell {
+    padding-inline: 1rem;
+  }
+}
+
 @media (min-width: 768px) {
   .editorial-shell {
     padding-inline: 3rem;

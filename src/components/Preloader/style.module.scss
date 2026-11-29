@@ -1,10 +1,11 @@
 .introduction{
     height: 100vh;
-    width: 100vw;
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
     position: fixed;
+    inset: 0;
     z-index: 99999999999;
     svg{
         position: absolute;
@@ -75,11 +76,11 @@
 }
 
 .svg_curve {
-  width: 100vw !important;
+  width: 100% !important;
   height: calc(100vh + 300px) !important;
   min-width: 0;
   min-height: 0;
-  max-width: 100vw;
+  max-width: 100%;
   max-height: none;
 }
 

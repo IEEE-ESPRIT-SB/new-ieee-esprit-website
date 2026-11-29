@@ -318,6 +318,13 @@
   flex-wrap: wrap;
 }
 
+@media (max-width: 600px) {
+  .events-page-size-container {
+    justify-content: center;
+    margin: 1.5rem 0 1rem 0;
+  }
+}
+
 /* Events Grid */
 .events-grid {
   display: grid;
