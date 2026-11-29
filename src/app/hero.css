@@ -61,6 +61,15 @@
 
 .hero-stage__title {
   max-width: 15ch;
+  font-size: clamp(2.5rem, 12vw, 11rem);
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 420px) {
+  .hero-stage__title {
+    max-width: 100%;
+    font-size: clamp(2.2rem, 11.5vw, 3rem);
+  }
 }
 
 .hero-stage__line {

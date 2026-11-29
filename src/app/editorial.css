@@ -70,10 +70,17 @@ h1.awards-page__title {
 .display-xl {
   font-family: var(--font-editorial, 'Cormorant Garamond', Georgia, serif);
   font-weight: 300;
-  font-size: clamp(3rem, 10.5vw, 9.5rem);
+  font-size: clamp(2.5rem, 10.5vw, 9.5rem);
   line-height: 0.88;
   letter-spacing: -0.03em;
   color: #ffffff;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 420px) {
+  .display-xl {
+    font-size: clamp(2.2rem, 11vw, 3.5rem);
+  }
 }
 
 .display-lg {
