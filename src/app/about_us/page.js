@@ -48,7 +48,7 @@ export default function AboutUs() {
 
       <main id="main-content">
         <PageHero
-          chip="About Us"
+          
           title="Meet Our Executive Committee"
           subtitle="The officers who lead IEEE ESPRIT Student Branch year to year, coordinating chapters and driving impact across Region 8."
         />

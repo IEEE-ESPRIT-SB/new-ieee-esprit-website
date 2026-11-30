@@ -26,16 +26,16 @@ const STATS = [
 ];
 
 const INITIATIVES = [
-  { icon: Cpu, title: "Technical Workshops", description: "Hands-on sessions in AI, embedded systems, software, robotics, and emerging technologies led by students and industry experts.", color: "#7f00ff" },
-  { icon: Trophy, title: "Competitions", description: "Hackathons, coding challenges, and engineering contests that push members to build, compete, and excel.", color: "#6366f1" },
-  { icon: Globe, title: "Community Impact", description: "Outreach, humanitarian technology, and initiatives that use engineering skills for real social good.", color: "#a855f7" },
-  { icon: Network, title: "Professional Network", description: "Connections with IEEE Tunisia Section, Region 8, industry partners, and a global community of engineers.", color: "#b388ff" },
+  { icon: Cpu, title: "Technical Workshops", description: "Hands-on sessions in AI, embedded systems, software, robotics, and emerging technologies led by students and industry experts.", color: "#246bce" },
+  { icon: Trophy, title: "Competitions", description: "Hackathons, coding challenges, and engineering contests that push members to build, compete, and excel.", color: "#347de0" },
+  { icon: Globe, title: "Community Impact", description: "Outreach, humanitarian technology, and initiatives that use engineering skills for real social good.", color: "#75a8fa" },
+  { icon: Network, title: "Professional Network", description: "Connections with IEEE Tunisia Section, Region 8, industry partners, and a global community of engineers.", color: "#75a8fa" },
 ];
 
 const REASONS = [
-  { icon: Network, title: "Regional Impact", description: "The largest student branch in the IEEE Tunisia Section and Region 8, with a track record of excellence and recognition.", color: "#7f00ff" },
-  { icon: Cpu, title: "Learn by Building", description: "From workshops to real projects, members gain practical skills across multiple technical domains and IEEE societies.", color: "#6366f1" },
-  { icon: Users, title: "A Driven Community", description: "Join hundreds of passionate students, collaborate across six chapters and two groups, and grow as an engineer and leader.", color: "#b388ff" },
+  { icon: Network, title: "Regional Impact", description: "The largest student branch in the IEEE Tunisia Section and Region 8, with a track record of excellence and recognition.", color: "#246bce" },
+  { icon: Cpu, title: "Learn by Building", description: "From workshops to real projects, members gain practical skills across multiple technical domains and IEEE societies.", color: "#347de0" },
+  { icon: Users, title: "A Driven Community", description: "Join hundreds of passionate students, collaborate across six chapters and two groups, and grow as an engineer and leader.", color: "#75a8fa" },
 ];
 
 export default function Home() {
@@ -46,7 +46,7 @@ export default function Home() {
   return (
     <>
       <SiteNav />
-      <main id="main-content">
+      <main id="main-content" className="home-main">
         {/* Hero */}
         <section className="home-hero">
           <div className="home-hero__media" aria-hidden="true">
@@ -79,7 +79,9 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.12 }}
             >
-              # One Name One Legend
+              <span className="home-hero__kicker-word home-hero__kicker-word--blue">One</span>{" "}
+              Name, One{" "}
+              <span className="home-hero__kicker-word home-hero__kicker-word--red">Legend</span>
             </motion.p>
 
             <motion.h1
@@ -88,7 +90,7 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.18 }}
             >
-              IEEE ESPRIT
+              <span className="home-hero__title-brand">IEEE ESPRIT</span>
               <span className="home-hero__title-accent gradient-text"> STUDENT BRANCH</span>
             </motion.h1>
 

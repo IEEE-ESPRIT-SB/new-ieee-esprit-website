@@ -25,7 +25,7 @@ html[data-pegasus-boot] body::before {
   position: fixed;
   inset: 0;
   z-index: 2147483647;
-  background: #06111e;
+  background: #070b12;
 }
 
 dialog.pegasus-loader {
@@ -42,7 +42,7 @@ dialog.pegasus-loader {
   border: 0;
   overflow: hidden;
   overscroll-behavior: none;
-  background: #06111e;
+  background: #070b12;
   color: white;
   opacity: 1;
   cursor: auto;
@@ -96,7 +96,7 @@ dialog.pegasus-loader {
 }
 
 .pegasus-loader__skip:hover {
-  background: #06111e;
+  background: #070b12;
 }
 
 .pegasus-loader__skip:focus-visible {

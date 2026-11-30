@@ -1,17 +1,17 @@
 .ras-footer {
   position: relative; z-index: 10;
-  background: #030318;
-  color: #d0b3ff;
-  border-top: 1px solid rgba(179, 136, 255, 0.2);
+  background: #0a0d11;
+  color: #e2e6eb;
+  border-top: 1px solid rgba(117,168,250, 0.2);
   margin-top: auto;
-  --foreground: #f0f0ff;
-  --muted: rgba(208, 179, 255, 0.78);
-  --accent: #b388ff;
+  --foreground: #f7f8fa;
+  --muted: rgba(226,230,235, 0.78);
+  --accent: #75a8fa;
 }
 .ras-footer::before {
   content: '';
   position: absolute; inset: 0 0 auto; height: 3px;
-  background: linear-gradient(90deg, transparent, #a855f7 25%, #b388ff 50%, #a855f7 75%, transparent);
+  background: linear-gradient(90deg, transparent, #75a8fa 25%, #75a8fa 50%, #75a8fa 75%, transparent);
 }
 .ras-footer__grid {
   display: grid; gap: 2.5rem;
@@ -23,34 +23,34 @@
 
 .ras-footer__brand-link { display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; margin-bottom: 1rem; }
 .ras-footer__brand-text { display: flex; flex-direction: column; }
-.ras-footer__brand-name { font-family: var(--font-display); font-size: 1.125rem; font-weight: 800; letter-spacing: 0.02em; color: #f0f0ff; }
-.ras-footer__brand-sub { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #b388ff; }
-.ras-footer__desc { color: rgba(208, 179, 255, 0.78); font-size: 0.875rem; line-height: 1.7; max-width: 38ch; margin: 0 0 1.25rem; }
+.ras-footer__brand-name { font-family: var(--font-display); font-size: 1.125rem; font-weight: 800; letter-spacing: 0.02em; color: #f7f8fa; }
+.ras-footer__brand-sub { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #75a8fa; }
+.ras-footer__desc { color: rgba(226,230,235, 0.78); font-size: 0.875rem; line-height: 1.7; max-width: 38ch; margin: 0 0 1.25rem; }
 .ras-footer__socials { display: flex; gap: 0.5rem; }
 .ras-footer__social {
   display: inline-flex; align-items: center; justify-content: center;
   width: 2.25rem; height: 2.25rem; border-radius: 0;
-  background: rgba(179, 136, 255, 0.06); border: 1px solid rgba(179, 136, 255, 0.25);
-  color: #b388ff; transition: all 0.2s ease;
+  background: rgba(117,168,250, 0.06); border: 1px solid rgba(117,168,250, 0.25);
+  color: #75a8fa; transition: all 0.2s ease;
 }
-.ras-footer__social:hover { color: #030318; border-color: #b388ff; background: #b388ff; }
+.ras-footer__social:hover { color: #0a0d11; border-color: #75a8fa; background: #75a8fa; }
 
 .ras-footer__heading {
   font-family: var(--font-display); font-size: 0.6875rem; font-weight: 800;
-  color: #f0f0ff; margin: 0 0 1rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: #f7f8fa; margin: 0 0 1rem; letter-spacing: 0.18em; text-transform: uppercase;
 }
 .ras-footer__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
-.ras-footer__link { color: rgba(208, 179, 255, 0.78); font-size: 0.875rem; text-decoration: none; transition: color 0.2s ease; }
-.ras-footer__link:hover { color: #b388ff; }
+.ras-footer__link { color: rgba(226,230,235, 0.78); font-size: 0.875rem; text-decoration: none; transition: color 0.2s ease; }
+.ras-footer__link:hover { color: #75a8fa; }
 
 .ras-footer__contact { margin-top: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; }
-.ras-footer__contact-item { display: inline-flex; align-items: center; gap: 0.5rem; color: rgba(208, 179, 255, 0.78); font-size: 0.875rem; margin: 0; }
+.ras-footer__contact-item { display: inline-flex; align-items: center; gap: 0.5rem; color: rgba(226,230,235, 0.78); font-size: 0.875rem; margin: 0; }
 
 .ras-footer__bottom {
   display: flex; flex-direction: column; gap: 0.75rem;
   align-items: center; justify-content: space-between;
-  padding: 1.25rem 0; border-top: 1px solid rgba(179, 136, 255, 0.16);
-  color: rgba(208, 179, 255, 0.65); font-size: 0.75rem; text-align: center;
+  padding: 1.25rem 0; border-top: 1px solid rgba(117,168,250, 0.16);
+  color: rgba(226,230,235, 0.65); font-size: 0.75rem; text-align: center;
 }
 .ras-footer__bottom p { margin: 0; }
 @media (min-width: 640px) { .ras-footer__bottom { flex-direction: row; text-align: left; } }

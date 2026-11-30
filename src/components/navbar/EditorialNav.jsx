@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, Moon, Sun, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import PegasusLogo from "../brand/PegasusLogo";
 import "./EditorialNav.css";
 
@@ -19,19 +19,7 @@ const LINKS = [
 export default function SiteNav() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [theme, setTheme] = useState("dark");
   const pathname = usePathname();
-
-  useEffect(() => {
-    setTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
-  }, []);
-
-  const toggleTheme = () => {
-    const next = theme === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    try { localStorage.setItem("ieee-esprit-theme", next); } catch { /* storage unavailable */ }
-    setTheme(next);
-  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -76,15 +64,6 @@ export default function SiteNav() {
           </ul>
 
           <div className="ras-nav__actions">
-            <button
-              type="button"
-              className="ras-nav__theme-toggle"
-              onClick={toggleTheme}
-              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            >
-              {theme === "dark" ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
-            </button>
             <a href="https://www.facebook.com/IEEE.ESPRIT.SB/" target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm ras-nav__cta">
               Join Us
             </a>

@@ -1,7 +1,6 @@
 import "./globals.css";
 import "./editorial.css";
 import "./design-system.css";
-import "./light-theme.css";
 import localFont from "next/font/local";
 import PegasusLoader from "../components/pegasus-loader/PegasusLoader";
 import { bootstrapScript } from "../components/pegasus-loader/policy";
@@ -53,29 +52,16 @@ export const viewport = {
   initialScale: 1,
   maximumScale: 5,
   viewportFit: "cover",
-  themeColor: "#070825",
+  themeColor: "#030817",
 };
 
 const editorialSans = `${archivo.style.fontFamily}, 'Archivo', system-ui, sans-serif`;
-
-// Applied before hydration so the committed dark design is the default and a
-// saved light preference never flashes the wrong palette on first paint.
-const themeScript = `
-(function () {
-  try {
-    var stored = localStorage.getItem('ieee-esprit-theme');
-    document.documentElement.setAttribute('data-theme', stored === 'light' ? 'light' : 'dark');
-  } catch (error) {
-    document.documentElement.setAttribute('data-theme', 'dark');
-  }
-})();
-`;
 
 export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      suppressHydrationWarning
+      data-theme="dark"
       data-pegasus-static=""
       className={archivo.variable}
       style={{
@@ -88,7 +74,6 @@ export default function RootLayout({ children }) {
       }}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {bootstrapScript && <script dangerouslySetInnerHTML={{ __html: bootstrapScript }} />}
       </head>
       <body>

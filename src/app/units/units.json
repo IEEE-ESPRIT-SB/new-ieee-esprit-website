@@ -8,7 +8,7 @@
     "numberOfMembers": 69,
     "numberOfActivities": 103,
     "foundation": "2021",
-    "color": "#025C99",
+    "color": "#2f6fdb",
     "logo": "/images/AESS-MTTSColor.webp"
   },
   "CIS": {
@@ -20,7 +20,7 @@
     "numberOfMembers": 78,
     "numberOfActivities": 43,
     "foundation": "2022",
-    "color": "#65aecf",
+    "color": "#5b9cf0",
     "logo": "/images/CIS Color.webp"
   },
   "CS": {
@@ -32,7 +32,7 @@
     "numberOfMembers": 115,
     "numberOfActivities": 90,
     "foundation": "2018",
-    "color": "#faa41a",
+    "color": "#d94857",
     "logo": "/images/CS Color.webp"
   },
   "EMBS": {
@@ -44,7 +44,7 @@
     "numberOfMembers": 35,
     "numberOfActivities": 0,
     "foundation": "",
-    "color": "#0E8F7E",
+    "color": "#3f7fb5",
     "logo": "/images/EMBS Color.webp"
   },
   "IIP": {
@@ -56,7 +56,7 @@
     "numberOfMembers": 149,
     "numberOfActivities": 272,
     "foundation": "2023",
-    "color": "#008d49",
+    "color": "#a63b48",
     "logo": "/images/ies-ias-pes.webp"
   },
   "RAS": {
@@ -68,7 +68,7 @@
     "numberOfMembers": 68,
     "numberOfActivities": 72,
     "foundation": "2020",
-    "color": "#60256a",
+    "color": "#4a5f9e",
     "logo": "/images/RAS Color.webp"
   },
   "SIGHT": {
@@ -80,7 +80,7 @@
     "numberOfMembers": 203,
     "numberOfActivities": 102,
     "foundation": "2021",
-    "color": "#e87722",
+    "color": "#e05a45",
     "logo": "/images/SIGHT Color.webp"
   },
   "WIE": {
@@ -92,7 +92,7 @@
     "numberOfMembers": 81,
     "numberOfActivities": 90,
     "foundation": "2018",
-    "color": "#74308c",
+    "color": "#2f5aa6",
     "logo": "/images/WIE-01.webp"
   }
 }

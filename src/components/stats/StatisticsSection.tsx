@@ -64,13 +64,13 @@ const StatisticItem = ({ number, label, delay }: StatisticItemProps) => {
       ref={itemRef}
       className={`statistic-item ${isVisible ? 'animate-in' : ''}`}
       style={{
-        background: 'rgba(10, 11, 48, 0.4)',
+        background: 'rgba(11,16,32, 0.4)',
         backdropFilter: 'blur(18px)',
         borderRadius: '0',
         padding: '2rem 1.5rem',
         textAlign: 'center',
-        border: '1px solid rgba(184, 190, 234, 0.2)',
-        boxShadow: '0 8px 32px rgba(0, 0, 0, 0.3), 0 0 20px rgba(184, 190, 234, 0.1)',
+        border: '1px solid rgba(169,180,204, 0.2)',
+        boxShadow: '0 8px 32px rgba(0, 0, 0, 0.3), 0 0 20px rgba(169,180,204, 0.1)',
         transition: 'all 0.6s cubic-bezier(0.16, 1, 0.3, 1)',
         transform: isVisible ? 'translateY(0) scale(1)' : 'translateY(20px) scale(0.95)',
         opacity: isVisible ? 1 : 0,
@@ -93,7 +93,7 @@ const StatisticItem = ({ number, label, delay }: StatisticItemProps) => {
           left: 0,
           right: 0,
           bottom: 0,
-          background: 'linear-gradient(135deg, rgba(184, 190, 234, 0.05) 0%, rgba(30, 28, 124, 0.05) 100%)',
+          background: 'linear-gradient(135deg, rgba(169,180,204, 0.05) 0%, rgba(21,35,74, 0.05) 100%)',
           borderRadius: '0',
           pointerEvents: 'none'
         }}
@@ -119,13 +119,13 @@ const StatisticItem = ({ number, label, delay }: StatisticItemProps) => {
         <div
           style={{
             fontSize: 'clamp(0.875rem, 2vw, 1rem)',
-            color: '#e6e6ff',
+            color: '#e6ebf2',
             fontWeight: 700,
             fontFamily: 'var(--font-display)',
             letterSpacing: '0.12em',
             textTransform: 'uppercase',
             lineHeight: 1.2,
-            textShadow: '0 2px 12px rgba(230, 230, 255, 0.4)'
+            textShadow: '0 2px 12px rgba(240,242,244, 0.4)'
           }}
         >
           {label}
@@ -136,8 +136,8 @@ const StatisticItem = ({ number, label, delay }: StatisticItemProps) => {
       <style jsx>{`
         .statistic-item:hover {
           transform: translateY(-8px) scale(1.02) !important;
-          border-color: rgba(184, 190, 234, 0.4);
-          box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(184, 190, 234, 0.2);
+          border-color: rgba(169,180,204, 0.4);
+          box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(169,180,204, 0.2);
         }
       `}</style>
       
@@ -206,7 +206,7 @@ export default function StatisticsSection() {
             lineHeight: '1.02',
             textAlign: 'center',
             marginBottom: '1rem',
-            background: 'linear-gradient(135deg, #ffffff 0%, #f0f0ff 50%, #ffffff 100%)',
+            background: 'linear-gradient(135deg, #ffffff 0%, #f5f7fb 50%, #ffffff 100%)',
             backgroundClip: 'text',
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent',
@@ -219,7 +219,7 @@ export default function StatisticsSection() {
         <p
           style={{
             fontFamily: 'var(--font-body)',
-            color: '#e6e6ff',
+            color: '#e6ebf2',
             fontSize: 'clamp(0.95rem, 2vw, 1.125rem)',
             fontWeight: 500,
             letterSpacing: '0.06em',
@@ -227,7 +227,7 @@ export default function StatisticsSection() {
             maxWidth: '600px',
             margin: '0 auto',
             textAlign: 'center',
-            textShadow: '0 2px 12px rgba(230, 230, 255, 0.4)'
+            textShadow: '0 2px 12px rgba(240,242,244, 0.4)'
           }}
         >
           Driving innovation and excellence across the IEEE community

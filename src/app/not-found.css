@@ -8,7 +8,7 @@
   padding: 8rem 1.5rem 6rem;
   text-align: center;
   font-family: var(--font-display);
-  color: #f0f0ff;
+  color: #f7f8fa;
 }
 
 .notfound__code {
@@ -18,8 +18,8 @@
   line-height: 0.9;
   letter-spacing: -0.055em;
   color: transparent;
-  -webkit-text-stroke: 1px var(--text-accent, #b388ff);
-  text-shadow: 0 0 60px rgba(127, 0, 255, 0.35);
+  -webkit-text-stroke: 1px var(--text-accent, #75a8fa);
+  text-shadow: 0 0 60px rgba(36,107,206, 0.35);
 }
 
 .notfound__title {
@@ -30,7 +30,7 @@
   line-height: 1.1;
   letter-spacing: -0.04em;
   text-transform: uppercase;
-  color: #f0f0ff;
+  color: #f7f8fa;
 }
 
 .notfound__copy {
@@ -38,7 +38,7 @@
   max-width: 46ch;
   font-size: clamp(0.95rem, 2vw, 1.05rem);
   line-height: 1.7;
-  color: #b8beea;
+  color: #aab6c9;
 }
 
 .notfound__links {
@@ -69,8 +69,8 @@
 
 .notfound__link:hover,
 .notfound__link:focus-visible {
-  background: rgba(179, 136, 255, 0.16);
-  border-color: var(--text-accent, #b388ff);
+  background: rgba(117,168,250, 0.16);
+  border-color: var(--text-accent, #75a8fa);
   color: #ffffff;
   transform: translateY(-2px);
 }

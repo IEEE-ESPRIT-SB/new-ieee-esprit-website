@@ -22,7 +22,7 @@
 .editorial-grid__column {
   width: 1px;
   height: 100%;
-  background: rgba(240, 240, 255, 0.055);
+  background: rgba(242,245,251, 0.055);
   transform-origin: top center;
 }
 
@@ -37,6 +37,6 @@
 .editorial-grid__row {
   height: 1px;
   width: 100%;
-  background: rgba(240, 240, 255, 0.03);
+  background: rgba(242,245,251, 0.03);
   transform-origin: left center;
 }

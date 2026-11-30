@@ -224,7 +224,7 @@
 }
 
 .awards-gallery__item.is-active .awards-gallery__item-copy small {
-  color: rgba(240, 240, 255, 0.75);
+  color: rgba(242,245,251, 0.75);
 }
 
 .awards-gallery__item-arrow {
@@ -256,7 +256,7 @@
   overflow: hidden;
   background: var(--bg-deep);
   border: 1px solid rgba(var(--accent-rgb), 0.22);
-  box-shadow: 0 24px 60px -30px rgba(3, 3, 24, 0.9);
+  box-shadow: 0 24px 60px -30px rgba(4,5,10, 0.9);
 }
 
 .awards-gallery__banner {
@@ -391,7 +391,7 @@
   height: auto;
   object-fit: contain;
   border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 24px 60px -24px rgba(3, 3, 24, 0.9);
+  box-shadow: 0 24px 60px -24px rgba(4,5,10, 0.9);
   user-select: none;
 }
 
@@ -414,7 +414,7 @@
   display: -webkit-box;
   margin: 0.75rem 0 0;
   overflow: hidden;
-  color: rgba(240, 240, 255, 0.75);
+  color: rgba(242,245,251, 0.75);
   font-size: 0.875rem;
   line-height: 1.6;
   -webkit-line-clamp: 3;
@@ -539,7 +539,7 @@
   height: auto;
   object-fit: contain;
   border: 1px solid rgba(var(--accent-rgb), 0.35);
-  box-shadow: 0 30px 80px -30px rgba(3, 3, 24, 0.95);
+  box-shadow: 0 30px 80px -30px rgba(4,5,10, 0.95);
   cursor: default;
 }
 

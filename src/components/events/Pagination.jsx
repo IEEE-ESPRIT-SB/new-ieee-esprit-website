@@ -60,7 +60,7 @@ export default function Pagination({ pageCount, currentPage, onPageChange }) {
           style={{
             fontWeight: 700,
             color: '#fff',
-            background: 'rgba(63,81,181,0.12)',
+            background: 'rgba(36,107,206,0.12)',
             borderRadius: '12px',
             padding: '0.5rem 1.1rem',
             margin: '0 0.2rem',
@@ -71,7 +71,7 @@ export default function Pagination({ pageCount, currentPage, onPageChange }) {
             minWidth: 60,
             textAlign: 'center',
             outline: 'none',
-            boxShadow: '0 0 0 2px #3f51b5',
+            boxShadow: '0 0 0 2px #246bce',
           }}
           initial={{ opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}

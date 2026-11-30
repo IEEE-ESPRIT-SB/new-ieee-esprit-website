@@ -29,7 +29,7 @@ export function contrastRatio(a, b) {
  * or orange brand can never end up with unreadable white text on top of it.
  */
 export function readableTextOn(bg) {
-  return contrastRatio('#ffffff', bg) >= contrastRatio('#0b0b18', bg) ? '#ffffff' : '#0b0b18';
+  return contrastRatio('#ffffff', bg) >= contrastRatio('#030817', bg) ? '#ffffff' : '#030817';
 }
 
 const clamp255 = (v) => Math.max(0, Math.min(255, Math.round(v)));

@@ -18,7 +18,7 @@ export default function UnitsPage() {
 
       <main id="main-content">
         <PageHero
-          chip="Our Units"
+          
           title="Chapters & Societies"
           subtitle="Explore our IEEE technical societies and affinity groups, each dedicated to a specialized area of engineering and technology."
         >

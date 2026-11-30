@@ -4,7 +4,7 @@
   width: 100%;
   padding: clamp(3rem, 7vw, 5rem) 1.5rem;
   background: transparent;
-  color: #f0f0ff;
+  color: #f7f8fa;
   position: relative;
   overflow: hidden;
   font-family: var(--font-display);
@@ -56,8 +56,8 @@
   padding: 0 1rem;
   max-width: 100%;
   box-sizing: border-box;
-  color: #f0f0ff;
-  background: linear-gradient(135deg, #f0f0ff 0%, #7f00ff 55%, #a855f7 100%);
+  color: #f7f8fa;
+  background: linear-gradient(135deg, #f7f8fa 0%, #246bce 55%, #75a8fa 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -75,7 +75,7 @@
   font-family: var(--font-body);
   font-size: clamp(0.95rem, 2vw, 1.125rem);
   font-weight: 500;
-  color: #b8beea;
+  color: #aab6c9;
   text-align: center;
   margin: 0 auto 2.5rem;
   letter-spacing: 0.04em;
@@ -98,18 +98,18 @@
   border-radius: 0;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 22px 48px -30px rgba(7, 8, 37, 0.6);
-  border: 1px solid rgba(127, 0, 255, 0.24);
+  box-shadow: 0 22px 48px -30px rgba(8,10,18, 0.6);
+  border: 1px solid rgba(36,107,206, 0.24);
   opacity: 0;
   transform: scale(0.98);
   transition: opacity 0.8s ease 0.6s, transform 0.8s ease 0.6s, box-shadow 0.3s ease;
-  background-color: #12133a;
+  background-color: #191f27;
   margin-bottom: 0;
 }
 
 .map-container:hover {
   transform: scale(1);
-  box-shadow: 0 26px 54px -28px rgba(127, 0, 255, 0.55);
+  box-shadow: 0 26px 54px -28px rgba(36,107,206, 0.55);
 }
 
 .google-map-iframe {
@@ -142,14 +142,14 @@
   border-radius: 0;
   padding: 1rem;
   max-width: 300px;
-  box-shadow: 0 14px 32px -20px rgba(7, 8, 37, 0.55);
-  border-left: 3px solid #7f00ff;
+  box-shadow: 0 14px 32px -20px rgba(8,10,18, 0.55);
+  border-left: 3px solid #246bce;
 }
 
 .info-window-embed h3, .info-window h3 {
   font-family: var(--font-display);
   font-size: 0.95rem;
-  color: #7f00ff;
+  color: #246bce;
   margin-bottom: 0.5rem;
   font-weight: 800;
   text-transform: uppercase;
@@ -159,7 +159,7 @@
 .info-window-embed p, .info-window p {
   font-family: var(--font-body);
   font-size: 0.875rem;
-  color: #333;
+  color: #1b2130;
   margin-bottom: 0.25rem;
   line-height: 1.5;
 }
@@ -168,7 +168,7 @@
   display: inline-block;
   margin-top: 0.6rem;
   padding: 0.55rem 0.9rem;
-  background: #7f00ff;
+  background: #246bce;
   color: #ffffff;
   text-decoration: none;
   border-radius: 0;
@@ -183,8 +183,8 @@
 }
 
 .directions-button-embed:hover {
-  background: #9a67ea;
-  box-shadow: 0 5px 15px rgba(127, 0, 255, 0.4);
+  background: #75a8fa;
+  box-shadow: 0 5px 15px rgba(36,107,206, 0.4);
   transform: translateY(-2px);
 }
 

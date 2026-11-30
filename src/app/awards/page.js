@@ -16,7 +16,7 @@ export default function AwardsPage() {
 
       <main id="main-content">
         <PageHero
-          chip="Recognition"
+         
           title="Awards & Achievements"
           subtitle="Recognition for excellence, innovation, and impact across the IEEE Tunisia Section and Region 8."
         />

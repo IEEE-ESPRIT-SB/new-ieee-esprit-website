@@ -96,7 +96,7 @@ export default function EventsPage() {
         <SiteNav />
 
         <PageHero
-          chip="Events"
+          
           title="Extraordinary Events"
           subtitle="Discover our journey of innovation, collaboration, and excellence through workshops, competitions, and community gatherings."
         >
@@ -323,10 +323,10 @@ export default function EventsPage() {
             <div className="events-stats-bg" />
 
             {[
-              { number: eventsData.length, label: 'Total Events', icon: EventIcon, color: '#3f51b5' },
-              { number: '500+', label: 'Participants', icon: UserGroupIcon, color: '#9c27b0' },
-              { number: '50+', label: 'Workshops', icon: AcademicCapIcon, color: '#00bcd4' },
-              { number: '25+', label: 'Awards', icon: TrophyIcon, color: '#ff9800' }
+              { number: eventsData.length, label: 'Total Events', icon: EventIcon, color: '#246bce' },
+              { number: '500+', label: 'Participants', icon: UserGroupIcon, color: '#174a9d' },
+              { number: '50+', label: 'Workshops', icon: AcademicCapIcon, color: '#347de0' },
+              { number: '25+', label: 'Awards', icon: TrophyIcon, color: '#be123c' }
             ].map((stat, index) => (
               <motion.div
                 key={stat.label}

@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: rgba(7, 8, 37, 0.96);
+  background: rgba(11,28,52, 0.97);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
 }
@@ -43,7 +43,7 @@
 }
 
 .editorial-menu__link:hover .editorial-menu__index {
-  color: var(--text-accent, #b388ff);
+  color: var(--text-accent, #75a8fa);
 }
 
 .editorial-menu__label {
@@ -66,7 +66,7 @@
   gap: 1.5rem;
   margin-top: 4rem;
   padding-top: 2rem;
-  border-top: 1px solid rgba(240, 240, 255, 0.1);
+  border-top: 1px solid rgba(242,245,251, 0.1);
 }
 
 @media (min-width: 768px) {

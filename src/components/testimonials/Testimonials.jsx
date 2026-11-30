@@ -142,7 +142,7 @@ const Testimonials = () => {
                   className={`testimonial-card ${index === activeIndex ? 'active' : ''}`}
                   whileHover={{ 
                     y: -15,
-                    boxShadow: "0 25px 80px rgba(185, 32, 49, 0.25), 0 10px 30px rgba(255, 78, 80, 0.15)",
+                    boxShadow: "0 25px 80px rgba(229,72,77, 0.25), 0 10px 30px rgba(240,102,107, 0.15)",
                     transition: { duration: 0.4, ease: "easeOut" }
                   }}
                 >
