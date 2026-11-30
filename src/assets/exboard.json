@@ -11,11 +11,20 @@
     {
         "name": "Firas Salhi",
         "email": "salhi.firas@ieee.org",
-        "position": "Vice Chair",
+        "position": "Vice Chair Membership Activities",
         "fb": "https://www.facebook.com/firas.salhi.425567",
         "insta": "",
         "linkedin": "",
         "img": "viceChair.webp"
+    },
+    {
+        "name": "Hamouda Ben Abdennebi",
+        "email": "hamouda.ben.abdennebi@ieee.org",
+        "position": "Vice Chair Technical Activities",
+        "fb": "https://www.facebook.com/hamouda.benabdennebi/",
+        "insta": "https://www.instagram.com/hamouda_ben_abdennebi/",
+        "linkedin": "https://www.linkedin.com/in/hamouda-ben-abdennebi-0177a2252/",
+        "img": "vicechairTechnicalactivities.webp"
     },
     {
         "name": "Nourine Raddadi",
@@ -61,14 +70,6 @@
         "insta": "https://www.instagram.com/aziz_mimouna/",
         "linkedin": "https://www.linkedin.com/in/mimouna-med-aziz-274a5530a/",
         "img": "webmaster.webp"
-    },
-    {
-        "name": "Hamouda Ben Abdennebi",
-        "email": "hamouda.ben.abdennebi@ieee.org",
-        "position": "Vice Chair Technical Activities",
-        "fb": "https://www.facebook.com/hamouda.benabdennebi/",
-        "insta": "https://www.instagram.com/hamouda_ben_abdennebi/",
-        "linkedin": "https://www.linkedin.com/in/hamouda-ben-abdennebi-0177a2252/",
-        "img": "vicechairTechnicalactivities.webp"
     }
+    
 ]

@@ -1,4 +1,5 @@
 import ParticleField from "./ParticleField";
+import PegasusBackdrop from "./PegasusBackdrop";
 
 const FRAGMENTS = [
   { top: "12%", left: "8%", size: 80, color: "#7f00ff", anim: "bgfx-float-a", delay: 0 },
@@ -10,6 +11,7 @@ const FRAGMENTS = [
 export default function BackgroundFX() {
   return (
     <div aria-hidden="true" className="bgfx">
+      <PegasusBackdrop />
       <div className="bgfx__base" />
       <div className="bgfx__glow" />
       <ParticleField density={55} />

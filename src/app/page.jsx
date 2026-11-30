@@ -62,7 +62,7 @@ export default function Home() {
               transition={{ duration: 0.6, delay: 0.1 }}
             >
               IEEE ESPRIT
-              <span className="home-hero__title-accent gradient-text"> Student Branch</span>
+              <span className="home-hero__title-accent gradient-text"> STUDENT BRANCH</span>
             </motion.h1>
 
             <motion.p
@@ -71,7 +71,7 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              The largest student branch in the IEEE Tunisia Section and in Region 8. Founded in 2017, we empower ESPRIT students through eight chapters, technical excellence, and community impact.
+              was the largest student branch in the IEEE Tunisia Section and in Region 8. Founded in 2017, we empower ESPRIT students through eight chapters, technical excellence, and community impact.
             </motion.p>
 
             <motion.div

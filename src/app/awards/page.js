@@ -24,7 +24,7 @@ export default function AwardsPage() {
         <section className="editorial-section">
           <div className="editorial-shell">
             <SectionHeading
-              index="04"
+             
               title="Our Awards"
               lede="Chapter awards, competition results, and section-level recognition collected since the branch was founded."
             />

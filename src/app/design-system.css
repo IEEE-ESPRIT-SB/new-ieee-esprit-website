@@ -200,7 +200,20 @@ body {
 .stat-card__desc { color: var(--muted); font-size: 0.875rem; line-height: 1.6; }
 
 .bgfx { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; isolation: isolate; }
-.bgfx__base { position: absolute; inset: 0; background: linear-gradient(135deg, #070825 0%, #0f0b30 28%, #090a2a 55%, #050520 75%, #070825 100%); }
+.bgfx__pegasus { position: absolute; inset: 0; overflow: hidden; }
+.bgfx__pegasus img {
+  width: 100%; height: 100%; display: block;
+  object-fit: cover; object-position: center 42%;
+  opacity: 0.32;
+  filter: saturate(1.12) contrast(1.06);
+}
+.bgfx__pegasus::after {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 85% 75% at 50% 45%, transparent 18%, rgb(3 3 24 / 68%) 100%),
+    linear-gradient(180deg, rgb(7 8 37 / 52%) 0%, rgb(7 8 37 / 28%) 45%, rgb(7 8 37 / 72%) 100%);
+}
+.bgfx__base { position: absolute; inset: 0; background: linear-gradient(135deg, rgb(7 8 37 / 72%) 0%, rgb(15 11 48 / 46%) 28%, rgb(9 10 42 / 52%) 55%, rgb(5 5 32 / 62%) 75%, rgb(7 8 37 / 74%) 100%); }
 .bgfx__glow { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 75% 20%, rgba(127,0,255,0.12), transparent 60%), radial-gradient(ellipse 60% 50% at 20% 80%, rgba(99,102,241,0.1), transparent 55%); animation: bgfx-drift 24s ease-in-out infinite; }
 .bgfx__mesh { position: absolute; inset: 0; opacity: 0.04; -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 100%); mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 100%); }
 .bgfx__fragment { position: absolute; border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; opacity: 0.07; filter: blur(1px); }

@@ -55,9 +55,9 @@ export default function AboutUs() {
         <section className="editorial-section">
           <div className="editorial-shell">
             <SectionHeading
-              index="01"
+             
               title="Executive Committee"
-              lede="The team behind the branch's vision, operations, and community."
+              
             />
 
             <Reveal delay={0.1}>
@@ -83,7 +83,7 @@ export default function AboutUs() {
         <section className="editorial-section">
           <div className="editorial-shell">
             <SectionHeading
-              index="03"
+              
               title="Awards"
               lede="Recognition received for innovation, engagement and service across the Tunisia Section and Region 8."
             />

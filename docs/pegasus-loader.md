@@ -1,6 +1,6 @@
 # Pegasus entrance
 
-The Next.js 15 App Router root layout renders the site and mounts the client-side `PegasusLoader` once. A small inline script applies the first-paint cover for eligible visits. It expires independently after 2.4 seconds if hydration never takes over. The fullscreen dialog puts the artwork in the browser's top layer, locks scrolling, and makes the site inert while it is active. App Router navigations reuse the layout and never restart the intro.
+The Next.js 15 App Router root layout renders the site and mounts the client-side `PegasusLoader` once. A small inline script applies the first-paint cover for eligible visits. It expires independently after 2.4 seconds if hydration never takes over. The fullscreen dialog puts the artwork in the browser's top layer, locks scrolling, and makes the site inert while it is active. App Router navigations reuse the layout and never restart the intro. A separate persistent `PegasusBackdrop` layer inside `BackgroundFX` shows a static Pegasus still as the site background.
 
 Each initial route calls `usePegasusReady()` when its content commits. The current routes use bundled data and swap-capable fonts. An asynchronous route can call `usePegasusReady(isReady)` from the component that owns its critical initial state. Asset failures, a startup or playback stall, and the overall deadline dismiss the overlay without setting the app-ready flag. The route remains responsible for its loading and error UI.
 
@@ -9,7 +9,7 @@ Each initial route calls `usePegasusReady()` when its content commits. The curre
 | Preparing → buffering | Fetch and validate the manifest, show the high-priority poster, and start the selected backend. |
 | Playing | Video follows the browser media clock. Canvas selects frames from the monotonic animation clock and drops outdated frames. Both keep the artwork at cover size. |
 | Waiting for app | The exact coverage frame stays visible until the initial route commits or the deadline expires. |
-| Revealing → complete | The coverage image fades over the site for 350 ms. The dialog, scroll lock, inert state and media resources are released. |
+| Revealing → complete | The coverage image fades over the site for 350 ms. The dialog, scroll lock, inert state and media resources are released. The static background remains. |
 | Revealing → skipped or failed | Skip, preference changes, visibility loss, navigation or failure dismiss the overlay. Focus returns to the previously focused control or the main content. |
 
 ## Source and generation
@@ -80,7 +80,7 @@ Update `src/components/pegasus-loader/policy.ts` and rebuild.
 | `maxWaitMs` | `13000` | Caps total overlay time after takeover, including any wait on the route. |
 | `revealMs` | `350` | Opacity fade time. Navigation, hiding the tab and a live change to reduced motion dismiss immediately. |
 
-The artwork is decorative and silent. The skip button receives keyboard focus, has a 44 px target and a visible focus ring. The dialog announces app readiness only while the final frame is held. Portrait and ultrawide viewports crop the 16:9 artwork without stretching. The portrait crop favors the horse’s starting position. The final feather image covers every source edge, so all crops retain the wipe.
+The artwork is decorative and silent. The skip button receives keyboard focus, has a 44 px target and a visible focus ring. The dialog announces app readiness only while the final frame is held. Portrait and ultrawide viewports crop the 16:9 artwork without stretching. The portrait crop favors the horse’s starting position. The final feather image covers every source edge, so all crops retain the wipe. The persistent background uses a low-opacity still of the same artwork with additional veils so page text stays readable.
 
 ## Verification and deployment
 

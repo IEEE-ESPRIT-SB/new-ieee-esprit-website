@@ -137,20 +137,21 @@ export function VideoPlayer({ manifest, signal, dispatch }: PlayerProps) {
   useEffect(() => {
     const video = ref.current;
     let finished = false;
+    let disposed = false;
     let callback = 0;
     let stallTimer: ReturnType<typeof setTimeout>;
     const coverageTime = manifest.wingCoverage.playbackSeconds;
     const hasVideoClock = typeof video.requestVideoFrameCallback === 'function';
 
     function playing() {
-      if (finished || signal.aborted) return;
+      if (finished || disposed || signal.aborted) return;
       clearTimeout(stallTimer);
       video.dataset.visible = '';
       dispatch({ type: 'play' });
     }
 
     function waiting() {
-      if (finished || signal.aborted) return;
+      if (finished || disposed || signal.aborted) return;
       dispatch({ type: 'buffer' });
       clearTimeout(stallTimer);
       stallTimer = setTimeout(() => dispatch({ type: 'interrupt', reason: 'stall' }), settings.stallMs);
@@ -163,19 +164,20 @@ export function VideoPlayer({ manifest, signal, dispatch }: PlayerProps) {
     }
 
     function covered() {
-      if (finished || signal.aborted) return;
+      if (finished || disposed || signal.aborted) return;
       finished = true;
       stop();
       dispatch({ type: 'covered' });
     }
 
     function presented(_now: number, info: VideoFrameCallbackMetadata) {
+      if (disposed || signal.aborted) return;
       if (info.mediaTime + 0.0001 >= coverageTime) covered();
       else callback = video.requestVideoFrameCallback(presented);
     }
 
     function failed() {
-      if (!signal.aborted) dispatch({ type: 'interrupt', reason: 'asset' });
+      if (!disposed && !signal.aborted) dispatch({ type: 'interrupt', reason: 'asset' });
     }
 
     video.addEventListener('playing', playing);
@@ -190,6 +192,7 @@ export function VideoPlayer({ manifest, signal, dispatch }: PlayerProps) {
     }
 
     return () => {
+      disposed = true;
       stop();
       signal.removeEventListener('abort', stop);
       video.removeEventListener('playing', playing);
