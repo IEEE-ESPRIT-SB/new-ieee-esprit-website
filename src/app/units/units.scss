@@ -877,6 +877,34 @@ body {
     }
   }
 
+  &__branch-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+    color: #75a8fa;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    svg {
+      width: 0.9rem;
+      height: 0.9rem;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: #ffffff;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #75a8fa;
+      outline-offset: 3px;
+    }
+  }
+
   &__section-number {
     font-family: var(--font-display);
     font-size: clamp(4.5rem, 9vw, 7rem);
@@ -930,8 +958,9 @@ body {
 
     &:hover:not(.is-active) {
       border-color: var(--unit-color, var(--accent));
-      background: color-mix(in srgb, var(--unit-color, var(--accent)) 16%, var(--card));
-      color: color-mix(in srgb, var(--unit-color, var(--accent)) 70%, var(--white));
+      background: color-mix(in srgb, var(--unit-color, var(--accent)) 26%, var(--card));
+      color: color-mix(in srgb, var(--unit-color, var(--accent)) 78%, var(--white));
+      box-shadow: inset 0 -3px 0 var(--unit-color, var(--accent));
     }
 
     &.is-active {
@@ -1009,7 +1038,8 @@ body {
     }
 
     &:hover:not(.is-active) {
-      background: color-mix(in srgb, var(--unit-color, var(--accent)) 16%, var(--card));
+      background: color-mix(in srgb, var(--unit-color, var(--accent)) 26%, var(--card));
+      box-shadow: inset 0.25rem 0 0 var(--unit-color, var(--accent));
     }
 
     &.is-active {
@@ -1038,7 +1068,7 @@ body {
 
     .is-active &,
     .units-directory__list-tab:hover & {
-      color: color-mix(in srgb, var(--unit-color, var(--accent)) 72%, var(--white));
+      color: color-mix(in srgb, var(--unit-color, var(--accent)) 88%, var(--white));
     }
   }
 

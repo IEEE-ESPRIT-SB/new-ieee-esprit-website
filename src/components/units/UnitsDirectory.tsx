@@ -78,6 +78,14 @@ export default function UnitsDirectory() {
         <div>
           <h2 id="units-directory-title">Chapters and groups</h2>
           <p>Pick a chapter to see what it does and how to join.</p>
+          <a
+            className="units-directory__branch-link"
+            href="https://esprit.ieee.tn/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            IEEE ESPRIT Student Branch <ExternalLink aria-hidden="true" />
+          </a>
         </div>
       </div>
 
