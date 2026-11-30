@@ -4,7 +4,7 @@ import SectionHeader from "./SectionHeader";
 import Container from "./Container";
 import { cn } from "../../lib/utils";
 
-export default function PageHero({ chip, title, subtitle, align = "center", children, className = "" }) {
+export default function PageHero({ chip = null, title, subtitle, align = "center", children, className = "" }) {
   return (
     <section className={cn("page-hero bg-surface", className)}>
       <GradientBlob color="accent" size="xl" className="page-hero__blob-a" />
