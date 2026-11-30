@@ -2,7 +2,7 @@ import "./globals.css";
 import "./editorial.css";
 import "./design-system.css";
 import "./light-theme.css";
-import { Archivo } from "next/font/google";
+import localFont from "next/font/local";
 import PegasusLoader from "../components/pegasus-loader/PegasusLoader";
 import { bootstrapScript } from "../components/pegasus-loader/policy";
 import SiteChrome from "../components/chrome/SiteChrome";
@@ -11,13 +11,15 @@ import BackgroundFX from "../components/shared/BackgroundFX";
 
 import { OG_IMAGE } from "../lib/siteMeta";
 
-const archivo = Archivo({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
+// Self-hosted so the static export never depends on Google Fonts being
+// reachable at build time. Archivo is a variable font, so one latin file
+// covers every weight used by the design system.
+const archivo = localFont({
+  src: "../assets/fonts/Archivo-latin.woff2",
+  weight: "100 900",
   display: "swap",
   preload: true,
   fallback: ["system-ui", "arial", "sans-serif"],
-  adjustFontFallback: true,
   variable: "--font-sans-editorial",
 });
 
@@ -88,8 +90,6 @@ export default function RootLayout({ children }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {bootstrapScript && <script dangerouslySetInnerHTML={{ __html: bootstrapScript }} />}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
       <body>
         <PegasusLoader>
