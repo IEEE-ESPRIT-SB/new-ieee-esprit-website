@@ -65,19 +65,19 @@ const StatisticItem = ({ number, label, delay }: StatisticItemProps) => {
       className={`statistic-item ${isVisible ? 'animate-in' : ''}`}
       style={{
         background: 'rgba(10, 11, 48, 0.4)',
-        backdropFilter: 'blur(20px)',
-        borderRadius: '20px',
+        backdropFilter: 'blur(18px)',
+        borderRadius: '0',
         padding: '2rem 1.5rem',
         textAlign: 'center',
         border: '1px solid rgba(184, 190, 234, 0.2)',
         boxShadow: '0 8px 32px rgba(0, 0, 0, 0.3), 0 0 20px rgba(184, 190, 234, 0.1)',
-        transition: 'all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+        transition: 'all 0.6s cubic-bezier(0.16, 1, 0.3, 1)',
         transform: isVisible ? 'translateY(0) scale(1)' : 'translateY(20px) scale(0.95)',
         opacity: isVisible ? 1 : 0,
         transitionDelay: `${delay}ms`,
         position: 'relative',
         overflow: 'hidden',
-        minHeight: '220px',
+        minHeight: '200px',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',
@@ -94,7 +94,7 @@ const StatisticItem = ({ number, label, delay }: StatisticItemProps) => {
           right: 0,
           bottom: 0,
           background: 'linear-gradient(135deg, rgba(184, 190, 234, 0.05) 0%, rgba(30, 28, 124, 0.05) 100%)',
-          borderRadius: '20px',
+          borderRadius: '0',
           pointerEvents: 'none'
         }}
       />
@@ -104,10 +104,11 @@ const StatisticItem = ({ number, label, delay }: StatisticItemProps) => {
           style={{
             fontSize: 'clamp(2.5rem, 6vw, 3.5rem)',
             fontWeight: 800,
-            fontFamily: "'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+            fontFamily: 'var(--font-display)',
             color: '#ffffff',
             marginBottom: '0.5rem',
             textShadow: '0 2px 20px rgba(255, 255, 255, 0.3)',
+            letterSpacing: '-0.04em',
             lineHeight: 1
           }}
           aria-live="polite"
@@ -117,11 +118,11 @@ const StatisticItem = ({ number, label, delay }: StatisticItemProps) => {
         </div>
         <div
           style={{
-            fontSize: 'clamp(1rem, 2.5vw, 1.25rem)',
+            fontSize: 'clamp(0.875rem, 2vw, 1rem)',
             color: '#e6e6ff',
-            fontWeight: 500,
-            fontFamily: "'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-            letterSpacing: '0.05em',
+            fontWeight: 700,
+            fontFamily: 'var(--font-display)',
+            letterSpacing: '0.12em',
             textTransform: 'uppercase',
             lineHeight: 1.2,
             textShadow: '0 2px 12px rgba(230, 230, 255, 0.4)'
@@ -184,7 +185,7 @@ export default function StatisticsSection() {
   return (
     <section
       style={{
-        padding: '4rem 0',
+        padding: '5rem 0',
         position: 'relative',
         zIndex: 3,
         maxWidth: '1200px',
@@ -196,12 +197,13 @@ export default function StatisticsSection() {
         <h2
           id="statistics-heading"
           style={{
-            fontFamily: "'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-            fontSize: 'clamp(2.5rem, 6vw, 3.5rem)',
+            fontFamily: 'var(--font-display)',
+            fontSize: 'clamp(2.25rem, 6vw, 3.5rem)',
             color: '#ffffff',
             fontWeight: 800,
-            letterSpacing: '-0.02em',
-            lineHeight: '1.1',
+            letterSpacing: '-0.045em',
+            textTransform: 'uppercase',
+            lineHeight: '1.02',
             textAlign: 'center',
             marginBottom: '1rem',
             background: 'linear-gradient(135deg, #ffffff 0%, #f0f0ff 50%, #ffffff 100%)',
@@ -216,9 +218,9 @@ export default function StatisticsSection() {
         </h2>
         <p
           style={{
-            fontFamily: "'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+            fontFamily: 'var(--font-body)',
             color: '#e6e6ff',
-            fontSize: 'clamp(1rem, 2.5vw, 1.3rem)',
+            fontSize: 'clamp(0.95rem, 2vw, 1.125rem)',
             fontWeight: 500,
             letterSpacing: '0.06em',
             opacity: 0.9,

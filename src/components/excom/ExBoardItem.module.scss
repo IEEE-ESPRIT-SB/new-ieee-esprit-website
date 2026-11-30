@@ -1,66 +1,67 @@
 .card {
-  background: linear-gradient(135deg, rgba(20,22,84,0.95) 60%, rgba(44,26,90,0.95) 100%);
-  border-radius: 24px;
-  box-shadow: 0 4px 32px 0 rgba(10,11,48,0.25);
-  padding: 2rem 1.5rem 1.8rem 1.5rem;
+  --excom-serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-  position: relative;
-  min-width: 240px;
+  width: 100%;
   max-width: 300px;
-  margin: 0.5rem;
+  margin: 0;
+  padding: 1.75rem 1.5rem 1.5rem;
   overflow: hidden;
-  z-index: 1;
-  border: 1px solid rgba(184, 190, 234, 0.1);
+  background: linear-gradient(155deg, var(--card) 0%, color-mix(in srgb, var(--card) 88%, var(--bg-deep)) 100%);
+  border: 1px solid rgb(var(--line-rgb) / 0.62);
+  border-radius: var(--radius-lg, 0.25rem);
+  box-shadow: var(--shadow-card);
+  color: var(--foreground);
+  text-align: center;
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 320ms ease,
+    box-shadow 320ms ease,
+    background-color 320ms ease;
 }
 
 .card::before {
   content: '';
   position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: linear-gradient(
-    to bottom right,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0) 30%,
-    rgba(255, 255, 255, 0.1) 45%,
-    rgba(255, 255, 255, 0) 60%,
-    rgba(255, 255, 255, 0) 100%
-  );
-  transform: rotate(30deg);
-  transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
-  z-index: -1;
-  opacity: 0;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.55;
+  transition: opacity 320ms ease;
 }
 
-.card:hover {
-  transform: translateY(-8px) scale(1.03);
-  box-shadow: 0 12px 48px 0 rgba(30,28,124,0.4);
-  border-color: rgba(184, 190, 234, 0.3);
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 0%, rgb(var(--accent-rgb) / 0.08), transparent 58%);
+  opacity: 0.7;
+  transition: opacity 320ms ease;
 }
 
-.card:hover::before {
+.card:hover,
+.card:focus-within {
+  transform: translateY(-4px);
+  border-color: rgb(var(--accent-rgb) / 0.5);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.card:hover::before,
+.card:focus-within::before {
   opacity: 1;
-  animation: shine 1.5s infinite;
 }
 
-@keyframes shine {
-  0% {
-    left: -50%;
-    top: -50%;
-  }
-  100% {
-    left: 150%;
-    top: 150%;
-  }
+.card:hover::after,
+.card:focus-within::after {
+  opacity: 1;
 }
 
-/* The wrapper is a real <button> so keyboard and assistive tech get the
-   behaviour for free, which means the UA button styling has to be undone. */
+/* The avatar is a real button, so undo the native control styling while
+   keeping its full keyboard and assistive-technology behaviour. */
 button.avatarWrapper {
   appearance: none;
   border: 0;
@@ -70,441 +71,322 @@ button.avatarWrapper {
   cursor: pointer;
 }
 
-button.avatarWrapper:focus-visible {
-  outline: 3px solid var(--text-accent, #b388ff);
-  outline-offset: 4px;
+button.avatarWrapper:focus-visible,
+.socials a:focus-visible,
+.closeBtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .avatarWrapper {
-  background: radial-gradient(circle, #1e1c7c 60%, #0a0b30 100%);
-  border-radius: 50%;
-  padding: 8px;
-  margin-bottom: 1rem;
-  width: 148px;
-  height: 148px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   position: relative;
-  transition: all 0.4s ease;
-  box-shadow: 0 0 20px rgba(30, 28, 124, 0.6);
-}
-
-.card:hover .avatarWrapper {
-  transform: scale(1.05);
-  box-shadow: 0 0 30px rgba(94, 92, 230, 0.8);
+  display: block;
+  width: 100%;
+  max-width: 168px;
+  margin: 0 auto 1.5rem;
+  padding: 5px;
+  background: var(--bg-deep);
+  border: 1px solid rgb(var(--line-rgb) / 0.8);
+  border-radius: var(--radius-md, 0.125rem);
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 320ms ease;
 }
 
 .avatarWrapper::after {
   content: '';
   position: absolute;
-  width: calc(100% + 8px);
-  height: calc(100% + 8px);
-  border-radius: 50%;
-  border: 2px solid transparent;
-  background: linear-gradient(45deg, #5e5ee6, #b8beea, #5e5ee6) border-box;
-  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: destination-out;
-  mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-  transition: all 0.4s ease;
-  opacity: 0;
+  inset: 11px;
+  border: 1px solid rgb(var(--accent-rgb) / 0.18);
+  border-radius: var(--radius-sm, 0);
+  pointer-events: none;
+  transition: border-color 320ms ease;
 }
 
-.card:hover .avatarWrapper::after {
-  opacity: 1;
-  animation: rotateBorder 3s linear infinite;
+.card:hover .avatarWrapper,
+.card:focus-within .avatarWrapper {
+  transform: translateY(-2px);
+  border-color: rgb(var(--accent-rgb) / 0.55);
 }
 
-@keyframes rotateBorder {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
+.card:hover .avatarWrapper::after,
+.card:focus-within .avatarWrapper::after {
+  border-color: rgb(var(--accent-rgb) / 0.38);
 }
 
 .avatar {
-  width: 132px;
-  height: 132px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 4px solid #23245a;
-  background: #23245a;
-  transition: all 0.4s ease;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  height: auto;
+  border-radius: var(--radius-sm, 0);
+  background: var(--bg-deep);
+  filter: saturate(0.92) contrast(1.02);
+  transition: filter 320ms ease;
 }
 
-.card:hover .avatar {
-  border-color: rgba(184, 190, 234, 0.3);
+.card:hover .avatar,
+.card:focus-within .avatar {
+  filter: saturate(1) contrast(1.04);
 }
 
 .info {
-  text-align: center;
   position: relative;
   width: 100%;
-  margin-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
 }
 
 .name {
-  color: #fff;
-  font-size: 1.2rem;
-  font-weight: 600;
-  margin-bottom: 1rem;
-  position: relative;
-  display: inline-block;
-}
-
-.name::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: linear-gradient(90deg, #5e5ee6, #b8beea);
-  transition: width 0.4s ease;
-}
-
-.card:hover .name::after {
-  width: 100%;
+  margin: 0;
+  color: var(--foreground);
+  font-family: var(--excom-serif);
+  font-size: clamp(1.28rem, 1.5vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  text-transform: none;
 }
 
 .roleContainer {
   width: 100%;
-  margin: 0.5rem 0 1rem;
-  min-height: 40px;
+  min-height: 3rem;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
+  margin: 0.9rem 0 1.1rem;
 }
 
 .role {
-  color: #b8beea;
-  font-size: 1rem;
-  margin-bottom: 0.7rem;
-  transition: all 0.4s ease;
-  position: relative;
-  display: inline-block;
+  display: flex;
+  justify-content: center;
   width: 100%;
-  margin-top: 0.5rem;
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
 }
 
 .roleText {
-  position: relative;
-  display: inline-block;
-  padding: 0.3rem 1.2rem;
-  background: linear-gradient(90deg, rgba(94, 94, 230, 0.05), rgba(94, 94, 230, 0.2), rgba(94, 94, 230, 0.05));
-  border-radius: 20px;
-  box-shadow: 0 0 8px rgba(94, 94, 230, 0.2);
-  transform: translateY(-2px);
-  letter-spacing: 0.5px;
-  font-weight: 500;
-  text-transform: uppercase;
-  font-size: 0.85rem;
-  border-left: 2px solid rgba(94, 94, 230, 0.6);
-  border-right: 2px solid rgba(94, 94, 230, 0.6);
-  transition: all 0.4s ease;
-  margin-top: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.9rem;
+  background: rgb(var(--line-rgb) / 0.28);
+  border: 1px solid rgb(var(--line-rgb) / 0.45);
+  border-radius: var(--radius-sm, 0);
+  transition:
+    background-color 320ms ease,
+    border-color 320ms ease,
+    color 320ms ease;
 }
 
-.card:hover .roleText {
-  background: linear-gradient(90deg, 
-    rgba(94, 94, 230, 0.1),
-    rgba(94, 94, 230, 0.3),
-    rgba(184, 190, 234, 0.3),
-    rgba(94, 94, 230, 0.1)
-  );
-  background-size: 400px 100%;
-  animation: roleShine 3s infinite linear;
-  box-shadow: 0 0 12px rgba(94, 94, 230, 0.4), 0 0 20px rgba(184, 190, 234, 0.2);
-  letter-spacing: 1px;
-  transform: translateY(-3px);
-}
-
-.card:hover .role {
-  color: #fff;
-  text-shadow: 0 0 8px rgba(184, 190, 234, 0.6);
-  transform: translateY(-2px);
+.card:hover .roleText,
+.card:focus-within .roleText {
+  background: rgb(var(--accent-rgb) / 0.12);
+  border-color: rgb(var(--accent-rgb) / 0.4);
+  color: var(--foreground);
 }
 
 .socials {
   display: flex;
+  align-items: center;
   justify-content: center;
-  gap: 0.7rem;
-  margin-top: 0.8rem;
-  padding-top: 0.8rem;
-  position: relative;
-}
-
-.socials::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 40px;
-  height: 1px;
-  background: rgba(184, 190, 234, 0.3);
+  gap: 0.5rem;
+  width: 100%;
+  padding-top: 1rem;
+  margin-top: auto;
+  border-top: 1px solid rgb(var(--line-rgb) / 0.5);
 }
 
 .socials a {
-  color: #b8beea;
-  background: rgba(20,22,84,0.5);
-  border-radius: 50%;
-  width: 36px;
-  height: 36px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.1rem;
-  transition: transform 0.2s, background 0.2s, color 0.2s;
+  width: 34px;
+  height: 34px;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid rgb(var(--line-rgb) / 0.55);
+  border-radius: var(--radius-sm, 0);
+  font-size: 0.85rem;
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 260ms ease,
+    border-color 260ms ease,
+    background-color 260ms ease;
 }
 
-/* Ancien hover des icônes sociales conservé */
 .socials a:hover {
-  background: #fff;
-  color: #1e1c7c;
-  transform: translateY(-3px);
-}
-
-/* Effet de particules subtiles */
-.card::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image: 
-    radial-gradient(circle at 20% 30%, rgba(184, 190, 234, 0.1) 1px, transparent 1px),
-    radial-gradient(circle at 80% 70%, rgba(184, 190, 234, 0.1) 1px, transparent 1px);
-  background-size: 20px 20px;
-  z-index: -1;
-  opacity: 0.5;
+  transform: translateY(-2px);
+  color: var(--foreground);
+  background: rgb(var(--accent-rgb) / 0.1);
+  border-color: rgb(var(--accent-rgb) / 0.5);
 }
 
 .popupOverlay {
   position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  width: 100% !important;
-  height: 100vh !important;
-  background: rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(4px);
+  inset: 0 !important;
+  z-index: 2147483647 !important;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 2147483647 !important; /* Maximum possible z-index value */
+  width: 100% !important;
+  height: 100vh !important;
+  padding: 1.5rem;
+  background: rgba(7, 8, 37, 0.88);
+  backdrop-filter: blur(6px);
   cursor: pointer;
-  animation: fadeIn 0.3s ease-out;
-  /* Ensure it's rendered above everything */
+  animation: fadeIn 260ms ease-out;
   transform: translateZ(0);
   will-change: transform;
 }
 
 .popupContent {
   position: relative;
-  background: transparent;
   display: flex;
   flex-direction: column;
   align-items: center;
+  max-width: min(90vw, 620px);
+  padding: 0.75rem;
+  background: rgba(240, 240, 255, 0.06);
+  border: 1px solid rgba(240, 240, 255, 0.14);
+  border-radius: var(--radius-lg, 0.25rem);
   cursor: default;
-  animation: scaleIn 0.3s ease-out;
+  animation: scaleIn 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .popupImage {
-  max-width: 90vw;
-  max-height: 80vh;
-  border-radius: 16px;
-  box-shadow: 
-    0 25px 80px rgba(30, 28, 124, 0.6),
-    0 12px 48px rgba(94, 94, 230, 0.45),
-    0 6px 24px rgba(184, 190, 234, 0.35);
-  background: #fff;
-  transition: transform 0.3s ease;
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 76vh;
+  border-radius: var(--radius-sm, 0);
+  background: #f0f0ff;
+  box-shadow: 0 24px 70px -30px rgba(7, 8, 37, 0.9);
 }
 
 .closeBtn {
-  margin-top: 20px;
-  padding: 12px 28px;
-  background: linear-gradient(135deg, rgba(30, 28, 124, 0.9), rgba(44, 26, 90, 0.9));
-  color: #fff;
-  border: 2px solid rgba(255, 255, 255, 0.2);
-  border-radius: 12px;
-  font-size: 1rem;
-  font-weight: 600;
+  margin-top: 1rem;
+  padding: 0.7rem 1.5rem;
+  background: transparent;
+  color: #f0f0ff;
+  border: 1px solid rgba(240, 240, 255, 0.32);
+  border-radius: var(--radius-sm, 0);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   cursor: pointer;
-  transition: all 0.3s ease;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  transition:
+    background-color 260ms ease,
+    border-color 260ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
+
 .closeBtn:hover {
-  background: linear-gradient(135deg, rgba(94, 94, 230, 0.9), rgba(184, 190, 234, 0.9));
-  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(240, 240, 255, 0.1);
+  border-color: rgba(240, 240, 255, 0.6);
   transform: translateY(-2px);
-  box-shadow: 0 6px 25px rgba(94, 94, 230, 0.4);
-}
-.closeBtn:focus {
-  outline: 2px solid rgba(94, 94, 230, 0.6);
-  outline-offset: 2px;
 }
 
-@media (max-width: 900px) {
-  .card {
-    min-width: 200px;
-    max-width: 95vw;
-    padding: 2.5rem 1.2rem 2rem 1.2rem;
-  }
-  .avatarWrapper {
-    width: 180px;
-    height: 180px;
-    padding: 10px;
-  }
-  .avatar {
-    width: 160px;
-    height: 160px;
-  }
-  .name {
-    font-size: 1.3rem;
-    margin-bottom: 0.8rem;
-  }
-  .role {
-    font-size: 1.1rem;
-  }
-  .roleText {
-    font-size: 0.9rem;
-    padding: 0.25rem 1.2rem;
-  }
-  .roleContainer {
-    margin: 0.8rem 0 1.2rem;
-    min-height: 45px;
-  }
-}
-
-@media (max-width: 600px) {
-  .card {
-    min-width: 0;
-    max-width: 100%;
-    width: 100%;
-    margin: 0.7rem 0;
-    padding: 2.2rem 0.5rem 1.5rem 0.5rem;
-    border-radius: 18px;
-  }
-  .avatarWrapper {
-    width: 140px;
-    height: 140px;
-    padding: 6px;
-  }
-  .avatar {
-    width: 128px;
-    height: 128px;
-  }
-  .name {
-    font-size: 1.15rem;
-    margin-bottom: 0.7rem;
-  }
-  .role {
-    font-size: 1rem;
-  }
-  .roleText {
-    font-size: 0.8rem;
-    padding: 0.2rem 0.8rem;
-  }
-  .roleContainer {
-    margin: 0.6rem 0 1rem;
-    min-height: 40px;
-  }
-  .roleText::before, .roleText::after {
-    width: 5px;
-  }
-  .roleText::before {
-    left: -7px;
-  }
-  .roleText::after {
-    right: -7px;
-  }
-}
-
-@media (max-width: 400px) {
-  .card {
-    padding: 2rem 0.5rem 1.2rem 0.5rem;
-    border-radius: 16px;
-  }
-  .avatarWrapper {
-    width: 100px;
-    height: 100px;
-    padding: 4px;
-  }
-  .avatar {
-    width: 92px;
-    height: 92px;
-  }
-  .name {
-    font-size: 1.1rem;
-    margin-bottom: 0.4rem;
-  }
-  .role {
-    font-size: 0.9rem;
-  }
-  .roleText {
-    font-size: 0.7rem;
-    padding: 0.15rem 0.6rem;
-    border-left-width: 1px;
-    border-right-width: 1px;
-  }
-  .roleContainer {
-    margin: 0.5rem 0 0.8rem;
-    min-height: 35px;
-  }
-}
-
-/* Ajout : avatar cliquable, curseur main, effet pulsant */
-.clickableAvatar {
-  cursor: pointer;
-  position: relative;
-  animation: pulse 2s infinite;
-  transition: transform 0.1s cubic-bezier(0.4,0,0.2,1);
-}
-
-@keyframes pulse {
-  0% { box-shadow: 0 0 0 0 rgba(94, 94, 230, 0.3); }
-  70% { box-shadow: 0 0 0 12px rgba(94, 94, 230, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(94, 94, 230, 0); }
-}
-
-@keyframes roleShine {
-  0% {
-    background-position: -100px;
-  }
-  40%, 100% {
-    background-position: 300px;
-  }
-}
-
-/* Animations pour la popup modal */
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes scaleIn {
   from {
     opacity: 0;
-    transform: scale(0.8);
+    transform: scale(0.96) translateY(8px);
   }
   to {
     opacity: 1;
-    transform: scale(1);
+    transform: scale(1) translateY(0);
   }
 }
 
-.card:hover .roleText::before, .card:hover .roleText::after {
-  width: 12px;
-  background: linear-gradient(90deg, rgba(94, 94, 230, 0.6), rgba(184, 190, 234, 0.8));
-  transition: all 0.4s ease;
+@media (max-width: 1024px) {
+  .card {
+    max-width: 340px;
+    padding: 1.75rem 1.5rem 1.5rem;
+  }
+
+  .avatarWrapper {
+    max-width: 176px;
+  }
+}
+
+@media (max-width: 600px) {
+  .card {
+    max-width: 420px;
+    padding: 1.5rem 1.25rem 1.25rem;
+  }
+
+  .avatarWrapper {
+    max-width: 152px;
+    margin-bottom: 1.25rem;
+  }
+
+  .name {
+    font-size: 1.3rem;
+  }
+
+  .roleContainer {
+    min-height: 2.75rem;
+    margin: 0.75rem 0 1rem;
+  }
+
+  .role {
+    font-size: 0.7rem;
+  }
+
+  .popupOverlay {
+    padding: 1rem;
+  }
+
+  .popupImage {
+    max-height: 72vh;
+  }
+}
+
+@media (hover: none) {
+  .card:hover,
+  .card:focus-within {
+    transform: none;
+  }
+
+  .socials a:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .avatarWrapper,
+  .avatar,
+  .roleText,
+  .socials a,
+  .closeBtn,
+  .popupOverlay,
+  .popupContent {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .card:hover,
+  .card:focus-within,
+  .card:hover .avatarWrapper,
+  .card:focus-within .avatarWrapper,
+  .socials a:hover,
+  .closeBtn:hover {
+    transform: none;
+  }
 }

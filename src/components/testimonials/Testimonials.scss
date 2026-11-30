@@ -62,7 +62,7 @@
     color: #ffffff;
     margin-bottom: 1rem;
     line-height: 1.1;
-    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: var(--font-display);
     
     .gradient-text {
       background: linear-gradient(135deg, #B92031, #FF4E50, #ff6b6b);

@@ -1,5 +1,5 @@
-/* Branch logo. White art on a transparent canvas, so it sits directly on the
-   dark navigation without a plate. Size is set inline by the component. */
+/* Branch logo. Art on a transparent canvas; each context sets its own tint.
+   Size is set inline by the component. */
 
 .pegasus-logo {
   display: block;

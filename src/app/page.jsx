@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ChevronDown, Cpu, Globe, Network, Trophy, Users, Calendar, MapPin } from "lucide-react";
+import { ArrowRight, ChevronDown, Cpu, Facebook, Globe, Instagram, Linkedin, Network, Trophy, Users, Calendar, MapPin } from "lucide-react";
 import { usePegasusReady } from "../components/pegasus-loader/PegasusLoader";
 import SiteNav from "../components/navbar/EditorialNav";
 import Container from "../components/shared/Container";
@@ -12,6 +12,9 @@ import ScrollReveal from "../components/shared/ScrollReveal";
 import StatCard from "../components/shared/StatCard";
 import GradientBlob from "../components/shared/GradientBlob";
 import Button from "../components/shared/Button";
+import NetworkCanvas from "../components/ui/NetworkCanvas";
+import UnitsDirectory from "../components/units/UnitsDirectory";
+import AwardsGallery from "../components/awards/AwardsGallery";
 import eventsData from "../assets/events.json";
 import "./home.css";
 
@@ -32,7 +35,7 @@ const INITIATIVES = [
 const REASONS = [
   { icon: Network, title: "Regional Impact", description: "The largest student branch in the IEEE Tunisia Section and Region 8, with a track record of excellence and recognition.", color: "#7f00ff" },
   { icon: Cpu, title: "Learn by Building", description: "From workshops to real projects, members gain practical skills across multiple technical domains and IEEE societies.", color: "#6366f1" },
-  { icon: Users, title: "A Driven Community", description: "Join hundreds of passionate students, collaborate across eight chapters, and grow as an engineer and leader.", color: "#b388ff" },
+  { icon: Users, title: "A Driven Community", description: "Join hundreds of passionate students, collaborate across six chapters and two groups, and grow as an engineer and leader.", color: "#b388ff" },
 ];
 
 export default function Home() {
@@ -46,20 +49,44 @@ export default function Home() {
       <main id="main-content">
         {/* Hero */}
         <section className="home-hero">
+          <div className="home-hero__media" aria-hidden="true">
+            <div className="home-hero__photo" />
+            <div className="home-hero__shade" />
+            <NetworkCanvas />
+          </div>
           <div aria-hidden="true" className="home-hero__grid mesh-grid" />
           <GradientBlob color="accent" size="xl" className="home-hero__blob home-hero__blob--a" />
           <GradientBlob color="blue" size="xl" className="home-hero__blob home-hero__blob--b" />
           <GradientBlob color="violet" size="md" className="home-hero__blob home-hero__blob--c" />
           <div aria-hidden="true" className="wash-vignette" />
 
+          <motion.div
+            className="home-hero__socials"
+            initial={reduceMotion ? false : { opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.35 }}
+          >
+            <span className="home-hero__socials-line" aria-hidden="true" />
+            <a href="https://www.facebook.com/IEEE.ESPRIT.SB/" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)"><Facebook size={15} aria-hidden="true" /></a>
+            <a href="https://www.instagram.com/ieee.esprit.sb/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)"><Instagram size={15} aria-hidden="true" /></a>
+            <a href="https://www.linkedin.com/company/ieee-esprit-sb/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><Linkedin size={15} aria-hidden="true" /></a>
+          </motion.div>
+
           <Container size="mid" className="home-hero__content">
-           
+            <motion.p
+              className="home-hero__kicker"
+              initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.12 }}
+            >
+              # One Name One Legend
+            </motion.p>
 
             <motion.h1
               className="home-hero__title"
               initial={reduceMotion ? false : { opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
+              transition={{ duration: 0.6, delay: 0.18 }}
             >
               IEEE ESPRIT
               <span className="home-hero__title-accent gradient-text"> STUDENT BRANCH</span>
@@ -69,16 +96,16 @@ export default function Home() {
               className="home-hero__subtitle"
               initial={reduceMotion ? false : { opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
+              transition={{ duration: 0.6, delay: 0.26 }}
             >
-              was the largest student branch in the IEEE Tunisia Section and in Region 8. Founded in 2017, we empower ESPRIT students through eight chapters, technical excellence, and community impact.
+              was the largest student branch in the IEEE Tunisia Section and in Region 8. Founded in 2017, we empower ESPRIT students through six chapters, two groups, technical excellence, and community impact.
             </motion.p>
 
             <motion.div
               className="home-hero__actions"
               initial={reduceMotion ? false : { opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
+              transition={{ duration: 0.6, delay: 0.34 }}
             >
               <Button to="/about_us" variant="primary" glow>Discover Us <ArrowRight size={18} aria-hidden="true" /></Button>
               <Button to="/events" variant="ghost">Explore Events</Button>
@@ -90,7 +117,7 @@ export default function Home() {
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.5 }}
             >
-              {[{ v: "300+", l: "Members" }, { v: "8", l: "Chapters" }, { v: "170+", l: "Activities/Year" }].map((s) => (
+              {[{ v: "315+", l: "Members" }, { v: "6", l: "Chapters" }, { v: "2", l: "Groups" }, { v: "170+", l: "Activities/Year" }].map((s) => (
                 <div key={s.l} className="home-hero__stat">
                   <div className="home-hero__stat-value">{s.v}</div>
                   <div className="home-hero__stat-label">{s.l}</div>
@@ -109,6 +136,13 @@ export default function Home() {
             <span className="home-hero__scroll-text">Scroll</span>
             <ChevronDown size={16} className="home-hero__scroll-icon" />
           </motion.div>
+
+          <div className="home-hero__marquee" aria-hidden="true">
+            <div className="marquee-track">
+              <span>Innovation <b>•</b> Leadership <b>•</b> Impact <b>•</b> Community <b>•</b> Excellence <b>•</b></span>
+              <span>Innovation <b>•</b> Leadership <b>•</b> Impact <b>•</b> Community <b>•</b> Excellence <b>•</b></span>
+            </div>
+          </div>
         </section>
 
         {/* Stats */}
@@ -223,6 +257,16 @@ export default function Home() {
             </Container>
           </Section>
         )}
+
+        {/* Units */}
+        <div id="home-units" className="bg-surface">
+          <UnitsDirectory />
+        </div>
+
+        {/* Awards */}
+        <div id="home-awards" className="bg-surface-deep">
+          <AwardsGallery />
+        </div>
 
         {/* CTA */}
         <Section tone="deep">

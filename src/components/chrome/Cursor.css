@@ -1,6 +1,5 @@
 /* Custom pointer. The native arrow is hidden on fine-pointer devices only, so
-   touch and stylus keep their normal behaviour and the logo never becomes the
-   only way to see where a tap lands. */
+   touch and stylus keep their normal behaviour. */
 
 @media (min-width: 768px) and (pointer: fine) {
   html,
@@ -16,7 +15,6 @@
   }
 }
 
-/* Idle state: the branch logo is the pointer. */
 .editorial-cursor-mark {
   position: fixed;
   left: 0;
@@ -26,28 +24,23 @@
   display: none;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 26px;
-  filter: drop-shadow(0 2px 6px rgba(2, 4, 41, 0.85));
+  width: 28px;
+  height: 28px;
   will-change: transform;
   transition: opacity 0.25s ease, scale 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   scale: 1;
 }
 
-.editorial-cursor-mark[data-active='true'] {
-  scale: 1.25;
+.editorial-cursor-mark[data-active='true'] { scale: 0.7; }
+
+.editorial-cursor-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #b388ff;
+  box-shadow: 0 0 12px 4px rgba(179, 136, 255, 0.55), 0 0 28px 8px rgba(127, 0, 255, 0.25);
 }
 
-.editorial-cursor-mark img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  user-select: none;
-  -webkit-user-drag: none;
-}
-
-/* Interactive state: labelled ring. */
 .editorial-cursor-ring {
   position: fixed;
   left: 0;
@@ -58,7 +51,9 @@
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  border: 1px solid rgba(240, 240, 255, 0.4);
+  border: 1px solid rgba(179, 136, 255, 0.55);
+  background: rgba(179, 136, 255, 0.08);
+  box-shadow: 0 0 24px -4px rgba(179, 136, 255, 0.5);
   transition:
     width 0.5s cubic-bezier(0.16, 1, 0.3, 1),
     height 0.5s cubic-bezier(0.16, 1, 0.3, 1),
@@ -70,21 +65,19 @@
 
 @media (min-width: 768px) and (pointer: fine) {
   .editorial-cursor-mark,
-  .editorial-cursor-ring {
-    display: flex;
-  }
+  .editorial-cursor-ring { display: flex; }
 }
 
 .editorial-cursor-ring[data-active='true'] {
-  background: rgba(240, 240, 255, 0.94);
-  border-color: transparent;
+  background: #f0f0ff;
+  border-color: #b388ff;
 }
 
 .editorial-cursor-label {
-  font-family: var(--font-sans-editorial, 'Montserrat', sans-serif);
+  font-family: var(--font-sans-editorial, 'Archivo', sans-serif);
   font-size: 0.5rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
+  font-weight: 700;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #020429;
   white-space: nowrap;

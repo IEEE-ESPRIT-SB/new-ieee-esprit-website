@@ -64,7 +64,7 @@ export default function Cursor() {
 
   return (
     <>
-      {/* Idle: the branch logo is the pointer. */}
+      {/* Idle: a soft sky-blue dot follows the pointer. */}
       <div
         ref={mark}
         aria-hidden="true"
@@ -72,10 +72,10 @@ export default function Cursor() {
         data-active={active}
         style={{ opacity: visible && !active ? 1 : 0 }}
       >
-        <img src="/images/pegas-01-01.webp" alt="" width={103} height={88} draggable={false} />
+        <span className="editorial-cursor-dot" />
       </div>
 
-      {/* Interactive: the logo hands over to the labelled ring. */}
+      {/* Interactive: the dot hands over to the labelled ring. */}
       <div
         ref={ring}
         aria-hidden="true"

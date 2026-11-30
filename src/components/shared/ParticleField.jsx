@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useRef } from "react";
 
-// IEEE palette hues: purple, violet, indigo, blue
-const HUES = [270, 270, 265, 255, 255, 245, 280, 220];
+// IEEE ESPRIT palette hues: ocean blue and sky blue
+const HUES = [198, 202, 198, 205, 210, 198, 195, 200];
 
 export default function ParticleField({ density = 60 }) {
   const ref = useRef(null);

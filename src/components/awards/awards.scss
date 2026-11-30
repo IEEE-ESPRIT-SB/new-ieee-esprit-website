@@ -240,7 +240,7 @@
 
 .text-item {
   padding: 0 30px;
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--font-display);
   font-size: 2.5rem;
   font-weight: 700;
   color: white;
@@ -329,7 +329,7 @@
 }
 
 .legend-text-container {
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--font-display);
   font-size: 3rem;
   font-weight: 800;
   text-transform: uppercase;
@@ -836,4 +836,85 @@
       text-shadow: none;
     }
   }
+}
+
+// ============================
+// IEEE ESPRIT COMMITTED-PALETTE RECONCILIATION
+// ============================
+
+.awards-section {
+  background: transparent;
+}
+
+.section-title,
+.awards-title {
+  font-family: var(--font-display);
+  color: #f0f0ff;
+  text-shadow: none;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+}
+
+.awards-subtitle { color: #b8beea; text-shadow: none; }
+.awards-title::before {
+  background: linear-gradient(90deg, rgba(127, 0, 255, 0) 0%, #a855f7 50%, rgba(127, 0, 255, 0) 100%);
+}
+
+.awards-carousel-container {
+  &::before { background: linear-gradient(to right, rgba(7, 8, 37, 0.95) 0%, rgba(7, 8, 37, 0) 100%); }
+  &::after { background: linear-gradient(to left, rgba(7, 8, 37, 0.95) 0%, rgba(7, 8, 37, 0) 100%); }
+}
+
+.carousel-item {
+  img,
+  span img {
+    border-radius: 0;
+    background-color: #ffffff;
+    border: 1px solid #2a1f55;
+    box-shadow: 0 16px 34px -24px rgba(7, 8, 37, 0.55);
+    filter: saturate(0.95);
+  }
+
+  &:hover img,
+  &:hover span img {
+    background-color: #ffffff;
+    border-color: #b388ff;
+    box-shadow: 0 20px 42px -22px rgba(127, 0, 255, 0.55);
+  }
+}
+
+.text-carousel-container {
+  background: #030318;
+  border-top: 1px solid rgba(179, 136, 255, 0.2);
+  border-bottom: 1px solid rgba(179, 136, 255, 0.2);
+
+  &::before { background: linear-gradient(to right, #030318 0%, transparent 100%); }
+  &::after { background: linear-gradient(to left, #030318 0%, transparent 100%); }
+}
+
+.text-item {
+  font-family: var(--font-display);
+  color: #f0f0ff;
+  text-shadow: none;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+
+  &.ieee-text,
+  &.legend-text {
+    color: #b388ff;
+    text-shadow: none;
+  }
+}
+
+.legend-separator {
+  background: #030318;
+  box-shadow: none;
+  border-top: 1px solid rgba(179, 136, 255, 0.2);
+  border-bottom: 1px solid rgba(179, 136, 255, 0.2);
+}
+
+.legend-text-container {
+  font-family: var(--font-display);
+  color: #b388ff;
+  text-shadow: none;
 }

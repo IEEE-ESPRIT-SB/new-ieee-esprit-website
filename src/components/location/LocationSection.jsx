@@ -38,8 +38,8 @@ const LocationSection = () => {
               <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2ZM12 11.5C10.62 11.5 9.5 10.38 9.5 9C9.5 7.62 10.62 6.5 12 6.5C13.38 6.5 14.5 7.62 14.5 9C14.5 10.38 13.38 11.5 12 11.5Z" fill="#7f00ff"/>
             </svg>
           </div>
-          <h2 className="location-title font-playfair">We&apos;re located in ESPRIT, Obviously!</h2>
-          <p className="location-subtitle font-playfair">Check if we&apos;re neighbours!</p>
+          <h2 className="location-title">We&apos;re located in ESPRIT, Obviously!</h2>
+          <p className="location-subtitle">Check if we&apos;re neighbours!</p>
         </div>
         
         <div className="map-container" ref={mapContainerRef}>
@@ -47,7 +47,7 @@ const LocationSection = () => {
             src={`https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3193.1337376168134!2d10.187278415255073!3d36.898311779927794!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12e2cb7454c6ed51%3A0x683b3ab5565cd357!2sESPRIT%20School%20of%20Engineering!5e0!3m2!1sen!2stn!4v1674669321150!5m2!1sen!2stn`}
             width="100%" 
             height="100%" 
-            style={{ border: 0, borderRadius: '15px' }}
+            style={{ border: 0 }}
             allowFullScreen="" 
             loading="lazy" 
             referrerPolicy="no-referrer-when-downgrade"

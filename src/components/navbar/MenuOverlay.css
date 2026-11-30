@@ -43,7 +43,7 @@
 }
 
 .editorial-menu__link:hover .editorial-menu__index {
-     color: var(--text-accent, #b388ff);
+  color: var(--text-accent, #b388ff);
 }
 
 .editorial-menu__label {

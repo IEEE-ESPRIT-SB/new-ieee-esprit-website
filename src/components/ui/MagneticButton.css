@@ -4,9 +4,7 @@
 }
 
 /* The padded box is painted by .magnetic__inner, but without this the anchor
-   stays an inline box sized to the text alone, which reports a ~19px target
-   instead of the full 51px the user sees. It also undoes the UA button
-   styling for the no-href variant. */
+   stays an inline box sized to the text alone. */
 .magnetic > a,
 .magnetic > button {
   display: inline-flex;
@@ -21,49 +19,56 @@
 
 .magnetic > a:focus-visible,
 .magnetic > button:focus-visible {
-  outline: 3px solid var(--text-accent, #b388ff);
+  outline: 2px solid #b388ff;
   outline-offset: 3px;
 }
 
 .magnetic__inner {
   display: inline-flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.9rem;
   padding: 1rem 2rem;
-  font-family: var(--font-sans-editorial, 'Montserrat', sans-serif);
-  font-size: 0.625rem;
-  font-weight: 500;
-  letter-spacing: 0.28em;
+  font-family: var(--font-sans-editorial, 'Archivo', sans-serif);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
+  border-radius: 0;
   transition:
-    background-color 0.5s ease,
-    border-color 0.5s ease,
-    color 0.5s ease;
+    background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform;
 }
 
 .magnetic__inner--outline {
-  border: 1px solid rgba(240, 240, 255, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.45);
   color: #ffffff;
-  background: rgba(7, 8, 37, 0.35);
+  background: rgba(3, 3, 24, 0.35);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
 
 .magnetic__inner--outline:hover {
-  border-color: rgba(127, 0, 255, 0.7);
-  background: rgba(127, 0, 255, 0.12);
+  border-color: #b388ff;
+  color: #030318;
+  background: #b388ff;
 }
 
 .magnetic__inner--solid {
-  border: 1px solid transparent;
+  border: 1px solid #7f00ff;
   color: #ffffff;
-  background: linear-gradient(90deg, #b92031, #7f00ff);
+  background: #7f00ff;
+}
+
+.magnetic__inner--solid:hover {
+  color: #7f00ff;
+  background: #ffffff;
 }
 
 .magnetic__arrow {
-  color: #0094ff;
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  color: #b388ff;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
 }
 
 .magnetic:hover .magnetic__arrow {

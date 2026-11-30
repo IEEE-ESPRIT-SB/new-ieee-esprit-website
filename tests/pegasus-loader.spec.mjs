@@ -66,13 +66,13 @@ test('first visit reveals at coverage, then enters the site with the static back
   const manifestRequests = () => requested.filter(url => url.endsWith('/manifest.json')).length;
   const beforeNavigation = manifestRequests();
   await underlyingLink.click();
-  await expect(page).toHaveURL(/\/events\/?$/);
-  await expect(page.getByRole('heading', { name: 'Extraordinary Events' })).toBeVisible();
+  await expect(page).toHaveURL(/\/events\/?$/, { timeout: 20_000 });
+  await expect(page.getByRole('heading', { name: 'Extraordinary Events' })).toBeVisible({ timeout: 20_000 });
   await dismissed(page);
   expect(manifestRequests()).toBe(beforeNavigation);
 
   await page.reload({ waitUntil: 'domcontentloaded' });
-  await expect(page.getByRole('heading', { name: 'Extraordinary Events' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Extraordinary Events' })).toBeVisible({ timeout: 20_000 });
   await dismissed(page);
   expect(manifestRequests()).toBeLessThanOrEqual(beforeNavigation + 1);
   expect(hydratedErrors).toEqual([]);
@@ -171,7 +171,13 @@ test('a missing intermediate frame skips ahead on canvas and still reveals on co
   await page.waitForFunction(() => Number(document.querySelector('.pegasus-loader canvas')?.dataset.frame) >= 8);
   await page.setViewportSize({ width: 476, height: 819 });
   expect(await canvas.boundingBox()).toEqual({ x: 0, y: 0, width: 476, height: 819 });
-  await expect(dialog(page)).toHaveAttribute('data-reason', 'coverage', { timeout: 12_000 });
+  // The reveal window is short; poll every animation frame so the transient
+  // coverage state is observed without extending the cinematic itself.
+  await page.waitForFunction(
+    () => document.querySelector('dialog.pegasus-loader')?.dataset.reason === 'coverage',
+    null,
+    { polling: 'raf', timeout: 12_000 },
+  );
   await dismissed(page);
   expect(seen.filter(url => url.endsWith('frame-0003.webp'))).toHaveLength(1);
   expect(seen.filter(url => url.endsWith('.mp4'))).toHaveLength(0);

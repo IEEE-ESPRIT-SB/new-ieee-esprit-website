@@ -1,7 +1,8 @@
 import "./globals.css";
 import "./editorial.css";
 import "./design-system.css";
-import { Montserrat } from "next/font/google";
+import "./light-theme.css";
+import { Archivo } from "next/font/google";
 import PegasusLoader from "../components/pegasus-loader/PegasusLoader";
 import { bootstrapScript } from "../components/pegasus-loader/policy";
 import SiteChrome from "../components/chrome/SiteChrome";
@@ -10,9 +11,9 @@ import BackgroundFX from "../components/shared/BackgroundFX";
 
 import { OG_IMAGE } from "../lib/siteMeta";
 
-const montserrat = Montserrat({
+const archivo = Archivo({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  weight: ["400", "500", "600", "700", "800", "900"],
   display: "swap",
   preload: true,
   fallback: ["system-ui", "arial", "sans-serif"],
@@ -53,8 +54,20 @@ export const viewport = {
   themeColor: "#070825",
 };
 
-const editorialSerif = "'Cormorant Garamond', Georgia, serif";
-const editorialSans = `${montserrat.style.fontFamily}, 'Montserrat', system-ui, sans-serif`;
+const editorialSans = `${archivo.style.fontFamily}, 'Archivo', system-ui, sans-serif`;
+
+// Applied before hydration so the committed dark design is the default and a
+// saved light preference never flashes the wrong palette on first paint.
+const themeScript = `
+(function () {
+  try {
+    var stored = localStorage.getItem('ieee-esprit-theme');
+    document.documentElement.setAttribute('data-theme', stored === 'light' ? 'light' : 'dark');
+  } catch (error) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+})();
+`;
 
 export default function RootLayout({ children }) {
   return (
@@ -62,24 +75,21 @@ export default function RootLayout({ children }) {
       lang="en"
       suppressHydrationWarning
       data-pegasus-static=""
-      className={montserrat.variable}
+      className={archivo.variable}
       style={{
-        '--font-editorial': editorialSerif,
+        '--font-editorial': editorialSans,
         '--font-sans-editorial': editorialSans,
-        '--font-display': "'Sora', 'Montserrat', system-ui, sans-serif",
-        '--font-primary': "'Plus Jakarta Sans', 'Montserrat', system-ui, sans-serif",
-        '--font-body': "'Plus Jakarta Sans', 'Montserrat', system-ui, sans-serif",
-        '--font-main': "'Plus Jakarta Sans', 'Montserrat', system-ui, sans-serif",
+        '--font-display': editorialSans,
+        '--font-primary': editorialSans,
+        '--font-body': editorialSans,
+        '--font-main': editorialSans,
       }}
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {bootstrapScript && <script dangerouslySetInnerHTML={{ __html: bootstrapScript }} />}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap"
-        />
       </head>
       <body>
         <PegasusLoader>
