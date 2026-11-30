@@ -98,7 +98,7 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.26 }}
             >
-              was the largest student branch in the IEEE Tunisia Section and in Region 8. Founded in 2017, we empower ESPRIT students through six chapters, two groups, technical excellence, and community impact.
+              one of the largest student branch in the IEEE Tunisia Section and in Region 8. Founded in 2017, we empower ESPRIT students through six chapters, two groups, technical excellence, and community impact.
             </motion.p>
 
             <motion.div
