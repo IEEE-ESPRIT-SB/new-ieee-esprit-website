@@ -48,5 +48,5 @@
    shoulders never touch the card edges. Same scale for every officer. */
 .team__member .profile-card__photo {
   object-fit: contain; object-position: center bottom;
-  box-sizing: border-box; padding: 9% 8% 0;
+  box-sizing: border-box; padding: 4% 4% 0;
 }
