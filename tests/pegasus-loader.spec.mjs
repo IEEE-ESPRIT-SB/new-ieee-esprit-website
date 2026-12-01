@@ -27,7 +27,11 @@ async function forceCanvas(page) {
   });
 }
 
-test('first visit reveals at coverage, then enters the site with the static background', async ({ page }) => {
+test('first visit reveals at coverage, then enters the site with the static background', async ({ page, request }) => {
+  // Read the cover time from the published manifest (outside the page, so it is
+  // not counted below) instead of hard-coding the current video's timing.
+  const manifest = await (await request.get('/loading/pegasus/manifest.json')).json();
+  const nearCoverage = manifest.wingCoverage.playbackSeconds - 0.05;
   const requested = [];
   const hydratedErrors = [];
   page.on('request', request => {
@@ -39,7 +43,8 @@ test('first visit reveals at coverage, then enters the site with the static back
 
   await expect(dialog(page)).toHaveAttribute('data-phase', 'playing');
   await expect(site(page)).toHaveAttribute('inert', '');
-  await expect(dialog(page).getByRole('button', { name: 'Skip intro' })).toBeFocused();
+  await expect(dialog(page)).toBeFocused();
+  await expect(dialog(page).getByRole('button', { name: 'Skip intro' })).toHaveCount(0);
   const viewport = page.viewportSize();
   expect(await dialog(page).boundingBox()).toEqual({ x: 0, y: 0, ...viewport });
   expect(await video(page).boundingBox()).toEqual({ x: 0, y: 0, ...viewport });
@@ -47,11 +52,12 @@ test('first visit reveals at coverage, then enters the site with the static back
   const underlyingLink = page.getByRole('link', { name: 'Explore Events' });
   await underlyingLink.evaluate(link => link.focus());
   await expect(underlyingLink).not.toBeFocused();
-  await expect(dialog(page).getByRole('button', { name: 'Skip intro' })).toBeFocused();
+  await expect(dialog(page)).toBeFocused();
+  await expect(dialog(page).getByRole('button', { name: 'Skip intro' })).toHaveCount(0);
 
   await page.waitForFunction(
-    () => Number(document.querySelector('dialog.pegasus-loader video')?.currentTime ?? 0) >= 8,
-    null,
+    seconds => Number(document.querySelector('dialog.pegasus-loader video')?.currentTime ?? 0) >= seconds,
+    nearCoverage,
     { polling: 'raf', timeout: 12_000 },
   );
   await expect(dialog(page)).toHaveAttribute('data-reason', 'coverage');
@@ -116,7 +122,7 @@ test('portrait mobile covers the viewport and adapts on resize', async ({ page }
   expect(await dialog(page).boundingBox()).toEqual({ x: 0, y: 0, width: 1800, height: 650 });
   expect(await video(page).boundingBox()).toEqual({ x: 0, y: 0, width: 1800, height: 650 });
   await expect(video(page)).toHaveCSS('object-fit', 'cover');
-  await dialog(page).getByRole('button', { name: 'Skip intro' }).click();
+  await page.keyboard.press('Escape');
   await dismissed(page);
 });
 

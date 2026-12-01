@@ -29,6 +29,18 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
+## Brand
+
+The design follows the IEEE Brand Identity Guidelines (Q1 2025) in the branch's
+own dark style. Brand tokens (IEEE Blue primary, IEEE Red secondary, fonts) are
+defined once in `src/app/design-system.css`.
+
+The site uses **Formata** everywhere except paragraphs, which use **Montserrat**
+(self-hosted from `src/assets/fonts/`). Formata is a licensed font and is not
+committed. Place the licensed web files at
+`public/fonts/formata/Formata-Regular.woff2`, `Formata-Medium.woff2` and
+`Formata-Bold.woff2`. Until then Formata text falls back to Montserrat.
+
 ## Deployment
 
 This project is configured for static export (`output: 'export'`) and deployed via FTP through GitHub Actions (`.github/workflows/ftp-deploy.yml`).

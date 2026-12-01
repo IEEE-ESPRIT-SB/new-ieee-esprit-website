@@ -1,0 +1,12 @@
+/* Branch lockup. Size is set inline by the component. */
+.branch-logo {
+  display: block;
+  flex: 0 0 auto;
+  max-width: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: opacity 0.25s ease;
+}
+
+a:hover .branch-logo { opacity: 0.85; }

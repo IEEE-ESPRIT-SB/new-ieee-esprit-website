@@ -323,10 +323,10 @@ export default function EventsPage() {
             <div className="events-stats-bg" />
 
             {[
-              { number: eventsData.length, label: 'Total Events', icon: EventIcon, color: '#246bce' },
-              { number: '500+', label: 'Participants', icon: UserGroupIcon, color: '#174a9d' },
-              { number: '50+', label: 'Workshops', icon: AcademicCapIcon, color: '#347de0' },
-              { number: '25+', label: 'Awards', icon: TrophyIcon, color: '#be123c' }
+              { number: eventsData.length, label: 'Total Events', icon: EventIcon, color: '#00629b' },
+              { number: '500+', label: 'Participants', icon: UserGroupIcon, color: '#80b1cd' },
+              { number: '50+', label: 'Workshops', icon: AcademicCapIcon, color: '#4089b4' },
+              { number: '25+', label: 'Awards', icon: TrophyIcon, color: '#ba0c2f' }
             ].map((stat, index) => (
               <motion.div
                 key={stat.label}

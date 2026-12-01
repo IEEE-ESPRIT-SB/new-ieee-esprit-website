@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Facebook, Instagram, Linkedin, Mail, MapPin } from "lucide-react";
-import PegasusLogo from "../brand/PegasusLogo";
+import BranchLogo from "../brand/BranchLogo";
 import "./SiteFooter.css";
 
 const NAV = [
@@ -30,12 +30,8 @@ export default function SiteFooter() {
     <footer className="ras-footer">
       <div className="site-container ras-footer__grid">
         <div className="ras-footer__brand">
-          <Link href="/" className="ras-footer__brand-link" aria-label="IEEE ESPRIT Student Branch — home">
-            <PegasusLogo size={48} />
-            <div className="ras-footer__brand-text">
-              <span className="ras-footer__brand-name">IEEE ESPRIT SB</span>
-              <span className="ras-footer__brand-sub">Student Branch</span>
-            </div>
+          <Link href="/" className="ras-footer__brand-link">
+            <BranchLogo height={52} alt="ESPRIT IEEE Student Branch — home" />
           </Link>
           <p className="ras-footer__desc">
             The largest student branch in the IEEE Tunisia Section and Region 8. Empowering students through technology, innovation, and community since 2017.

@@ -5,7 +5,8 @@ export const settings = {
   enabled: true,
   backend: 'auto' as Backend,
   frequency: 'session' as Frequency,
-  skip: true,
+  skip: true,          // Escape dismisses the intro (kept for keyboard users).
+  skipButton: false,   // No visible "Skip intro" button; Escape still works.
   respectReducedMotion: true,
   mobileBreakpoint: 760,
   portraitFocus: 0.58,

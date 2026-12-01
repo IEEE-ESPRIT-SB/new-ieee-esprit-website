@@ -91,7 +91,7 @@ const AwardsCarousel = () => {
           <div className="legend-text-container">
             <div className="legend-icon left">
               <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 15.39L8.24 17.66L9.23 13.38L5.91 10.5L10.29 10.13L12 6.09L13.71 10.13L18.09 10.5L14.77 13.38L15.76 17.66L12 15.39Z" fill="#be123c" />
+                <path d="M12 15.39L8.24 17.66L9.23 13.38L5.91 10.5L10.29 10.13L12 6.09L13.71 10.13L18.09 10.5L14.77 13.38L15.76 17.66L12 15.39Z" fill="#ba0c2f" />
               </svg>
             </div>            <div style={{ display: 'flex', whiteSpace: 'nowrap', flexWrap: 'nowrap', overflow: 'visible', gap: '0' }}>
               <span className="legend-text-part red">One Name</span>
@@ -99,7 +99,7 @@ const AwardsCarousel = () => {
             </div>
             <div className="legend-icon right">
               <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 15.39L8.24 17.66L9.23 13.38L5.91 10.5L10.29 10.13L12 6.09L13.71 10.13L18.09 10.5L14.77 13.38L15.76 17.66L12 15.39Z" fill="#246bce" />
+                <path d="M12 15.39L8.24 17.66L9.23 13.38L5.91 10.5L10.29 10.13L12 6.09L13.71 10.13L18.09 10.5L14.77 13.38L15.76 17.66L12 15.39Z" fill="#00629b" />
               </svg>
             </div>
           </div>

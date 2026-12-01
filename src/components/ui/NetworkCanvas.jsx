@@ -54,7 +54,7 @@ export default function NetworkCanvas({ density = 68 }) {
           const dist = Math.hypot(dx, dy);
           if (dist > reach) continue;
           const alpha = (1 - dist / reach) * 0.22;
-          ctx.strokeStyle = `rgba(117,168,250, ${alpha})`;
+          ctx.strokeStyle = `rgba(128,177,205, ${alpha})`;
           ctx.lineWidth = 0.7;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);

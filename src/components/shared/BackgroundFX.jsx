@@ -2,10 +2,10 @@ import ParticleField from "./ParticleField";
 import PegasusBackdrop from "./PegasusBackdrop";
 
 const FRAGMENTS = [
-  { top: "12%", left: "8%", size: 80, color: "#246bce", anim: "bgfx-float-a", delay: 0 },
-  { top: "20%", right: "10%", size: 60, color: "#347de0", anim: "bgfx-float-b", delay: 1 },
-  { bottom: "18%", left: "12%", size: 100, color: "#75a8fa", anim: "bgfx-float-c", delay: 2 },
-  { bottom: "28%", right: "14%", size: 70, color: "#75a8fa", anim: "bgfx-float-a", delay: 3 },
+  { top: "12%", left: "8%", size: 80, color: "#00629b", anim: "bgfx-float-a", delay: 0 },
+  { top: "20%", right: "10%", size: 60, color: "#4089b4", anim: "bgfx-float-b", delay: 1 },
+  { bottom: "18%", left: "12%", size: 100, color: "#80b1cd", anim: "bgfx-float-c", delay: 2 },
+  { bottom: "28%", right: "14%", size: 70, color: "#80b1cd", anim: "bgfx-float-a", delay: 3 },
 ];
 
 export default function BackgroundFX() {

@@ -6,9 +6,6 @@
 // ============================
 
 :root {
-  // Archivo is provided by next/font, see src/app/layout.jsx
-  --font-display: var(--font-sans-editorial, 'Archivo', system-ui, sans-serif);
-  --font-body: var(--font-sans-editorial, 'Archivo', system-ui, sans-serif);
   
   // Sophisticated Typography Scale
   --text-xs: clamp(0.75rem, 0.9vw, 0.875rem);
@@ -26,9 +23,9 @@
   --text-primary: #ffffff;
   --text-secondary: #e2e8f0;
   --text-tertiary: #8b96ac;
-  --accent-primary: #347de0;
-  --accent-secondary: #75a8fa;
-  --accent-tertiary: #347de0;
+  --accent-primary: #4089b4;
+  --accent-secondary: #80b1cd;
+  --accent-tertiary: #4089b4;
 }
 
 // ============================
@@ -87,8 +84,8 @@ body {
 .hero-badge {
   display: inline-flex;
   align-items: center;
-  background: rgba(52,125,224, 0.1);
-  border: 1px solid rgba(52,125,224, 0.3);
+  background: rgba(64,137,180, 0.1);
+  border: 1px solid rgba(64,137,180, 0.3);
   border-radius: 50px;
   padding: 0.5rem 1rem;
   margin-bottom: 1.5rem;
@@ -120,7 +117,7 @@ body {
   &:hover {
     transform: translateY(-4px);
     background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(52,125,224, 0.3);
+    border-color: rgba(64,137,180, 0.3);
   }
 }
 
@@ -195,7 +192,7 @@ body {
 // ============================
 
 ::selection {
-  background: rgba(52,125,224, 0.3);
+  background: rgba(64,137,180, 0.3);
   color: var(--text-primary);
 }
 
@@ -359,7 +356,7 @@ body {
     .w-6 { width: 1.5rem; }
     .h-6 { height: 1.5rem; }
     .mr-2 { margin-right: 0.5rem; }
-    .text-blue-400 { color: #75a8fa; }
+    .text-blue-400 { color: #80b1cd; }
     
     span {
       color: #e2e6eb;
@@ -537,7 +534,7 @@ body {
       font-weight: 700;
       color: #ffffff;
       margin-bottom: 0.5rem;
-      font-family: var(--font-display, "Playfair Display", serif);
+      font-family: var(--font-display);
     }
     
     .unit-subname {
@@ -660,7 +657,7 @@ body {
       font-weight: 700;
       color: #ffffff;
       margin-bottom: 1rem;
-      font-family: var(--font-display, "Playfair Display", serif);
+      font-family: var(--font-display);
     }
     
     p {
@@ -671,7 +668,7 @@ body {
     }
     
     .cta-button {
-      background: linear-gradient(135deg, #347de0, #246bce);
+      background: linear-gradient(135deg, #4089b4, #00629b);
       color: #ffffff;
       border: none;
       border-radius: 16px;
@@ -750,18 +747,18 @@ body {
 // ============================
 
 .hero-badge {
-  background: rgba(36,107,206, 0.08);
-  border: 1px solid rgba(36,107,206, 0.22);
+  background: rgba(0,98,155, 0.08);
+  border: 1px solid rgba(0,98,155, 0.22);
   border-radius: 0;
 
-  span { color: #75a8fa; }
+  span { color: #80b1cd; }
 }
 
 .hero-title {
   font-family: var(--font-display);
   color: #f7f8fa;
   font-weight: 800;
-  background: linear-gradient(135deg, #f7f8fa 0%, #246bce 55%, #75a8fa 100%);
+  background: linear-gradient(135deg, #f7f8fa 0%, #00629b 55%, #80b1cd 100%);
   -webkit-text-fill-color: transparent;
   text-shadow: none;
   filter: none;
@@ -777,11 +774,11 @@ body {
 
   &:hover {
     background: #1a2028;
-    border-color: rgba(117,168,250, 0.75);
+    border-color: rgba(128,177,205, 0.75);
   }
 }
 
-.stat-number { color: #75a8fa; }
+.stat-number { color: #80b1cd; }
 .stat-label { color: #aab6c9; }
 
 .unit-card {
@@ -792,7 +789,7 @@ body {
 
   &:hover,
   &.hovered {
-    box-shadow: 0 26px 52px -28px rgba(36,107,206, 0.5);
+    box-shadow: 0 26px 52px -28px rgba(0,98,155, 0.5);
   }
 
   .unit-icon { border-radius: 0; }
@@ -803,7 +800,7 @@ body {
     text-transform: uppercase;
     letter-spacing: -0.02em;
   }
-  .unit-subname { color: #75a8fa; }
+  .unit-subname { color: #80b1cd; }
   .unit-description { color: #aab6c9; }
   .unit-stats .stat {
     > div:nth-child(2) { color: #f7f8fa; }
@@ -817,20 +814,20 @@ body {
     letter-spacing: 0.1em;
     text-transform: uppercase;
   }
-  .card-footer .btn-primary { background: #246bce; color: #ffffff; }
+  .card-footer .btn-primary { background: #00629b; color: #ffffff; }
   .card-footer .btn-secondary { background: #191f27; color: #f7f8fa; border: 1px solid #303943; }
   .hover-overlay { border-radius: 0; }
 }
 
 .cta-section .cta-container {
   background: #0a0d11;
-  border: 1px solid rgba(117,168,250, 0.25);
+  border: 1px solid rgba(128,177,205, 0.25);
   border-radius: 0;
 
   h2 { color: #f7f8fa; font-family: var(--font-display); text-transform: uppercase; }
   p { color: rgba(226,230,235, 0.86); }
   .cta-button {
-    background: #75a8fa;
+    background: #80b1cd;
     color: #0a0d11;
     border-radius: 0;
     font-family: var(--font-display);
@@ -841,7 +838,7 @@ body {
 }
 
 ::selection {
-  background: rgba(117,168,250, 0.42);
+  background: rgba(128,177,205, 0.42);
   color: #f7f8fa;
 }
 
@@ -882,7 +879,7 @@ body {
     align-items: center;
     gap: 0.4rem;
     margin-top: 0.75rem;
-    color: #75a8fa;
+    color: #80b1cd;
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.06em;
@@ -900,7 +897,7 @@ body {
     }
 
     &:focus-visible {
-      outline: 2px solid #75a8fa;
+      outline: 2px solid #80b1cd;
       outline-offset: 3px;
     }
   }

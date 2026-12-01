@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import PegasusLogo from "../brand/PegasusLogo";
+import BranchLogo from "../brand/BranchLogo";
 import "./EditorialNav.css";
 
 const LINKS = [
@@ -39,12 +39,8 @@ export default function SiteNav() {
     <>
       <header className={`ras-nav ${scrolled ? "ras-nav--scrolled glass-strong" : "ras-nav--top"}`}>
         <nav className="site-container ras-nav__inner" aria-label="Main navigation">
-          <Link href="/" className="ras-nav__brand" aria-label="IEEE ESPRIT Student Branch — home">
-            <PegasusLogo size={42} />
-            <span className="ras-nav__brand-text">
-              <span className="ras-nav__brand-ieee">IEEE</span>
-              <span className="ras-nav__brand-name">ESPRIT SB</span>
-            </span>
+          <Link href="/" className="ras-nav__brand">
+            <BranchLogo height={40} alt="ESPRIT IEEE Student Branch — home" />
           </Link>
 
           <ul className="ras-nav__links">

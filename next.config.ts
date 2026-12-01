@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
         unoptimized: true,
     },
     assetPrefix: '/',
+    // Lets `npm run dev` be opened from other devices on the local Wi-Fi
+    // (phones, other laptops). Dev-only; ignored by the static export.
+    allowedDevOrigins: ['192.168.0.119'],
     trailingSlash: true,
 };
 

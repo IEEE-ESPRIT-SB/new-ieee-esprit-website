@@ -26,16 +26,16 @@ const STATS = [
 ];
 
 const INITIATIVES = [
-  { icon: Cpu, title: "Technical Workshops", description: "Hands-on sessions in AI, embedded systems, software, robotics, and emerging technologies led by students and industry experts.", color: "#246bce" },
-  { icon: Trophy, title: "Competitions", description: "Hackathons, coding challenges, and engineering contests that push members to build, compete, and excel.", color: "#347de0" },
-  { icon: Globe, title: "Community Impact", description: "Outreach, humanitarian technology, and initiatives that use engineering skills for real social good.", color: "#75a8fa" },
-  { icon: Network, title: "Professional Network", description: "Connections with IEEE Tunisia Section, Region 8, industry partners, and a global community of engineers.", color: "#75a8fa" },
+  { icon: Cpu, title: "Technical Workshops", description: "Hands-on sessions in AI, embedded systems, software, robotics, and emerging technologies led by students and industry experts.", color: "#00629b" },
+  { icon: Trophy, title: "Competitions", description: "Hackathons, coding challenges, and engineering contests that push members to build, compete, and excel.", color: "#4089b4" },
+  { icon: Globe, title: "Community Impact", description: "Outreach, humanitarian technology, and initiatives that use engineering skills for real social good.", color: "#80b1cd" },
+  { icon: Network, title: "Professional Network", description: "Connections with IEEE Tunisia Section, Region 8, industry partners, and a global community of engineers.", color: "#80b1cd" },
 ];
 
 const REASONS = [
-  { icon: Network, title: "Regional Impact", description: "The largest student branch in the IEEE Tunisia Section and Region 8, with a track record of excellence and recognition.", color: "#246bce" },
-  { icon: Cpu, title: "Learn by Building", description: "From workshops to real projects, members gain practical skills across multiple technical domains and IEEE societies.", color: "#347de0" },
-  { icon: Users, title: "A Driven Community", description: "Join hundreds of passionate students, collaborate across six chapters and two groups, and grow as an engineer and leader.", color: "#75a8fa" },
+  { icon: Network, title: "Regional Impact", description: "The largest student branch in the IEEE Tunisia Section and Region 8, with a track record of excellence and recognition.", color: "#00629b" },
+  { icon: Cpu, title: "Learn by Building", description: "From workshops to real projects, members gain practical skills across multiple technical domains and IEEE societies.", color: "#4089b4" },
+  { icon: Users, title: "A Driven Community", description: "Join hundreds of passionate students, collaborate across six chapters and two groups, and grow as an engineer and leader.", color: "#80b1cd" },
 ];
 
 export default function Home() {

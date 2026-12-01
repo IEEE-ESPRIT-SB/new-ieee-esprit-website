@@ -43,3 +43,6 @@ next-env.d.ts
 certificates
 /playwright-report/
 /test-results/
+
+# Intro video source (35 MB, kept locally; regenerate assets with npm run generate:loader)
+/intro-source.mp4

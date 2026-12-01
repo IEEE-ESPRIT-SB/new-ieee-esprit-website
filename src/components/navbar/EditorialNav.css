@@ -13,7 +13,7 @@
 .ras-nav.ras-nav--top { background: rgba(18,39,70, 0.9); }
 .ras-nav.ras-nav--scrolled {
   background: rgba(18,39,70, 0.96);
-  box-shadow: 0 10px 30px -22px rgba(36,107,206, 0.55);
+  box-shadow: 0 10px 30px -22px rgba(0,98,155, 0.55);
 }
 
 .ras-nav__inner {
@@ -25,17 +25,6 @@
 @media (min-width: 1024px) { .ras-nav__inner { height: 5rem; } }
 
 .ras-nav__brand { display: inline-flex; align-items: center; gap: 0.65rem; text-decoration: none; }
-.ras-nav .pegasus-logo { filter: none; }
-.ras-nav__brand:hover .pegasus-logo { filter: drop-shadow(0 0 8px rgba(36,107,206, 0.6)); }
-.ras-nav__brand-text { display: flex; flex-direction: column; line-height: 1.05; }
-.ras-nav__brand-ieee {
-  font-family: var(--font-display); font-size: 0.6875rem; font-weight: 800;
-  letter-spacing: 0.18em; color: #75a8fa;
-}
-.ras-nav__brand-name {
-  font-family: var(--font-display); font-size: 1rem; font-weight: 800;
-  color: #f7f8fa; letter-spacing: -0.02em;
-}
 
 .ras-nav__links {
   display: none; list-style: none; margin: 0; padding: 0;
@@ -51,8 +40,8 @@
   color: #aab6c9; text-decoration: none;
   transition: color 0.2s ease, background-color 0.2s ease;
 }
-.ras-nav__link:hover { color: #75a8fa; background: rgba(36,107,206, 0.12); }
-.ras-nav__link--active { color: #75a8fa; }
+.ras-nav__link:hover { color: #80b1cd; background: rgba(0,98,155, 0.12); }
+.ras-nav__link--active { color: #80b1cd; }
 
 .ras-nav__underline {
   position: absolute; left: 0.85rem; right: 0.85rem; bottom: 0.35rem;
@@ -66,10 +55,10 @@
 .ras-nav__mobile-toggle {
   display: inline-flex; align-items: center; justify-content: center;
   width: 2.5rem; height: 2.5rem; padding: 0;
-  border: 1px solid rgba(36,107,206, 0.35); background: transparent;
+  border: 1px solid rgba(0,98,155, 0.35); background: transparent;
   color: #f7f8fa; cursor: pointer; border-radius: 0;
 }
-.ras-nav__mobile-toggle:hover { background: rgba(36,107,206, 0.08); }
+.ras-nav__mobile-toggle:hover { background: rgba(0,98,155, 0.08); }
 @media (min-width: 900px) { .ras-nav__mobile-toggle { display: none; } }
 
 .ras-nav__mobile {
@@ -89,5 +78,5 @@
   color: #aab6c9; text-decoration: none; transition: all 0.2s ease;
 }
 .ras-nav__mobile-link:hover,
-.ras-nav__mobile-link--active { color: #75a8fa; background: rgba(36,107,206, 0.12); }
+.ras-nav__mobile-link--active { color: #80b1cd; background: rgba(0,98,155, 0.12); }
 .ras-nav__mobile-cta { width: 100%; justify-content: center; }

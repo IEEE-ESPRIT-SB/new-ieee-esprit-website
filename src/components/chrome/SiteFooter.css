@@ -2,16 +2,30 @@
   position: relative; z-index: 10;
   background: #0a0d11;
   color: #e2e6eb;
-  border-top: 1px solid rgba(117,168,250, 0.2);
+  border-top: 1px solid rgba(128,177,205, 0.2);
   margin-top: auto;
   --foreground: #f7f8fa;
   --muted: rgba(226,230,235, 0.78);
-  --accent: #75a8fa;
+  --accent: #80b1cd;
+}
+/* IEEE wedge anchoring the page (brand book p.12, use #2): an IEEE Blue wedge
+   cut at 45 degrees, followed by a short IEEE Red wedge for the branch. The
+   cut equals the height, which is what keeps the angle at exactly 45 deg. */
+.ras-footer::before,
+.ras-footer::after {
+  --wedge-h: 6px;
+  content: '';
+  position: absolute; top: -1px; height: var(--wedge-h);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--wedge-h)) 100%, 0 100%);
 }
 .ras-footer::before {
-  content: '';
-  position: absolute; inset: 0 0 auto; height: 3px;
-  background: linear-gradient(90deg, transparent, #75a8fa 25%, #75a8fa 50%, #75a8fa 75%, transparent);
+  left: 0; width: min(38%, 30rem);
+  background: var(--ieee-blue);
+}
+.ras-footer::after {
+  left: calc(min(38%, 30rem) + 4px); width: 4.5rem;
+  clip-path: polygon(var(--wedge-h) 0, 100% 0, calc(100% - var(--wedge-h)) 100%, 0 100%);
+  background: var(--ieee-red);
 }
 .ras-footer__grid {
   display: grid; gap: 2.5rem;
@@ -22,18 +36,15 @@
 @media (min-width: 1024px) { .ras-footer__grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 2rem; padding-top: 4rem; padding-bottom: 4rem; } }
 
 .ras-footer__brand-link { display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; margin-bottom: 1rem; }
-.ras-footer__brand-text { display: flex; flex-direction: column; }
-.ras-footer__brand-name { font-family: var(--font-display); font-size: 1.125rem; font-weight: 800; letter-spacing: 0.02em; color: #f7f8fa; }
-.ras-footer__brand-sub { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #75a8fa; }
 .ras-footer__desc { color: rgba(226,230,235, 0.78); font-size: 0.875rem; line-height: 1.7; max-width: 38ch; margin: 0 0 1.25rem; }
 .ras-footer__socials { display: flex; gap: 0.5rem; }
 .ras-footer__social {
   display: inline-flex; align-items: center; justify-content: center;
   width: 2.25rem; height: 2.25rem; border-radius: 0;
-  background: rgba(117,168,250, 0.06); border: 1px solid rgba(117,168,250, 0.25);
-  color: #75a8fa; transition: all 0.2s ease;
+  background: rgba(128,177,205, 0.06); border: 1px solid rgba(128,177,205, 0.25);
+  color: #80b1cd; transition: all 0.2s ease;
 }
-.ras-footer__social:hover { color: #0a0d11; border-color: #75a8fa; background: #75a8fa; }
+.ras-footer__social:hover { color: #0a0d11; border-color: #80b1cd; background: #80b1cd; }
 
 .ras-footer__heading {
   font-family: var(--font-display); font-size: 0.6875rem; font-weight: 800;
@@ -41,7 +52,7 @@
 }
 .ras-footer__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
 .ras-footer__link { color: rgba(226,230,235, 0.78); font-size: 0.875rem; text-decoration: none; transition: color 0.2s ease; }
-.ras-footer__link:hover { color: #75a8fa; }
+.ras-footer__link:hover { color: #80b1cd; }
 
 .ras-footer__contact { margin-top: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; }
 .ras-footer__contact-item { display: inline-flex; align-items: center; gap: 0.5rem; color: rgba(226,230,235, 0.78); font-size: 0.875rem; margin: 0; }
@@ -49,7 +60,7 @@
 .ras-footer__bottom {
   display: flex; flex-direction: column; gap: 0.75rem;
   align-items: center; justify-content: space-between;
-  padding: 1.25rem 0; border-top: 1px solid rgba(117,168,250, 0.16);
+  padding: 1.25rem 0; border-top: 1px solid rgba(128,177,205, 0.16);
   color: rgba(226,230,235, 0.65); font-size: 0.75rem; text-align: center;
 }
 .ras-footer__bottom p { margin: 0; }

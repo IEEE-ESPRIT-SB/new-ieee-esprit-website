@@ -1,52 +1,52 @@
 {
   "schemaVersion": 1,
   "source": {
-    "filename": "202611292250.mp4",
-    "sha256": "88dc75bd65d3167870a3153751efc7f27536194324cdbf96d6c1bd3a3b6c1f2a",
-    "width": 1280,
-    "height": 720
+    "filename": "intro-source.mp4",
+    "sha256": "3440eece0daeb4cb31c55124e8b9e2d48a0ad9c6185bcd40bb85c3002fac1d7b",
+    "width": 3836,
+    "height": 2160
   },
-  "durationSeconds": 8.033333,
+  "durationSeconds": 5.708333,
   "fps": 24,
-  "frameCount": 194,
+  "frameCount": 138,
   "firstUsableFrame": {
-    "sourceIndex": 21,
-    "sourceTimestamp": 0.766
+    "sourceIndex": 0,
+    "sourceTimestamp": 0
   },
   "lastUsableFrame": {
-    "sourceIndex": 262,
-    "sourceTimestamp": 8.799333
+    "sourceIndex": 137,
+    "sourceTimestamp": 5.708333
   },
-  "wingSweepSourceTimestamp": 8.332667,
+  "wingSweepSourceTimestamp": 5.333333,
   "wingCoverage": {
-    "sourceTimestamp": 8.799333,
-    "playbackSeconds": 8.033333,
-    "frame": 194
+    "sourceTimestamp": 5.708333,
+    "playbackSeconds": 5.708333,
+    "frame": 138
   },
   "poster": {
-    "url": "/loading/pegasus/da950e792b02e62b/poster.webp",
-    "bytes": 26798
+    "url": "/loading/pegasus/474b691b0efca537/poster.webp",
+    "bytes": 37530
   },
   "variants": {
     "desktop": {
       "width": 1280,
       "height": 720,
-      "frameUrlPattern": "/loading/pegasus/da950e792b02e62b/desktop/frame-{index}.webp",
-      "bytes": 8429328
+      "frameUrlPattern": "/loading/pegasus/474b691b0efca537/desktop/frame-{index}.webp",
+      "bytes": 7495212
     },
     "mobile": {
       "width": 800,
       "height": 450,
-      "frameUrlPattern": "/loading/pegasus/da950e792b02e62b/mobile/frame-{index}.webp",
-      "bytes": 4909014
+      "frameUrlPattern": "/loading/pegasus/474b691b0efca537/mobile/frame-{index}.webp",
+      "bytes": 4056470
     }
   },
   "video": {
-    "url": "/loading/pegasus/da950e792b02e62b/cinematic.mp4",
+    "url": "/loading/pegasus/474b691b0efca537/cinematic.mp4",
     "mime": "video/mp4",
     "width": 960,
     "height": 540,
-    "durationSeconds": 8.233008,
-    "bytes": 1395526
+    "durationSeconds": 5.916667,
+    "bytes": 1298788
   }
 }

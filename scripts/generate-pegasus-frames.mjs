@@ -6,7 +6,12 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const args = process.argv.slice(2);
-const verifiedSource = '88dc75bd65d3167870a3153751efc7f27536194324cdbf96d6c1bd3a3b6c1f2a';
+// The default source (intro-source.mp4, kept out of git) and its verified frames:
+// 0 = first frame, 128 = body starts sweeping at the camera, 137 = the only
+// frame where the wing covers the whole screen (no sky in any corner).
+const defaultSource = 'intro-source.mp4';
+const verifiedSource = '3440eece0daeb4cb31c55124e8b9e2d48a0ad9c6185bcd40bb85c3002fac1d7b';
+const verifiedFrames = [0, 128, 137];
 const fps = 24;
 const baseUrl = '/loading/pegasus';
 
@@ -32,14 +37,14 @@ function publishDirectory(source, destination) {
 }
 
 function generate() {
-  const input = args[0] ?? '202611292250.mp4';
+  const input = args[0] ?? defaultSource;
   // FFmpeg and Node resolve relative input paths from the same project directory.
   const source = readFileSync(resolve(root, input));
   const sha256 = createHash('sha256').update(source).digest('hex');
   if (args.length > 4 || (args.length < 4 && (args.length > 1 || sha256 !== verifiedSource))) {
     throw new Error('Usage: npm run generate:loader -- <video> <first-frame> <wing-sweep-frame> <full-coverage-frame> (zero-based source frames)');
   }
-  const [first, sweep, last] = args.length === 4 ? args.slice(1).map(Number) : [21, 248, 262];
+  const [first, sweep, last] = args.length === 4 ? args.slice(1).map(Number) : verifiedFrames;
   const inputInfo = probe(input);
   const [video] = inputInfo.streams;
   const timestamps = run('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_frames',

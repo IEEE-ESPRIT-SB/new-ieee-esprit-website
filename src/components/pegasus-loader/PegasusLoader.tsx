@@ -68,7 +68,9 @@ function PegasusOverlay({ state, dispatch }: { state: Lifecycle; dispatch: Dispa
     root.removeAttribute(bootAttribute);
     markPlayed();
     try { element.showModal(); } catch { element.setAttribute('open', ''); }
-    element.querySelector('button')?.focus({ preventScroll: true });
+    // Focus the skip button when shown, otherwise the dialog itself, so Escape
+    // reaches the overlay and nothing underneath can take focus.
+    (element.querySelector('button') ?? element).focus({ preventScroll: true });
 
     return () => {
       root.removeAttribute('data-pegasus-active');
@@ -156,6 +158,7 @@ function PegasusOverlay({ state, dispatch }: { state: Lifecycle; dispatch: Dispa
       aria-label="Pegasus entrance"
       aria-modal="true"
       className="pegasus-loader"
+      tabIndex={-1}
       data-phase={state.phase}
       data-reason={state.reason}
       data-covered={state.covered || undefined}
@@ -190,7 +193,7 @@ function PegasusOverlay({ state, dispatch }: { state: Lifecycle; dispatch: Dispa
         </>
       )}
       {state.phase === 'waiting-for-app' && <span className="pegasus-loader__status" role="status">Loading the website</span>}
-      {settings.skip && <button type="button" className="pegasus-loader__skip" onClick={skip}>Skip intro</button>}
+      {settings.skip && settings.skipButton && <button type="button" className="pegasus-loader__skip" onClick={skip}>Skip intro</button>}
     </dialog>
   );
 }

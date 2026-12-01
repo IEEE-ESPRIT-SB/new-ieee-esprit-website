@@ -42,11 +42,11 @@
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
   box-shadow: 
-    0 2px 12px 0 rgba(36,107,206,0.10), 
+    0 2px 12px 0 rgba(0,98,155,0.10), 
     0 1.5px 0.5px 0 rgba(255,255,255,0.08) inset;
   outline: none;
   user-select: none;
-  font-family: var(--font-body, 'Inter', sans-serif);
+  font-family: var(--font-body);
   font-weight: 600;
   margin: 0;
   position: relative;
@@ -54,25 +54,25 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 .pagination-page:hover, .pagination-previous:hover, .pagination-next:hover {
-  background: linear-gradient(135deg, rgba(36,107,206,0.25), rgba(23,74,157,0.20));
+  background: linear-gradient(135deg, rgba(0,98,155,0.25), rgba(0,40,85,0.20));
   color: #ffffff;
   transform: translateY(-1px) scale(1.02);
   box-shadow: 
-    0 6px 20px 0 rgba(36,107,206,0.18),
-    0 3px 10px 0 rgba(23,74,157,0.12);
+    0 6px 20px 0 rgba(0,98,155,0.18),
+    0 3px 10px 0 rgba(0,40,85,0.12);
   border-color: rgba(255, 255, 255, 0.2);
 }
 
 .pagination-current {
-  background: linear-gradient(135deg, #246bce 60%, #174a9d 100%) !important;
+  background: linear-gradient(135deg, #00629b 60%, #002855 100%) !important;
   color: #ffffff !important;
   font-weight: 700;
   min-width: 54px;
   min-height: 48px;
   font-size: clamp(1.08rem, 3vw, 1.22rem);
   box-shadow: 
-    0 4px 18px 0 rgba(23,74,157,0.20),
-    0 2px 8px 0 rgba(36,107,206,0.15);
+    0 4px 18px 0 rgba(0,40,85,0.20),
+    0 2px 8px 0 rgba(0,98,155,0.15);
   z-index: 2;
   border: 2px solid rgba(255,255,255,0.25) !important;
   backdrop-filter: blur(10px) saturate(1.3);
@@ -196,7 +196,7 @@
 
 /* Focus states pour l'accessibilité */
 .pagination-page:focus-visible, .pagination-previous:focus-visible, .pagination-next:focus-visible {
-  outline: 2px solid #246bce;
+  outline: 2px solid #00629b;
   outline-offset: 2px;
 }
 
