@@ -2,15 +2,15 @@
 
 import { useEffect, useState } from "react";
 import SplashCursor from "../reactbits/SplashCursor";
-import { useAfterIntro } from "../pegasus-loader/useAfterIntro";
+import { useAfterPaint } from "../fx/useAfterPaint";
 
 /**
  * Site-wide fluid cursor trail in IEEE blue and branch red. Only for mouse
- * users without reduced motion, and only once the intro has finished, so the
- * WebGL sim never competes with the loader or runs on phones.
+ * users without reduced motion, and only after the first paint, so the
+ * WebGL sim never competes with the first paint or runs on phones.
  */
 export default function SplashCursorLayer() {
-  const ready = useAfterIntro();
+  const ready = useAfterPaint();
   const [allowed, setAllowed] = useState(false);
 
   useEffect(() => {

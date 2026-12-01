@@ -32,7 +32,7 @@ const SOCIALS = [
   { href: "https://www.linkedin.com/company/ieee-esprit-sb/", label: "LinkedIn", icon: media.icons.linkedin?.src },
 ];
 
-const EMAIL = "ieee.esprit.sb@esprit.tn";
+const EMAIL = "esprit@ieee.tn";
 
 export default function SiteFooter() {
   return (

@@ -18,13 +18,11 @@ npm run build                        # static export into dist/
 python -m http.server 4173 -d dist   # or any static file server
 ```
 
-Checks (the same ones the deploy runs, plus tests):
+Checks (the same ones the deploy runs):
 
 ```bash
 npm run lint
 npm run typecheck
-npm run test:loader           # loader unit tests
-npm run test:loader:browser   # Playwright tests (needs a dev server or PEGASUS_TEST_URL)
 ```
 
 ## Deployment
@@ -40,7 +38,7 @@ Rules that keep the deploy green:
 - Images in `public/` must be `.webp` (convert with ffmpeg or any WebP tool).
 - `public/.htaccess` must keep its rewrite rules. It redirects the old page
   URLs (`/about_us`, `/events`, `/units`, `/awards`) to sections of the one page.
-- Large source files (the intro video source, unused assets in `_unused/`)
+- Large source files (unused assets in `_unused/`)
   are gitignored and must stay out of `public/`.
 
 ## Where things live
@@ -51,7 +49,6 @@ Rules that keep the deploy green:
 | Section components | `src/components/home/` |
 | Header, footer, cursor | `src/components/navbar/`, `src/components/chrome/` |
 | React Bits components | `src/components/reactbits/` (added with `npx shadcn@latest add https://reactbits.dev/r/<Name>-JS-CSS`) |
-| Intro (Pegasus loader) | `src/components/pegasus-loader/`, frames in `public/loading/`, see `docs/pegasus-loader.md` |
 | Events, Executive Committee | `src/assets/events.json`, `src/assets/exboard.json` |
 | Photos, logos, decor index | `src/data/media.json` → files in `public/media/` |
 | Secret stickers | `stickers` in `src/data/media.json`, images in `public/media/stickers/` |

@@ -5,7 +5,7 @@ import ProfileCard from "../reactbits/ProfileCard";
 import ReflectiveCard from "../reactbits/ReflectiveCard";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { CheckmarkBadge01Icon, FingerPrintIcon } from "@hugeicons/core-free-icons";
-import { useAfterIntro } from "../pegasus-loader/useAfterIntro";
+import { useAfterPaint } from "../fx/useAfterPaint";
 import { StickerLayer, stickerFor, useStickerHunt } from "./StickerHunt";
 import PegasusFlight from "./PegasusFlight";
 import exboard from "../../assets/exboard.json";
@@ -22,8 +22,8 @@ const handleOf = (email) => (email || "").split("@")[0];
  * then one Profile Card per officer with email and social links.
  */
 export default function TeamSection({ intro }) {
-  // Reflective Card renders with WebGL: start it once the intro has finished.
-  const fx = useAfterIntro();
+  // Reflective Card renders with WebGL: start it after the first paint.
+  const fx = useAfterPaint();
   const hunt = useStickerHunt();
 
   // Secret: clicking the crystal Pegasus 5 times in a row opens Pegasus Flight.

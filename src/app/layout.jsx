@@ -2,8 +2,6 @@ import "./globals.css";
 import "./editorial.css";
 import "./design-system.css";
 import localFont from "next/font/local";
-import PegasusLoader from "../components/pegasus-loader/PegasusLoader";
-import { bootstrapScript } from "../components/pegasus-loader/policy";
 import SiteChrome from "../components/chrome/SiteChrome";
 import SiteFooter from "../components/chrome/SiteFooter";
 
@@ -61,20 +59,14 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       data-theme="dark"
-      data-pegasus-static=""
       className={montserrat.variable}
     >
-      <head>
-        {bootstrapScript && <script dangerouslySetInnerHTML={{ __html: bootstrapScript }} />}
-      </head>
       <body>
-        <PegasusLoader>
-          <SiteChrome />
-          <div className="page-shell">
-            {children}
-          </div>
-          <SiteFooter />
-        </PegasusLoader>
+        <SiteChrome />
+        <div className="page-shell">
+          {children}
+        </div>
+        <SiteFooter />
       </body>
     </html>
   );

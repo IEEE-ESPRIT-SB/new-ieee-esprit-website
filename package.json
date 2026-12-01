@@ -6,10 +6,7 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "lint": "next lint",
-    "generate:loader": "node scripts/generate-pegasus-frames.mjs",
-    "typecheck": "tsc --noEmit",
-    "test:loader": "node --test tests/pegasus-loader.unit.mjs",
-    "test:loader:browser": "playwright test"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@hugeicons/core-free-icons": "^4.4.0",
@@ -24,7 +21,6 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
-    "@playwright/test": "^1.65.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

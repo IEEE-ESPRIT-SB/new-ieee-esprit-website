@@ -2,8 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { usePegasusReady } from "../components/pegasus-loader/PegasusLoader";
-import { useAfterIntro } from "../components/pegasus-loader/useAfterIntro";
+import { useAfterPaint } from "../components/fx/useAfterPaint";
 import SiteNav from "../components/navbar/EditorialNav";
 import Grainient from "../components/reactbits/Grainient";
 import GridMotion from "../components/reactbits/GridMotion";
@@ -67,10 +66,9 @@ function SectionHead({ eyebrow, title, lede, align = "center" }) {
 }
 
 export default function Home() {
-  usePegasusReady();
   const reduceMotion = useReducedMotion();
-  // Heavy WebGL effects start only once the intro has finished.
-  const fx = useAfterIntro();
+  // Heavy WebGL effects start after the first paint.
+  const fx = useAfterPaint();
   const enter = (delay) => ({
     initial: reduceMotion ? false : { opacity: 0, y: 28 },
     animate: { opacity: 1, y: 0 },

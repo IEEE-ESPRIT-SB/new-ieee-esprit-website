@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import Folder from "../reactbits/Folder";
-import { useAfterIntro } from "../pegasus-loader/useAfterIntro";
+import { useAfterPaint } from "../fx/useAfterPaint";
 import FrameBorder from "../fx/FrameBorder";
 import unitsData from "../../data/units.json";
 import { CHAPTER_META, banners, units, fromEvents, workshopPhotos } from "./homeData";
@@ -33,8 +33,8 @@ export default function ChapterFolders() {
   const active = CHAPTERS.find((c) => c.key === windowKey);
   // Folder computes its colors in JS; the static export would bake in its
   // default blue (React keeps server attributes on hydration), so the folders
-  // render only in the browser, and only after the intro (they use WebGL).
-  const mounted = useAfterIntro();
+  // render only in the browser, after the first paint (they use WebGL).
+  const mounted = useAfterPaint();
   const [portalReady, setPortalReady] = useState(false);
   useEffect(() => setPortalReady(true), []);
 

@@ -49,7 +49,7 @@
   position: relative; min-height: 100svh; display: grid; place-items: center;
   padding: calc(var(--topbar-h) + 7rem) 1rem 5rem; overflow: hidden; isolation: isolate;
   /* Static stand-in in the same IEEE colors until the animated gradient starts
-     (it waits for the intro to finish), so there is never a flat frame. */
+     (it starts after the first paint), so there is never a flat frame. */
   background:
     radial-gradient(ellipse 70% 60% at 30% 30%, rgb(0 98 155 / 85%), transparent 70%),
     radial-gradient(ellipse 60% 55% at 85% 80%, rgb(186 12 47 / 35%), transparent 70%),
