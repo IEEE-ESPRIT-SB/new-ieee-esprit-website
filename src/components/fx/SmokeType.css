@@ -1,0 +1,4 @@
+.smoke-type__char {
+  display: inline-block;
+  will-change: transform, filter, opacity;
+}

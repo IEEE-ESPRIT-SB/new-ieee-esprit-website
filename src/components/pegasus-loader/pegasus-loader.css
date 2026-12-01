@@ -1,7 +1,10 @@
-html[data-pegasus-static] .home-hero__content > [style],
-html[data-pegasus-static] .page-hero__inner > [style] {
+/* If the page never hydrates (scripts blocked or failed), the scroll and
+   entrance animations never run: show their content instead of leaving it at
+   its initial hidden state. data-pegasus-static is removed on hydration. */
+html[data-pegasus-static] main [style] {
   opacity: 1 !important;
   transform: none !important;
+  filter: none !important;
 }
 
 .pegasus-site {
@@ -86,17 +89,24 @@ dialog.pegasus-loader {
   bottom: max(1rem, env(safe-area-inset-bottom));
   min-width: 44px;
   min-height: 44px;
-  padding: 0.35rem 0.85rem;
-  border: 1px solid rgb(255 255 255 / 35%);
-  border-radius: 999px;
-  background: rgb(6 17 30 / 82%);
+  padding: 0.5rem 1.1rem;
+  border: 1px solid rgb(255 255 255 / 40%);
+  border-radius: 0;
+  background: rgb(7 18 38 / 78%);
   color: #fff;
-  font: 500 0.8rem / 1.25 system-ui, sans-serif;
+  font-family: var(--font-display, system-ui, sans-serif);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .pegasus-loader__skip:hover {
-  background: #070b12;
+  background: var(--ieee-blue, #00629b);
+  border-color: var(--ieee-blue, #00629b);
 }
 
 .pegasus-loader__skip:focus-visible {

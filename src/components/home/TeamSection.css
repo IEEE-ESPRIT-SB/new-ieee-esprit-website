@@ -1,0 +1,52 @@
+.team__top {
+  display: grid; gap: 2.5rem; align-items: center; margin-bottom: 3.5rem;
+}
+@media (min-width: 900px) {
+  .team__top { grid-template-columns: 1fr auto; }
+}
+.team__intro .home-head { margin-bottom: 0; }
+.team__id { display: flex; justify-content: center; }
+/* Crystal Pegasus flying through the empty middle of the branch card. */
+.team__id-pegasus {
+  display: block; width: 104%; max-width: none; height: auto; margin: auto -2% 0;
+  user-select: none; -webkit-user-drag: none; -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 10px 24px rgb(80 110 255 / 45%));
+  animation: team-pegasus-float 6s ease-in-out infinite;
+}
+@keyframes team-pegasus-float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+}
+/* Each tap gives a little wing flap: the only hint that something is hidden. */
+.team__id-pegasus.is-tapped { animation: team-pegasus-flap 0.35s ease-out, team-pegasus-float 6s ease-in-out 0.35s infinite; }
+@keyframes team-pegasus-flap {
+  0% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-8px) scale(1.06) rotate(-4deg); }
+  100% { transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) { .team__id-pegasus, .team__id-pegasus.is-tapped { animation: none; } }
+.team__id-placeholder { width: 300px; height: 440px; border-radius: 28px; background: rgb(255 255 255 / 4%); }
+
+.team__grid {
+  display: grid; gap: 2.5rem 1.5rem; margin: 0; padding: 0; list-style: none;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  justify-items: center;
+}
+.team__member { display: flex; flex-direction: column; align-items: center; gap: 0.9rem; width: 100%; max-width: 320px; }
+.team__member .profile-card { width: 100%; }
+.team__socials { display: flex; gap: 0.4rem; }
+.team__socials a {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.team__socials a:hover { transform: translateY(-3px) scale(1.08); }
+.team__socials a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.team__socials img { width: 34px; height: 34px; object-fit: contain; filter: drop-shadow(0 6px 12px rgb(0 0 0 / 45%)); }
+.team__card { position: relative; width: 100%; }
+
+/* Show the whole cut-out photo (no side cropping), anchored to the bottom so
+   shoulders never touch the card edges. Same scale for every officer. */
+.team__member .profile-card__photo {
+  object-fit: contain; object-position: center bottom;
+  box-sizing: border-box; padding: 9% 8% 0;
+}

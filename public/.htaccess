@@ -5,6 +5,13 @@
   RewriteEngine On
   RewriteBase /
 
+  # The site became a single page: send the former pages to their sections,
+  # so links already shared (social posts, search results) keep working.
+  RewriteRule ^about_us/?$ /#about [R=301,NE,L]
+  RewriteRule ^events/?$ /#events [R=301,NE,L]
+  RewriteRule ^units/?$ /#units [R=301,NE,L]
+  RewriteRule ^awards/?$ /#awards [R=301,NE,L]
+
   # Serve existing files/directories as-is.
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d

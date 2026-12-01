@@ -1,25 +1,53 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import PegasusLogo from "../brand/PegasusLogo";
+import BranchLogo from "../brand/BranchLogo";
 import "./EditorialNav.css";
 
-const LINKS = [
-  { href: "/", label: "Home" },
-  { href: "/about_us", label: "About" },
-  { href: "/events", label: "Events" },
-  { href: "/units", label: "Units" },
-  { href: "/awards", label: "Awards" },
+// The site is a single page: every link scrolls to a section of it. The
+// "/#id" form also works from the 404 page, which lives at another URL.
+export const SECTIONS = [
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "events", label: "Events" },
+  { id: "units", label: "Chapters" },
+  { id: "team", label: "Team" },
+  { id: "awards", label: "Awards" },
+  { id: "contact", label: "Contact" },
 ];
+
+/** Tracks which section is under the header as the page scrolls. */
+function useActiveSection() {
+  const [active, setActive] = useState("home");
+  useEffect(() => {
+    const sections = SECTIONS.map((s) => document.getElementById(s.id)).filter(Boolean);
+    if (!sections.length) return undefined;
+    const update = () => {
+      // The active section is the last one whose top has passed 40% of the viewport.
+      const line = window.innerHeight * 0.4;
+      let current = sections[0].id;
+      for (const el of sections) {
+        if (el.getBoundingClientRect().top <= line) current = el.id;
+      }
+      setActive(current);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+  return active;
+}
 
 export default function SiteNav() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const pathname = usePathname();
+  const active = useActiveSection();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -27,8 +55,6 @@ export default function SiteNav() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  useEffect(() => { setMobileOpen(false); }, [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
@@ -39,32 +65,30 @@ export default function SiteNav() {
     <>
       <header className={`ras-nav ${scrolled ? "ras-nav--scrolled glass-strong" : "ras-nav--top"}`}>
         <nav className="site-container ras-nav__inner" aria-label="Main navigation">
-          <Link href="/" className="ras-nav__brand" aria-label="IEEE ESPRIT Student Branch — home">
-            <PegasusLogo size={42} />
-            <span className="ras-nav__brand-text">
-              <span className="ras-nav__brand-ieee">IEEE</span>
-              <span className="ras-nav__brand-name">ESPRIT SB</span>
-            </span>
-          </Link>
+          <a href="/#home" className="ras-nav__brand">
+            <BranchLogo height={34} alt="ESPRIT IEEE Student Branch — home" />
+          </a>
 
           <ul className="ras-nav__links">
-            {LINKS.map((link) => {
-              const isActive = pathname === link.href;
+            {SECTIONS.map((section) => {
+              const isActive = active === section.id;
               return (
-                <li key={link.href}>
-                  <Link href={link.href} className={`ras-nav__link ${isActive ? "ras-nav__link--active" : ""}`}>
-                    {link.label}
-                    {isActive && (
-                      <motion.span layoutId="nav-underline" className="ras-nav__underline" />
-                    )}
-                  </Link>
+                <li key={section.id}>
+                  <a
+                    href={`/#${section.id}`}
+                    className={`ras-nav__link ${isActive ? "ras-nav__link--active" : ""}`}
+                    aria-current={isActive ? "location" : undefined}
+                  >
+                    {section.label}
+                    {isActive && <motion.span layoutId="nav-underline" className="ras-nav__underline" />}
+                  </a>
                 </li>
               );
             })}
           </ul>
 
           <div className="ras-nav__actions">
-            <a href="https://www.facebook.com/IEEE.ESPRIT.SB/" target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm ras-nav__cta">
+            <a href="https://www.facebook.com/IEEEESPRIT" target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm ras-nav__cta">
               Join Us
             </a>
             <button
@@ -93,23 +117,24 @@ export default function SiteNav() {
           >
             <nav className="site-container ras-nav__mobile-inner" aria-label="Mobile navigation">
               <ul className="ras-nav__mobile-list">
-                {LINKS.map((link, i) => {
-                  const isActive = pathname === link.href;
-                  return (
-                    <motion.li
-                      key={link.href}
-                      initial={{ opacity: 0, x: -12 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: i * 0.05 }}
+                {SECTIONS.map((section, i) => (
+                  <motion.li
+                    key={section.id}
+                    initial={{ opacity: 0, x: -12 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: i * 0.04 }}
+                  >
+                    <a
+                      href={`/#${section.id}`}
+                      onClick={() => setMobileOpen(false)}
+                      className={`ras-nav__mobile-link ${active === section.id ? "ras-nav__mobile-link--active" : ""}`}
                     >
-                      <Link href={link.href} className={`ras-nav__mobile-link ${isActive ? "ras-nav__mobile-link--active" : ""}`}>
-                        {link.label}
-                      </Link>
-                    </motion.li>
-                  );
-                })}
+                      {section.label}
+                    </a>
+                  </motion.li>
+                ))}
               </ul>
-              <a href="https://www.facebook.com/IEEE.ESPRIT.SB/" target="_blank" rel="noopener noreferrer" className="btn btn-primary ras-nav__mobile-cta">
+              <a href="https://www.facebook.com/IEEEESPRIT" target="_blank" rel="noopener noreferrer" className="btn btn-primary ras-nav__mobile-cta">
                 Join Us
               </a>
             </nav>

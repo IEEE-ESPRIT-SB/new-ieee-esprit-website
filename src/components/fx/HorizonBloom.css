@@ -1,0 +1,148 @@
+.horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--horizon-h, clamp(260px, 34vw, 460px));
+  /* No clipping here: the glow fades on its own; the footer clips the edges. */
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Fades the top of the glow into the page color, so the section above flows
+   into the horizon without a visible edge where the footer begins. */
+.horizon::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 40%;
+  background: linear-gradient(180deg, #030a17 0%, rgb(3 10 23 / 60%) 45%, transparent 100%);
+}
+
+/* Two soft aurora glows drifting above the horizon. */
+.horizon__aurora {
+  position: absolute;
+  top: 8%;
+  width: 55%;
+  height: 70%;
+  border-radius: 50%;
+  filter: blur(50px);
+  mix-blend-mode: screen;
+}
+.horizon__aurora--blue {
+  left: 12%;
+  background: radial-gradient(ellipse at center, rgb(0 98 155 / 55%), transparent 70%);
+  animation: horizon-aurora-a 14s ease-in-out infinite alternate;
+}
+.horizon__aurora--red {
+  right: 10%;
+  background: radial-gradient(ellipse at center, rgb(186 12 47 / 32%), transparent 70%);
+  animation: horizon-aurora-b 17s ease-in-out infinite alternate;
+}
+
+/* Wide soft glow that rises and pulses above the horizon line. */
+.horizon__bloom {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  width: 130%;
+  height: 120%;
+  transform: translate(-50%, -50%);
+  background:
+    radial-gradient(ellipse 45% 35% at 50% 50%, rgb(128 177 205 / 55%), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 50% 50%, rgb(0 98 155 / 45%), transparent 75%);
+  filter: blur(24px);
+  animation: horizon-rise 6s ease-in-out infinite alternate;
+}
+
+/* The planet: a huge dark disc whose top edge is the horizon. */
+.horizon__planet {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: 240%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 0%, #061529 0%, #030a17 6%, #02060f 30%);
+}
+
+/* Bright rim along the horizon (static base). */
+.horizon__rim {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: 240%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  box-shadow:
+    0 -1px 0 0 rgb(255 255 255 / 75%),
+    0 -2px 12px 1px rgb(128 177 205 / 80%),
+    0 -12px 60px 10px rgb(0 98 155 / 45%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000 45%, #000 55%, transparent 70%);
+  mask-image: linear-gradient(90deg, transparent 30%, #000 45%, #000 55%, transparent 70%);
+}
+
+/* A brighter light that sweeps along the rim, left to right and back. The
+   mask is a narrow band; animating its position runs the light along the rim. */
+.horizon__rim--sweep {
+  box-shadow:
+    0 -1px 0 0 #fff,
+    0 -3px 18px 2px rgb(255 255 255 / 85%),
+    0 -14px 70px 14px rgb(128 177 205 / 70%);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 50%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 50%, transparent);
+  -webkit-mask-size: 8% 100%;
+  mask-size: 8% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation: horizon-sweep 7s ease-in-out infinite alternate;
+}
+
+/* Sunrise flare sitting on the rim. */
+.horizon__flare {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: min(46vw, 520px);
+  height: 14px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, #fff 0%, rgb(128 177 205 / 70%) 35%, transparent 70%);
+  filter: blur(2px);
+  animation: horizon-flare 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes horizon-rise {
+  0% { opacity: 0.55; transform: translate(-50%, -46%) scale(0.92); }
+  100% { opacity: 1; transform: translate(-50%, -54%) scale(1.08); }
+}
+@keyframes horizon-flare {
+  0% { opacity: 0.55; width: min(36vw, 400px); }
+  50% { opacity: 1; }
+  100% { opacity: 0.85; width: min(56vw, 640px); }
+}
+/* Mask position runs the 8%-wide light band across the visible stretch of the
+   rim (about 34% to 66% of the disc's width). */
+@keyframes horizon-sweep {
+  0% { -webkit-mask-position: 34% 0; mask-position: 34% 0; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { -webkit-mask-position: 66% 0; mask-position: 66% 0; opacity: 0; }
+}
+@keyframes horizon-aurora-a {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.6; }
+  100% { transform: translate(12%, -10%) scale(1.2); opacity: 1; }
+}
+@keyframes horizon-aurora-b {
+  0% { transform: translate(0, -6%) scale(1.1); opacity: 0.9; }
+  100% { transform: translate(-14%, 4%) scale(0.9); opacity: 0.5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .horizon__bloom, .horizon__flare, .horizon__aurora, .horizon__rim--sweep { animation: none; }
+  .horizon__rim--sweep { opacity: 0; }
+}

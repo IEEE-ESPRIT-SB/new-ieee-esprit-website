@@ -6,20 +6,20 @@ import PegasusLoader from "../components/pegasus-loader/PegasusLoader";
 import { bootstrapScript } from "../components/pegasus-loader/policy";
 import SiteChrome from "../components/chrome/SiteChrome";
 import SiteFooter from "../components/chrome/SiteFooter";
-import BackgroundFX from "../components/shared/BackgroundFX";
 
 import { OG_IMAGE } from "../lib/siteMeta";
 
-// Self-hosted so the static export never depends on Google Fonts being
-// reachable at build time. Archivo is a variable font, so one latin file
-// covers every weight used by the design system.
-const archivo = localFont({
-  src: "../assets/fonts/Archivo-latin.woff2",
+// Paragraph font. Self-hosted so the static export never depends on Google
+// Fonts being reachable at build time. Montserrat is a variable font, so one
+// latin file covers every weight. Formata (everything else) is declared in
+// design-system.css.
+const montserrat = localFont({
+  src: "../assets/fonts/Montserrat-latin.woff2",
   weight: "100 900",
   display: "swap",
   preload: true,
   fallback: ["system-ui", "arial", "sans-serif"],
-  variable: "--font-sans-editorial",
+  variable: "--font-montserrat",
 });
 
 export const metadata = {
@@ -55,30 +55,20 @@ export const viewport = {
   themeColor: "#030817",
 };
 
-const editorialSans = `${archivo.style.fontFamily}, 'Archivo', system-ui, sans-serif`;
-
+// Font roles (Formata everywhere, Montserrat for paragraphs) live in design-system.css.
 export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
       data-theme="dark"
       data-pegasus-static=""
-      className={archivo.variable}
-      style={{
-        '--font-editorial': editorialSans,
-        '--font-sans-editorial': editorialSans,
-        '--font-display': editorialSans,
-        '--font-primary': editorialSans,
-        '--font-body': editorialSans,
-        '--font-main': editorialSans,
-      }}
+      className={montserrat.variable}
     >
       <head>
         {bootstrapScript && <script dangerouslySetInnerHTML={{ __html: bootstrapScript }} />}
       </head>
       <body>
         <PegasusLoader>
-          <BackgroundFX />
           <SiteChrome />
           <div className="page-shell">
             {children}

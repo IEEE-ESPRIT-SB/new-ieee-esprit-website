@@ -3,11 +3,12 @@ import { PegasusPageReady } from "../components/pegasus-loader/PegasusLoader";
 import "./not-found.css";
 
 const SUGGESTIONS = [
-  { label: "Home", href: "/" },
-  { label: "About Us", href: "/about_us" },
-  { label: "Events", href: "/events" },
-  { label: "Units", href: "/units" },
-  { label: "Awards", href: "/awards" },
+  { label: "Home", href: "/#home" },
+  { label: "About", href: "/#about" },
+  { label: "Events", href: "/#events" },
+  { label: "Chapters", href: "/#units" },
+  { label: "Team", href: "/#team" },
+  { label: "Awards", href: "/#awards" },
 ];
 
 export const metadata = {

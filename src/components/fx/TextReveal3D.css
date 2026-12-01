@@ -1,0 +1,8 @@
+.reveal-3d { perspective: 900px; }
+.reveal-3d__word { display: inline-block; white-space: nowrap; }
+.reveal-3d__char {
+  display: inline-block;
+  transform-origin: 50% 100% -0.4em;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}

@@ -1,0 +1,120 @@
+.initiatives {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.initiative-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  min-height: 380px;
+  padding: 1.6rem;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid rgb(255 255 255 / 12%);
+  background: #0a1a33;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  transition: border-color 0.3s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.initiative-card:hover { border-color: rgb(255 255 255 / 40%); transform: translateY(-6px); }
+.initiative-card:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.initiative-card__photo {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  filter: saturate(0.85);
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+}
+.initiative-card:hover .initiative-card__photo { transform: scale(1.06); filter: saturate(1.05); }
+.initiative-card__shade {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgb(7 18 38 / 15%) 0%, rgb(7 18 38 / 55%) 45%, rgb(0 40 85 / 96%) 100%);
+}
+.initiative-card__icon {
+  position: absolute; top: 1.1rem; right: 1rem; width: 84px; height: auto;
+  filter: drop-shadow(0 12px 24px rgb(0 0 0 / 45%));
+  animation: initiative-float 6s ease-in-out infinite;
+}
+.initiative-card:nth-child(2) .initiative-card__icon { animation-delay: -1.5s; }
+.initiative-card:nth-child(3) .initiative-card__icon { animation-delay: -3s; }
+.initiative-card:nth-child(4) .initiative-card__icon { animation-delay: -4.5s; }
+.initiative-card__index {
+  position: relative; font-family: var(--font-display); font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 0.3em; color: var(--ieee-blue-50);
+}
+.initiative-card__title {
+  position: relative; font-family: var(--font-display); font-size: 1.45rem; font-weight: 800;
+  line-height: 1.1; text-transform: uppercase;
+}
+.initiative-card__hint {
+  position: relative; font-family: var(--font-display); font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase; color: rgb(255 255 255 / 70%);
+}
+.initiative-card::after {
+  /* IEEE red wedge that grows in on hover. */
+  content: ''; position: absolute; left: 1.6rem; bottom: 1.1rem; height: 4px; width: 0;
+  border-radius: 999px; background: var(--ieee-red); transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.initiative-card:hover::after { width: 40%; }
+
+@keyframes initiative-float {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-10px) rotate(3deg); }
+}
+
+/* Window ------------------------------------------------------------------ */
+.initiative-modal {
+  position: fixed; inset: 0; z-index: 300;
+  display: grid; place-items: center; padding: 1rem;
+}
+.initiative-modal__backdrop {
+  position: absolute; inset: 0;
+  background: rgb(2 8 20 / 78%);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.initiative-modal__panel {
+  position: relative; width: min(960px, 100%); max-height: calc(100svh - 2rem);
+  overflow: hidden auto; background: #071226; color: #fff;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 32px;
+  box-shadow: 0 40px 120px -30px rgb(0 0 0 / 80%);
+}
+.initiative-modal__hero { display: block; width: 100%; height: clamp(200px, 38vh, 380px); object-fit: cover; }
+.initiative-modal__body { position: relative; padding: 2rem clamp(1.25rem, 4vw, 2.5rem) 2.5rem; }
+.initiative-modal__icon {
+  position: absolute; top: -56px; right: clamp(1rem, 4vw, 2.5rem); width: 110px; height: auto;
+  filter: drop-shadow(0 16px 30px rgb(0 0 0 / 55%));
+}
+.initiative-modal__title {
+  margin: 0 0 0.75rem; font-family: var(--font-display); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.05; color: #fff;
+  background: none; -webkit-text-fill-color: currentColor; filter: none; text-shadow: none;
+}
+.initiative-modal__text { max-width: 44rem; margin: 0 0 1.75rem; color: rgb(255 255 255 / 80%); font-size: 1.05rem; }
+.initiative-modal__strip {
+  display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+.initiative-modal__strip img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 16px; }
+.initiative-modal__close {
+  position: absolute; top: 0.85rem; right: 0.85rem;
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 35%); background: rgb(7 18 38 / 70%); color: #fff; cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background-color 0.2s ease;
+}
+.initiative-modal__close:hover { background: var(--ieee-red); border-color: var(--ieee-red); }
+.initiative-modal__close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Glare layer fills the card and carries its content. */
+.initiative-card { padding: 0; }
+.initiative-card > .initiative-glare {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch;
+  gap: 0.5rem; padding: 1.6rem; border: 0; text-align: left;
+}
