@@ -108,10 +108,11 @@ export default function ChapterFolders() {
                     <p className="chapter-window__sub">{active.unit.subName}</p>
                   </div>
                 </header>
+                {/* Only the numbers a chapter actually has (a new chapter may have no activities yet). */}
                 <dl className="chapter-window__stats">
-                  <div><dt>Members</dt><dd>{active.unit.numberOfMembers}+</dd></div>
-                  <div><dt>Activities</dt><dd>{active.unit.numberOfActivities}+</dd></div>
-                  <div><dt>Founded</dt><dd>{active.unit.foundation}</dd></div>
+                  {active.unit.numberOfMembers > 0 && <div><dt>Members</dt><dd>{active.unit.numberOfMembers}+</dd></div>}
+                  {active.unit.numberOfActivities > 0 && <div><dt>Activities</dt><dd>{active.unit.numberOfActivities}+</dd></div>}
+                  {active.unit.foundation && <div><dt>Founded</dt><dd>{active.unit.foundation}</dd></div>}
                 </dl>
                 <p className="chapter-window__text">{active.unit.description}</p>
                 {active.photos.length > 0 && (

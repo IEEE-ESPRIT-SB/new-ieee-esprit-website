@@ -55,7 +55,7 @@
 }
 .chapter-window__sub { margin: 0.35rem 0 0; color: rgb(255 255 255 / 70%); font-size: 0.95rem; }
 .chapter-window__stats {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin: 0 0 1.5rem;
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 1px; margin: 0 0 1.5rem;
   background: rgb(255 255 255 / 12%); border: 1px solid rgb(255 255 255 / 12%);
   border-radius: 20px; overflow: hidden;
 }

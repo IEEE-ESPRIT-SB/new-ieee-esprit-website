@@ -116,7 +116,8 @@ export default function TeamSection({ intro }) {
             <ProfileCard
               avatarUrl={`/assets/ExCom/${member.img}`}
               miniAvatarUrl={`/assets/ExCom/${member.img}`}
-              iconUrl={media.units.sb.white.src}
+              iconUrl="/media/brand/sb-pegasus-pattern.webp"
+              patternSize="34% auto"
               name={member.name}
               title={member.position}
               handle={handleOf(member.email)}
