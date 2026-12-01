@@ -69,6 +69,8 @@ const isDark = color => {
 const ProfileCard = ({
   avatarUrl = '',
   iconUrl,
+  // Size of one pattern tile (CSS mask-size). Default suits a wide logo.
+  patternSize = '180% auto',
   miniAvatarUrl,
   name = 'Javi A. Torres',
   title = 'Software Engineer',
@@ -307,7 +309,7 @@ const ProfileCard = ({
         '--pc-status': statusColor,
         '--pc-grain': GRAIN,
         '--pc-pattern': iconUrl ? `url("${iconUrl}")` : 'linear-gradient(#000, #000)',
-        '--pc-pattern-size': iconUrl ? '180% auto' : '100% 100%',
+        '--pc-pattern-size': iconUrl ? patternSize : '100% 100%',
         '--pc-holo-gain': iconUrl ? 1.25 : 0.75,
         '--pc-holo-detail': iconUrl && foil === 'dark' ? 1 : 0
       }}
