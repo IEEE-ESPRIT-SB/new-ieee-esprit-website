@@ -6,7 +6,9 @@ const baseURL = process.env.PEGASUS_TEST_URL ?? localUrl;
 export default defineConfig({
   testDir: './tests',
   testMatch: '**/*.spec.mjs',
-  timeout: 25_000,
+  // The first test also pays for `next dev` compiling the home page and the
+  // events route cold; the intro itself reveals at ~5.7 s.
+  timeout: 45_000,
   workers: 2,
   use: {
     baseURL,

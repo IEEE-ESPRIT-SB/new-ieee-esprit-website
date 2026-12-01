@@ -1,7 +1,10 @@
-html[data-pegasus-static] .home-hero__content > [style],
-html[data-pegasus-static] .page-hero__inner > [style] {
+/* If the page never hydrates (scripts blocked or failed), the scroll and
+   entrance animations never run: show their content instead of leaving it at
+   its initial hidden state. data-pegasus-static is removed on hydration. */
+html[data-pegasus-static] main [style] {
   opacity: 1 !important;
   transform: none !important;
+  filter: none !important;
 }
 
 .pegasus-site {

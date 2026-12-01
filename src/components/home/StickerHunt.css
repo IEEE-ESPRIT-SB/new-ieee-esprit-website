@@ -1,0 +1,67 @@
+/* Reveal pop-up ------------------------------------------------------------ */
+.sticker-reveal {
+  position: fixed; inset: 0; z-index: 400;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.25rem;
+  background: radial-gradient(circle at 50% 45%, rgb(0 40 85 / 70%), rgb(2 6 15 / 85%));
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  cursor: pointer;
+}
+.sticker-reveal__card { position: relative; width: min(70vw, 340px); }
+.sticker-reveal__card img {
+  position: relative; z-index: 1; width: 100%; height: auto; display: block;
+  filter: drop-shadow(0 24px 40px rgb(0 0 0 / 55%));
+}
+/* Paint splash thrown out behind the sticker. */
+.sticker-reveal__splash { position: absolute; inset: 0; pointer-events: none; }
+.sticker-reveal__blob {
+  position: absolute; left: 50%; top: 50%; width: var(--s); aspect-ratio: 1;
+  background: var(--c); filter: blur(2px);
+  border-radius: 58% 42% 63% 37% / 45% 58% 42% 55%;
+  transform: translate(-50%, -50%) translate(0, 0) scale(0);
+  opacity: 0.9;
+  animation: sticker-blob 0.75s cubic-bezier(0.2, 1.4, 0.4, 1) var(--t) forwards,
+             sticker-blob-fade 1.6s ease-out 1.2s forwards;
+}
+@keyframes sticker-blob {
+  to { transform: translate(-50%, -50%) translate(var(--x), var(--y)) scale(1) rotate(25deg); }
+}
+@keyframes sticker-blob-fade { to { opacity: 0.25; } }
+.sticker-reveal__ring {
+  position: absolute; left: 50%; top: 50%; width: 60%; aspect-ratio: 1; border-radius: 50%;
+  border: 3px solid rgb(255 255 255 / 80%);
+  transform: translate(-50%, -50%) scale(0.3); opacity: 1;
+  animation: sticker-ring 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes sticker-ring { to { transform: translate(-50%, -50%) scale(2.1); opacity: 0; } }
+.sticker-reveal__drop {
+  position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px; border-radius: 50%;
+  background: var(--ieee-blue-50);
+  transform: rotate(var(--a)) translateY(0);
+  animation: sticker-drop 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.sticker-reveal__drop:nth-child(3n) { background: var(--ieee-red-50); width: 16px; height: 16px; }
+.sticker-reveal__drop:nth-child(4n) { background: #fff; width: 8px; height: 8px; }
+@keyframes sticker-drop {
+  0% { transform: rotate(var(--a)) translateY(0) scale(1); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: rotate(var(--a)) translateY(calc(var(--d) * -1)) scale(0.4); opacity: 0; }
+}
+.sticker-reveal__text {
+  display: flex; flex-direction: column; align-items: center; gap: 0.35rem; margin: 0;
+  font-family: var(--font-display); font-weight: 800; font-size: clamp(1.3rem, 3vw, 1.9rem);
+  text-transform: uppercase; color: #fff; text-align: center;
+}
+.sticker-reveal__text span {
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.22em; color: var(--primary-text);
+}
+
+/* "Collected" sticker stuck on the corner of a found member's card. */
+.team-sticker-badge {
+  position: absolute; top: -14px; right: -10px; z-index: 5; width: 74px; height: auto;
+  transform: rotate(12deg); pointer-events: none;
+  filter: drop-shadow(0 8px 14px rgb(0 0 0 / 55%));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticker-reveal__splash { display: none; }
+}

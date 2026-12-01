@@ -1,0 +1,39 @@
+@property --frame-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.frame-border {
+  --frame-width: 1.5px;
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--frame-radius, 28px);
+}
+
+/* Travelling light: a conic gradient masked down to the rounded border ring. */
+.frame-border__ring {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: var(--frame-width);
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    conic-gradient(from var(--frame-angle),
+      rgb(255 255 255 / 10%) 0deg,
+      var(--ieee-blue) 50deg,
+      #fff 80deg,
+      var(--ieee-red) 110deg,
+      rgb(255 255 255 / 10%) 160deg 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: frame-spin 7s linear infinite;
+}
+
+@keyframes frame-spin { to { --frame-angle: 360deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .frame-border__ring { animation: none; --frame-angle: 120deg; }
+}

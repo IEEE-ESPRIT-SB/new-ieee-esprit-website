@@ -1,67 +1,132 @@
-.ras-footer {
-  position: relative; z-index: 10;
-  background: #0a0d11;
-  color: #e2e6eb;
-  border-top: 1px solid rgba(128,177,205, 0.2);
+.site-footer {
+  /* Horizon height; its rim sits at 58% of it (see HorizonBloom.css). */
+  --horizon-h: clamp(220px, 26vw, 380px);
+  position: relative;
+  z-index: 10;
+  isolation: isolate;
   margin-top: auto;
-  --foreground: #f7f8fa;
-  --muted: rgba(226,230,235, 0.78);
-  --accent: #80b1cd;
+  color: #e2e6eb;
+  background: linear-gradient(180deg, #030a17 0%, #030a17 30%, #02060f 100%);
+  overflow: clip;
 }
+
 /* IEEE wedge anchoring the page (brand book p.12, use #2): an IEEE Blue wedge
    cut at 45 degrees, followed by a short IEEE Red wedge for the branch. The
    cut equals the height, which is what keeps the angle at exactly 45 deg. */
-.ras-footer::before,
-.ras-footer::after {
+.site-footer::before,
+.site-footer::after {
   --wedge-h: 6px;
   content: '';
-  position: absolute; top: -1px; height: var(--wedge-h);
+  /* Sits at the very end of the page. */
+  position: absolute; bottom: 0; z-index: 3; height: var(--wedge-h);
   clip-path: polygon(0 0, 100% 0, calc(100% - var(--wedge-h)) 100%, 0 100%);
 }
-.ras-footer::before {
-  left: 0; width: min(38%, 30rem);
-  background: var(--ieee-blue);
-}
-.ras-footer::after {
+.site-footer::before { left: 0; width: min(38%, 30rem); background: var(--ieee-blue); }
+.site-footer::after {
   left: calc(min(38%, 30rem) + 4px); width: 4.5rem;
   clip-path: polygon(var(--wedge-h) 0, 100% 0, calc(100% - var(--wedge-h)) 100%, 0 100%);
   background: var(--ieee-red);
 }
-.ras-footer__grid {
-  display: grid; gap: 2.5rem;
-  padding-top: 3rem; padding-bottom: 3rem;
-  grid-template-columns: 1fr;
-}
-@media (min-width: 768px) { .ras-footer__grid { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1024px) { .ras-footer__grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 2rem; padding-top: 4rem; padding-bottom: 4rem; } }
 
-.ras-footer__brand-link { display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; margin-bottom: 1rem; }
-.ras-footer__desc { color: rgba(226,230,235, 0.78); font-size: 0.875rem; line-height: 1.7; max-width: 38ch; margin: 0 0 1.25rem; }
-.ras-footer__socials { display: flex; gap: 0.5rem; }
-.ras-footer__social {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 2.25rem; height: 2.25rem; border-radius: 0;
-  background: rgba(128,177,205, 0.06); border: 1px solid rgba(128,177,205, 0.25);
-  color: #80b1cd; transition: all 0.2s ease;
+/* Gradient Waves live below the horizon rim, on top of the horizon's dark dome
+   (so they never mix with its glow) and behind the footer content. They fade
+   in under the rim and out at the bottom wedge lines. */
+.site-footer__waves {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  top: calc(var(--horizon-h) * 0.58 + 2rem);
+  z-index: 1; pointer-events: none; opacity: 0.7;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 25%, #000 85%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 25%, #000 85%, transparent 100%);
 }
-.ras-footer__social:hover { color: #0a0d11; border-color: #80b1cd; background: #80b1cd; }
 
-.ras-footer__heading {
-  font-family: var(--font-display); font-size: 0.6875rem; font-weight: 800;
-  color: #f7f8fa; margin: 0 0 1rem; letter-spacing: 0.18em; text-transform: uppercase;
+/* Bottom spacing is padding, not the last child's margin: with overflow: clip
+   a child margin would leak out below the footer as an empty strip. */
+.site-footer__inner { position: relative; z-index: 2; padding-bottom: 1.5rem; }
+
+/* Hero: logo, statement and actions sitting on the horizon. */
+.site-footer__hero {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  /* Content starts just below the arc, so the light rises above the logo. */
+  gap: 1.1rem; padding-top: calc(var(--horizon-h) * 0.58 + 2.5rem); padding-bottom: 3rem;
 }
-.ras-footer__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
-.ras-footer__link { color: rgba(226,230,235, 0.78); font-size: 0.875rem; text-decoration: none; transition: color 0.2s ease; }
-.ras-footer__link:hover { color: #80b1cd; }
-
-.ras-footer__contact { margin-top: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; }
-.ras-footer__contact-item { display: inline-flex; align-items: center; gap: 0.5rem; color: rgba(226,230,235, 0.78); font-size: 0.875rem; margin: 0; }
-
-.ras-footer__bottom {
-  display: flex; flex-direction: column; gap: 0.75rem;
-  align-items: center; justify-content: space-between;
-  padding: 1.25rem 0; border-top: 1px solid rgba(128,177,205, 0.16);
-  color: rgba(226,230,235, 0.65); font-size: 0.75rem; text-align: center;
+.site-footer__logo { display: inline-flex; border-radius: 12px; }
+.site-footer__logo:focus-visible { outline: 2px solid #fff; outline-offset: 6px; }
+.site-footer__statement {
+  margin: 0.5rem 0 0; font-family: var(--font-display); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(1.6rem, 4.2vw, 3.2rem); line-height: 1; letter-spacing: 0.02em; color: #fff;
+  text-shadow: 0 0 40px rgb(128 177 205 / 35%);
 }
-.ras-footer__bottom p { margin: 0; }
-@media (min-width: 640px) { .ras-footer__bottom { flex-direction: row; text-align: left; } }
+.site-footer__desc { max-width: 36rem; margin: 0; color: rgb(226 230 235 / 72%); font-size: 0.95rem; line-height: 1.7; }
+.site-footer__actions { display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 0.75rem; margin-top: 0.5rem; }
+/* Room for the Join Us button to run around in (Dodge Field). */
+.site-footer__dodge { width: 190px; flex: none; }
+.site-footer__actions > .site-footer__btn { flex: none; }
+.site-footer__btn {
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 48px; padding: 0 1.6rem;
+  border-radius: 999px; border: 1px solid rgb(255 255 255 / 35%); color: #fff; text-decoration: none;
+  font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  backdrop-filter: blur(8px); transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+.site-footer__btn:hover { background: rgb(255 255 255 / 10%); color: #fff; transform: translateY(-2px); text-shadow: none; }
+.site-footer__btn--solid { background: var(--ieee-blue); border-color: var(--ieee-blue); }
+.site-footer__btn--solid:hover { background: #fff; color: var(--ieee-blue); }
+.site-footer__btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* Pill navigation row. */
+.site-footer__nav ul {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem;
+  width: fit-content; margin: 0 auto 3rem; padding: 0.4rem; list-style: none;
+  border-radius: 999px; background: rgb(255 255 255 / 5%); border: 1px solid rgb(255 255 255 / 10%);
+}
+.site-footer__nav a {
+  display: inline-flex; padding: 0.6rem 1.1rem; border-radius: 999px; color: #c9d3e2; text-decoration: none;
+  font-family: var(--font-display); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.site-footer__nav a:hover { background: var(--ieee-blue); color: #fff; text-shadow: none; }
+
+/* Three rounded panels. */
+.site-footer__grid { display: grid; gap: 1rem; grid-template-columns: 1fr; margin-bottom: 1.5rem; }
+@media (min-width: 900px) { .site-footer__grid { grid-template-columns: 1.4fr 1fr 1fr; } }
+.site-footer__grid > section {
+  padding: 1.6rem; border-radius: 28px;
+  background: linear-gradient(160deg, rgb(255 255 255 / 6%), rgb(255 255 255 / 2%));
+  border: 1px solid rgb(255 255 255 / 9%);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.site-footer__heading {
+  margin: 0 0 1rem; font-family: var(--font-display); font-size: 0.72rem; font-weight: 800;
+  letter-spacing: 0.22em; text-transform: uppercase; color: var(--primary-text);
+  background: none; -webkit-text-fill-color: currentColor; filter: none; text-shadow: none;
+}
+.site-footer__chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.site-footer__chips a {
+  display: inline-flex; padding: 0.5rem 0.95rem; border-radius: 999px; font-size: 0.82rem; color: #e2e6eb;
+  border: 1px solid rgb(255 255 255 / 14%); text-decoration: none; transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.site-footer__chips a:hover { border-color: var(--ieee-blue-50); background: rgb(0 98 155 / 25%); text-shadow: none; }
+.site-footer__list { display: flex; flex-direction: column; gap: 0.7rem; margin: 0; padding: 0; list-style: none; }
+.site-footer__list a, .site-footer__contact {
+  display: inline-flex; align-items: center; gap: 0.5rem; margin: 0 0 0.6rem;
+  color: rgb(226 230 235 / 80%); font-size: 0.9rem; text-decoration: none;
+}
+.site-footer__list a:hover, a.site-footer__contact:hover { color: #fff; text-shadow: none; }
+.site-footer__socials { display: flex; gap: 0.5rem; margin-top: 0.6rem; }
+.site-footer__socials a { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+.site-footer__socials a:hover { transform: translateY(-3px) scale(1.08); }
+.site-footer__socials a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.site-footer__socials img { width: 40px; height: 40px; object-fit: contain; filter: drop-shadow(0 6px 14px rgb(0 0 0 / 45%)); }
+
+/* Rounded bottom bar. */
+.site-footer__bottom {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem;
+  margin-bottom: 0; padding: 1rem 1.5rem; border-radius: 999px;
+  background: rgb(255 255 255 / 4%); border: 1px solid rgb(255 255 255 / 8%);
+  color: rgb(226 230 235 / 65%); font-size: 0.78rem;
+}
+.site-footer__bottom p { margin: 0; color: inherit; font-size: inherit; line-height: 1.5; }
+.site-footer__bottom a { color: #e2e6eb; }
+.site-footer__tagline sup { font-size: 0.7em; }
+@media (max-width: 760px) {
+  .site-footer__bottom { flex-direction: column; text-align: center; border-radius: 24px; }
+}

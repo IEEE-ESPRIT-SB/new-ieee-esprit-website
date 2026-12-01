@@ -1,0 +1,2360 @@
+{
+ "photos": [
+  {
+   "id": "R001",
+   "cat": "group",
+   "src": "/media/photos/group/group-01.webp",
+   "sm": "/media/photos/group/sm/group-01.webp",
+   "w": 1300,
+   "h": 797
+  },
+  {
+   "id": "R002",
+   "cat": "group",
+   "src": "/media/photos/group/group-02.webp",
+   "sm": "/media/photos/group/sm/group-02.webp",
+   "w": 1600,
+   "h": 1066
+  },
+  {
+   "id": "R006",
+   "cat": "group",
+   "src": "/media/photos/group/group-03.webp",
+   "sm": "/media/photos/group/sm/group-03.webp",
+   "w": 1289,
+   "h": 957
+  },
+  {
+   "id": "R007",
+   "cat": "group",
+   "src": "/media/photos/group/group-04.webp",
+   "sm": "/media/photos/group/sm/group-04.webp",
+   "w": 1600,
+   "h": 1066
+  },
+  {
+   "id": "R009",
+   "cat": "group",
+   "src": "/media/photos/group/group-05.webp",
+   "sm": "/media/photos/group/sm/group-05.webp",
+   "w": 1600,
+   "h": 1064
+  },
+  {
+   "id": "R012",
+   "cat": "group",
+   "src": "/media/photos/group/group-06.webp",
+   "sm": "/media/photos/group/sm/group-06.webp",
+   "w": 1600,
+   "h": 1066
+  },
+  {
+   "id": "R017",
+   "cat": "group",
+   "src": "/media/photos/group/group-07.webp",
+   "sm": "/media/photos/group/sm/group-07.webp",
+   "w": 1600,
+   "h": 1066
+  },
+  {
+   "id": "R018",
+   "cat": "group",
+   "src": "/media/photos/group/group-08.webp",
+   "sm": "/media/photos/group/sm/group-08.webp",
+   "w": 1600,
+   "h": 919
+  },
+  {
+   "id": "R019",
+   "cat": "group",
+   "src": "/media/photos/group/group-09.webp",
+   "sm": "/media/photos/group/sm/group-09.webp",
+   "w": 1600,
+   "h": 1200
+  },
+  {
+   "id": "R020",
+   "cat": "group",
+   "src": "/media/photos/group/group-10.webp",
+   "sm": "/media/photos/group/sm/group-10.webp",
+   "w": 1600,
+   "h": 900
+  },
+  {
+   "id": "R021",
+   "cat": "group",
+   "src": "/media/photos/group/group-11.webp",
+   "sm": "/media/photos/group/sm/group-11.webp",
+   "w": 1600,
+   "h": 1200
+  },
+  {
+   "id": "R022",
+   "cat": "group",
+   "src": "/media/photos/group/group-12.webp",
+   "sm": "/media/photos/group/sm/group-12.webp",
+   "w": 1280,
+   "h": 960
+  },
+  {
+   "id": "R046",
+   "cat": "group",
+   "src": "/media/photos/group/group-13.webp",
+   "sm": "/media/photos/group/sm/group-13.webp",
+   "w": 1600,
+   "h": 1067
+  },
+  {
+   "id": "R047",
+   "cat": "group",
+   "src": "/media/photos/group/group-14.webp",
+   "sm": "/media/photos/group/sm/group-14.webp",
+   "w": 1600,
+   "h": 1067
+  },
+  {
+   "id": "R048",
+   "cat": "group",
+   "src": "/media/photos/group/group-15.webp",
+   "sm": "/media/photos/group/sm/group-15.webp",
+   "w": 1200,
+   "h": 1600
+  },
+  {
+   "id": "R050",
+   "cat": "group",
+   "src": "/media/photos/group/group-16.webp",
+   "sm": "/media/photos/group/sm/group-16.webp",
+   "w": 1290,
+   "h": 718
+  },
+  {
+   "id": "R060",
+   "cat": "group",
+   "src": "/media/photos/group/group-17.webp",
+   "sm": "/media/photos/group/sm/group-17.webp",
+   "w": 1600,
+   "h": 1200
+  },
+  {
+   "id": "R061",
+   "cat": "group",
+   "src": "/media/photos/group/group-18.webp",
+   "sm": "/media/photos/group/sm/group-18.webp",
+   "w": 1600,
+   "h": 1200
+  },
+  {
+   "id": "R072",
+   "cat": "group",
+   "src": "/media/photos/group/group-19.webp",
+   "sm": "/media/photos/group/sm/group-19.webp",
+   "w": 1600,
+   "h": 1200
+  },
+  {
+   "id": "R073",
+   "cat": "group",
+   "src": "/media/photos/group/group-20.webp",
+   "sm": "/media/photos/group/sm/group-20.webp",
+   "w": 1600,
+   "h": 900
+  },
+  {
+   "id": "R088",
+   "cat": "group",
+   "src": "/media/photos/group/group-21.webp",
+   "sm": "/media/photos/group/sm/group-21.webp",
+   "w": 960,
+   "h": 1280
+  },
+  {
+   "id": "R113",
+   "cat": "group",
+   "src": "/media/photos/group/group-22.webp",
+   "sm": "/media/photos/group/sm/group-22.webp",
+   "w": 1280,
+   "h": 960
+  },
+  {
+   "id": "R115",
+   "cat": "group",
+   "src": "/media/photos/group/group-23.webp",
+   "sm": "/media/photos/group/sm/group-23.webp",
+   "w": 1040,
+   "h": 780
+  },
+  {
+   "id": "R189",
+   "cat": "group",
+   "src": "/media/photos/group/group-24.webp",
+   "sm": "/media/photos/group/sm/group-24.webp",
+   "w": 945,
+   "h": 711
+  },
+  {
+   "id": "R190",
+   "cat": "group",
+   "src": "/media/photos/group/group-25.webp",
+   "sm": "/media/photos/group/sm/group-25.webp",
+   "w": 1600,
+   "h": 1200
+  },
+  {
+   "id": "R003",
+   "cat": "stage",
+   "src": "/media/photos/stage/stage-01.webp",
+   "sm": "/media/photos/stage/sm/stage-01.webp",
+   "w": 1600,
+   "h": 1200
+  },
+  {
+   "id": "R004",
+   "cat": "stage",
+   "src": "/media/photos/stage/stage-02.webp",
+   "sm": "/media/photos/stage/sm/stage-02.webp",
+   "w": 1600,
+   "h": 1200
+  },
+  {
+   "id": "R055",
+   "cat": "stage",
+   "src": "/media/photos/stage/stage-03.webp",
+   "sm": "/media/photos/stage/sm/stage-03.webp",
+   "w": 1600,
+   "h": 1200
+  },
+  {
+   "id": "R057",
+   "cat": "stage",
+   "src": "/media/photos/stage/stage-04.webp",
+   "sm": "/media/photos/stage/sm/stage-04.webp",
+   "w": 1600,
+   "h": 1200
+  },
+  {
+   "id": "R008",
+   "cat": "merch",
+   "src": "/media/photos/merch/merch-01.webp",
+   "sm": "/media/photos/merch/sm/merch-01.webp",
+   "w": 1600,
+   "h": 1066
+  },
+  {
+   "id": "R010",
+   "cat": "merch",
+   "src": "/media/photos/merch/merch-02.webp",
+   "sm": "/media/photos/merch/sm/merch-02.webp",
+   "w": 1600,
+   "h": 1066
+  },
+  {
+   "id": "R011",
+   "cat": "merch",
+   "src": "/media/photos/merch/merch-03.webp",
+   "sm": "/media/photos/merch/sm/merch-03.webp",
+   "w": 1600,
+   "h": 1066
+  },
+  {
+   "id": "R013",
+   "cat": "merch",
+   "src": "/media/photos/merch/merch-04.webp",
+   "sm": "/media/photos/merch/sm/merch-04.webp",
+   "w": 1600,
+   "h": 1066
+  },
+  {
+   "id": "R014",
+   "cat": "merch",
+   "src": "/media/photos/merch/merch-05.webp",
+   "sm": "/media/photos/merch/sm/merch-05.webp",
+   "w": 1600,
+   "h": 1066
+  },
+  {
+   "id": "R015",
+   "cat": "merch",
+   "src": "/media/photos/merch/merch-06.webp",
+   "sm": "/media/photos/merch/sm/merch-06.webp",
+   "w": 1600,
+   "h": 1066
+  },
+  {
+   "id": "R049",
+   "cat": "merch",
+   "src": "/media/photos/merch/merch-07.webp",
+   "sm": "/media/photos/merch/sm/merch-07.webp",
+   "w": 1600,
+   "h": 1200
+  },
+  {
+   "id": "R005",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-01.webp",
+   "sm": "/media/photos/workshop/sm/workshop-01.webp",
+   "w": 960,
+   "h": 1280
+  },
+  {
+   "id": "R016",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-02.webp",
+   "sm": "/media/photos/workshop/sm/workshop-02.webp",
+   "w": 1600,
+   "h": 1066
+  },
+  {
+   "id": "R023",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-03.webp",
+   "sm": "/media/photos/workshop/sm/workshop-03.webp",
+   "w": 960,
+   "h": 1280
+  },
+  {
+   "id": "R024",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-04.webp",
+   "sm": "/media/photos/workshop/sm/workshop-04.webp",
+   "w": 1600,
+   "h": 1200
+  },
+  {
+   "id": "R026",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-05.webp",
+   "sm": "/media/photos/workshop/sm/workshop-05.webp",
+   "w": 1011,
+   "h": 473
+  },
+  {
+   "id": "R027",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-06.webp",
+   "sm": "/media/photos/workshop/sm/workshop-06.webp",
+   "w": 1080,
+   "h": 1350
+  },
+  {
+   "id": "R028",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-07.webp",
+   "sm": "/media/photos/workshop/sm/workshop-07.webp",
+   "w": 1600,
+   "h": 1200
+  },
+  {
+   "id": "R030",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-08.webp",
+   "sm": "/media/photos/workshop/sm/workshop-08.webp",
+   "w": 1200,
+   "h": 1600
+  },
+  {
+   "id": "R031",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-09.webp",
+   "sm": "/media/photos/workshop/sm/workshop-09.webp",
+   "w": 1600,
+   "h": 1200
+  },
+  {
+   "id": "R035",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-10.webp",
+   "sm": "/media/photos/workshop/sm/workshop-10.webp",
+   "w": 1024,
+   "h": 1024
+  },
+  {
+   "id": "R036",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-11.webp",
+   "sm": "/media/photos/workshop/sm/workshop-11.webp",
+   "w": 1024,
+   "h": 1024
+  },
+  {
+   "id": "R037",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-12.webp",
+   "sm": "/media/photos/workshop/sm/workshop-12.webp",
+   "w": 1024,
+   "h": 1024
+  },
+  {
+   "id": "R038",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-13.webp",
+   "sm": "/media/photos/workshop/sm/workshop-13.webp",
+   "w": 922,
+   "h": 1152
+  },
+  {
+   "id": "R039",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-14.webp",
+   "sm": "/media/photos/workshop/sm/workshop-14.webp",
+   "w": 1024,
+   "h": 1024
+  },
+  {
+   "id": "R040",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-15.webp",
+   "sm": "/media/photos/workshop/sm/workshop-15.webp",
+   "w": 1024,
+   "h": 1024
+  },
+  {
+   "id": "R054",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-16.webp",
+   "sm": "/media/photos/workshop/sm/workshop-16.webp",
+   "w": 1600,
+   "h": 1200
+  },
+  {
+   "id": "R074",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-17.webp",
+   "sm": "/media/photos/workshop/sm/workshop-17.webp",
+   "w": 1200,
+   "h": 1600
+  },
+  {
+   "id": "R080",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-18.webp",
+   "sm": "/media/photos/workshop/sm/workshop-18.webp",
+   "w": 1280,
+   "h": 960
+  },
+  {
+   "id": "R082",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-19.webp",
+   "sm": "/media/photos/workshop/sm/workshop-19.webp",
+   "w": 1200,
+   "h": 1600
+  },
+  {
+   "id": "R083",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-20.webp",
+   "sm": "/media/photos/workshop/sm/workshop-20.webp",
+   "w": 1200,
+   "h": 1600
+  },
+  {
+   "id": "R084",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-21.webp",
+   "sm": "/media/photos/workshop/sm/workshop-21.webp",
+   "w": 1200,
+   "h": 1600
+  },
+  {
+   "id": "R085",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-22.webp",
+   "sm": "/media/photos/workshop/sm/workshop-22.webp",
+   "w": 1200,
+   "h": 1600
+  },
+  {
+   "id": "R086",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-23.webp",
+   "sm": "/media/photos/workshop/sm/workshop-23.webp",
+   "w": 1600,
+   "h": 1200
+  },
+  {
+   "id": "R087",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-24.webp",
+   "sm": "/media/photos/workshop/sm/workshop-24.webp",
+   "w": 1600,
+   "h": 1200
+  },
+  {
+   "id": "R089",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-25.webp",
+   "sm": "/media/photos/workshop/sm/workshop-25.webp",
+   "w": 1280,
+   "h": 960
+  },
+  {
+   "id": "R090",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-26.webp",
+   "sm": "/media/photos/workshop/sm/workshop-26.webp",
+   "w": 1280,
+   "h": 960
+  },
+  {
+   "id": "R091",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-27.webp",
+   "sm": "/media/photos/workshop/sm/workshop-27.webp",
+   "w": 1280,
+   "h": 960
+  },
+  {
+   "id": "R092",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-28.webp",
+   "sm": "/media/photos/workshop/sm/workshop-28.webp",
+   "w": 960,
+   "h": 1280
+  },
+  {
+   "id": "R093",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-29.webp",
+   "sm": "/media/photos/workshop/sm/workshop-29.webp",
+   "w": 1200,
+   "h": 1600
+  },
+  {
+   "id": "R094",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-30.webp",
+   "sm": "/media/photos/workshop/sm/workshop-30.webp",
+   "w": 1200,
+   "h": 1600
+  },
+  {
+   "id": "R095",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-31.webp",
+   "sm": "/media/photos/workshop/sm/workshop-31.webp",
+   "w": 1200,
+   "h": 1600
+  },
+  {
+   "id": "R096",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-32.webp",
+   "sm": "/media/photos/workshop/sm/workshop-32.webp",
+   "w": 780,
+   "h": 1040
+  },
+  {
+   "id": "R097",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-33.webp",
+   "sm": "/media/photos/workshop/sm/workshop-33.webp",
+   "w": 1200,
+   "h": 1600
+  },
+  {
+   "id": "R098",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-34.webp",
+   "sm": "/media/photos/workshop/sm/workshop-34.webp",
+   "w": 1280,
+   "h": 720
+  },
+  {
+   "id": "R099",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-35.webp",
+   "sm": "/media/photos/workshop/sm/workshop-35.webp",
+   "w": 1600,
+   "h": 1200
+  },
+  {
+   "id": "R100",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-36.webp",
+   "sm": "/media/photos/workshop/sm/workshop-36.webp",
+   "w": 1600,
+   "h": 1200
+  },
+  {
+   "id": "R102",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-37.webp",
+   "sm": "/media/photos/workshop/sm/workshop-37.webp",
+   "w": 1280,
+   "h": 960
+  },
+  {
+   "id": "R103",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-38.webp",
+   "sm": "/media/photos/workshop/sm/workshop-38.webp",
+   "w": 1280,
+   "h": 960
+  },
+  {
+   "id": "R104",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-39.webp",
+   "sm": "/media/photos/workshop/sm/workshop-39.webp",
+   "w": 960,
+   "h": 1280
+  },
+  {
+   "id": "R105",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-40.webp",
+   "sm": "/media/photos/workshop/sm/workshop-40.webp",
+   "w": 960,
+   "h": 1280
+  },
+  {
+   "id": "R106",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-41.webp",
+   "sm": "/media/photos/workshop/sm/workshop-41.webp",
+   "w": 960,
+   "h": 1280
+  },
+  {
+   "id": "R107",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-42.webp",
+   "sm": "/media/photos/workshop/sm/workshop-42.webp",
+   "w": 960,
+   "h": 1280
+  },
+  {
+   "id": "R108",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-43.webp",
+   "sm": "/media/photos/workshop/sm/workshop-43.webp",
+   "w": 960,
+   "h": 1280
+  },
+  {
+   "id": "R109",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-44.webp",
+   "sm": "/media/photos/workshop/sm/workshop-44.webp",
+   "w": 1600,
+   "h": 1600
+  },
+  {
+   "id": "R110",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-45.webp",
+   "sm": "/media/photos/workshop/sm/workshop-45.webp",
+   "w": 1600,
+   "h": 1600
+  },
+  {
+   "id": "R111",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-46.webp",
+   "sm": "/media/photos/workshop/sm/workshop-46.webp",
+   "w": 1600,
+   "h": 1600
+  },
+  {
+   "id": "R112",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-47.webp",
+   "sm": "/media/photos/workshop/sm/workshop-47.webp",
+   "w": 1170,
+   "h": 1560
+  },
+  {
+   "id": "R116",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-48.webp",
+   "sm": "/media/photos/workshop/sm/workshop-48.webp",
+   "w": 1280,
+   "h": 960
+  },
+  {
+   "id": "R117",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-49.webp",
+   "sm": "/media/photos/workshop/sm/workshop-49.webp",
+   "w": 1600,
+   "h": 1200
+  },
+  {
+   "id": "R131",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-50.webp",
+   "sm": "/media/photos/workshop/sm/workshop-50.webp",
+   "w": 1200,
+   "h": 1600
+  },
+  {
+   "id": "R138",
+   "cat": "workshop",
+   "src": "/media/photos/workshop/workshop-51.webp",
+   "sm": "/media/photos/workshop/sm/workshop-51.webp",
+   "w": 1280,
+   "h": 720
+  },
+  {
+   "id": "R041",
+   "cat": "talks",
+   "src": "/media/photos/talks/talks-01.webp",
+   "sm": "/media/photos/talks/sm/talks-01.webp",
+   "w": 922,
+   "h": 1152
+  },
+  {
+   "id": "R042",
+   "cat": "talks",
+   "src": "/media/photos/talks/talks-02.webp",
+   "sm": "/media/photos/talks/sm/talks-02.webp",
+   "w": 1024,
+   "h": 1024
+  },
+  {
+   "id": "R043",
+   "cat": "talks",
+   "src": "/media/photos/talks/talks-03.webp",
+   "sm": "/media/photos/talks/sm/talks-03.webp",
+   "w": 1600,
+   "h": 1067
+  },
+  {
+   "id": "R044",
+   "cat": "talks",
+   "src": "/media/photos/talks/talks-04.webp",
+   "sm": "/media/photos/talks/sm/talks-04.webp",
+   "w": 1600,
+   "h": 1067
+  },
+  {
+   "id": "R045",
+   "cat": "talks",
+   "src": "/media/photos/talks/talks-05.webp",
+   "sm": "/media/photos/talks/sm/talks-05.webp",
+   "w": 1600,
+   "h": 1067
+  },
+  {
+   "id": "R051",
+   "cat": "talks",
+   "src": "/media/photos/talks/talks-06.webp",
+   "sm": "/media/photos/talks/sm/talks-06.webp",
+   "w": 1200,
+   "h": 1600
+  },
+  {
+   "id": "R052",
+   "cat": "talks",
+   "src": "/media/photos/talks/talks-07.webp",
+   "sm": "/media/photos/talks/sm/talks-07.webp",
+   "w": 1600,
+   "h": 1200
+  },
+  {
+   "id": "R053",
+   "cat": "talks",
+   "src": "/media/photos/talks/talks-08.webp",
+   "sm": "/media/photos/talks/sm/talks-08.webp",
+   "w": 1600,
+   "h": 1200
+  },
+  {
+   "id": "R056",
+   "cat": "talks",
+   "src": "/media/photos/talks/talks-09.webp",
+   "sm": "/media/photos/talks/sm/talks-09.webp",
+   "w": 1600,
+   "h": 1200
+  },
+  {
+   "id": "R058",
+   "cat": "talks",
+   "src": "/media/photos/talks/talks-10.webp",
+   "sm": "/media/photos/talks/sm/talks-10.webp",
+   "w": 1600,
+   "h": 1200
+  },
+  {
+   "id": "R077",
+   "cat": "talks",
+   "src": "/media/photos/talks/talks-11.webp",
+   "sm": "/media/photos/talks/sm/talks-11.webp",
+   "w": 357,
+   "h": 641
+  },
+  {
+   "id": "R059",
+   "cat": "visit",
+   "src": "/media/photos/visit/visit-01.webp",
+   "sm": "/media/photos/visit/sm/visit-01.webp",
+   "w": 1080,
+   "h": 1350
+  }
+ ],
+ "events": [
+  {
+   "slug": "aess-ramadan-talks",
+   "title": "AESS Ramadan Talks",
+   "photos": [
+    {
+     "src": "/media/events/aess-ramadan-talks/aess-ramadan-talks-01.webp",
+     "sm": "/media/events/aess-ramadan-talks/sm/aess-ramadan-talks-01.webp",
+     "w": 1080,
+     "h": 1350
+    },
+    {
+     "src": "/media/events/aess-ramadan-talks/aess-ramadan-talks-02.webp",
+     "sm": "/media/events/aess-ramadan-talks/sm/aess-ramadan-talks-02.webp",
+     "w": 851,
+     "h": 503
+    },
+    {
+     "src": "/media/events/aess-ramadan-talks/aess-ramadan-talks-03.webp",
+     "sm": "/media/events/aess-ramadan-talks/sm/aess-ramadan-talks-03.webp",
+     "w": 1080,
+     "h": 1350
+    },
+    {
+     "src": "/media/events/aess-ramadan-talks/aess-ramadan-talks-04.webp",
+     "sm": "/media/events/aess-ramadan-talks/sm/aess-ramadan-talks-04.webp",
+     "w": 1080,
+     "h": 1350
+    }
+   ]
+  },
+  {
+   "slug": "pegabot-3-0",
+   "title": "PegaBot 3.0",
+   "photos": [
+    {
+     "src": "/media/events/pegabot-3-0/pegabot-3-0-01.webp",
+     "sm": "/media/events/pegabot-3-0/sm/pegabot-3-0-01.webp",
+     "w": 512,
+     "h": 640
+    }
+   ]
+  },
+  {
+   "slug": "render-0",
+   "title": "RENDER 0",
+   "photos": [
+    {
+     "src": "/media/events/render-0/render-0-01.webp",
+     "sm": "/media/events/render-0/sm/render-0-01.webp",
+     "w": 1600,
+     "h": 838
+    }
+   ]
+  },
+  {
+   "slug": "cortexx-1-0",
+   "title": "CortexX 1.0",
+   "photos": [
+    {
+     "src": "/media/events/cortexx-1-0/cortexx-1-0-01.webp",
+     "sm": "/media/events/cortexx-1-0/sm/cortexx-1-0-01.webp",
+     "w": 512,
+     "h": 640
+    }
+   ]
+  },
+  {
+   "slug": "drone-workshops",
+   "title": "Drone Workshops",
+   "photos": [
+    {
+     "src": "/media/events/drone-workshops/drone-workshops-01.webp",
+     "sm": "/media/events/drone-workshops/sm/drone-workshops-01.webp",
+     "w": 1080,
+     "h": 1350
+    },
+    {
+     "src": "/media/events/drone-workshops/drone-workshops-02.webp",
+     "sm": "/media/events/drone-workshops/sm/drone-workshops-02.webp",
+     "w": 1080,
+     "h": 1080,
+     "real": true
+    },
+    {
+     "src": "/media/events/drone-workshops/drone-workshops-03.webp",
+     "sm": "/media/events/drone-workshops/sm/drone-workshops-03.webp",
+     "w": 1080,
+     "h": 1080,
+     "real": true
+    },
+    {
+     "src": "/media/events/drone-workshops/drone-workshops-04.webp",
+     "sm": "/media/events/drone-workshops/sm/drone-workshops-04.webp",
+     "w": 1080,
+     "h": 1080,
+     "real": true
+    },
+    {
+     "src": "/media/events/drone-workshops/drone-workshops-05.webp",
+     "sm": "/media/events/drone-workshops/sm/drone-workshops-05.webp",
+     "w": 1080,
+     "h": 1080,
+     "real": true
+    },
+    {
+     "src": "/media/events/drone-workshops/drone-workshops-06.webp",
+     "sm": "/media/events/drone-workshops/sm/drone-workshops-06.webp",
+     "w": 1080,
+     "h": 1080,
+     "real": true
+    }
+   ]
+  },
+  {
+   "slug": "ieee-sight-day-congress-4-0",
+   "title": "IEEE SIGHT Day Congress 4.0",
+   "photos": [
+    {
+     "src": "/media/events/ieee-sight-day-congress-4-0/ieee-sight-day-congress-4-0-01.webp",
+     "sm": "/media/events/ieee-sight-day-congress-4-0/sm/ieee-sight-day-congress-4-0-01.webp",
+     "w": 960,
+     "h": 356
+    },
+    {
+     "src": "/media/events/ieee-sight-day-congress-4-0/ieee-sight-day-congress-4-0-02.webp",
+     "sm": "/media/events/ieee-sight-day-congress-4-0/sm/ieee-sight-day-congress-4-0-02.webp",
+     "w": 1600,
+     "h": 1066,
+     "real": true
+    },
+    {
+     "src": "/media/events/ieee-sight-day-congress-4-0/ieee-sight-day-congress-4-0-03.webp",
+     "sm": "/media/events/ieee-sight-day-congress-4-0/sm/ieee-sight-day-congress-4-0-03.webp",
+     "w": 1600,
+     "h": 1066,
+     "real": true
+    }
+   ]
+  },
+  {
+   "slug": "powerrun-pes-day",
+   "title": "PowerRun - PES Day",
+   "photos": [
+    {
+     "src": "/media/events/powerrun-pes-day/powerrun-pes-day-01.webp",
+     "sm": "/media/events/powerrun-pes-day/sm/powerrun-pes-day-01.webp",
+     "w": 851,
+     "h": 315
+    },
+    {
+     "src": "/media/events/powerrun-pes-day/powerrun-pes-day-02.webp",
+     "sm": "/media/events/powerrun-pes-day/sm/powerrun-pes-day-02.webp",
+     "w": 1024,
+     "h": 1024
+    },
+    {
+     "src": "/media/events/powerrun-pes-day/powerrun-pes-day-03.webp",
+     "sm": "/media/events/powerrun-pes-day/sm/powerrun-pes-day-03.webp",
+     "w": 1600,
+     "h": 1200,
+     "real": true
+    },
+    {
+     "src": "/media/events/powerrun-pes-day/powerrun-pes-day-04.webp",
+     "sm": "/media/events/powerrun-pes-day/sm/powerrun-pes-day-04.webp",
+     "w": 1600,
+     "h": 1200,
+     "real": true
+    }
+   ]
+  },
+  {
+   "slug": "esprit-ras-robots-4-0",
+   "title": "ESPRIT RAS ROBOTS 4.0",
+   "photos": [
+    {
+     "src": "/media/events/esprit-ras-robots-4-0/esprit-ras-robots-4-0-01.webp",
+     "sm": "/media/events/esprit-ras-robots-4-0/sm/esprit-ras-robots-4-0-01.webp",
+     "w": 1600,
+     "h": 592
+    },
+    {
+     "src": "/media/events/esprit-ras-robots-4-0/esprit-ras-robots-4-0-02.webp",
+     "sm": "/media/events/esprit-ras-robots-4-0/sm/esprit-ras-robots-4-0-02.webp",
+     "w": 1600,
+     "h": 1063,
+     "real": true
+    }
+   ]
+  },
+  {
+   "slug": "insightful-celebration",
+   "title": "InSIGHTful Celebration",
+   "photos": [
+    {
+     "src": "/media/events/insightful-celebration/insightful-celebration-01.webp",
+     "sm": "/media/events/insightful-celebration/sm/insightful-celebration-01.webp",
+     "w": 1600,
+     "h": 900
+    },
+    {
+     "src": "/media/events/insightful-celebration/insightful-celebration-02.webp",
+     "sm": "/media/events/insightful-celebration/sm/insightful-celebration-02.webp",
+     "w": 1142,
+     "h": 518
+    },
+    {
+     "src": "/media/events/insightful-celebration/insightful-celebration-03.webp",
+     "sm": "/media/events/insightful-celebration/sm/insightful-celebration-03.webp",
+     "w": 1142,
+     "h": 540
+    },
+    {
+     "src": "/media/events/insightful-celebration/insightful-celebration-04.webp",
+     "sm": "/media/events/insightful-celebration/sm/insightful-celebration-04.webp",
+     "w": 1142,
+     "h": 541
+    },
+    {
+     "src": "/media/events/insightful-celebration/insightful-celebration-05.webp",
+     "sm": "/media/events/insightful-celebration/sm/insightful-celebration-05.webp",
+     "w": 1142,
+     "h": 521
+    },
+    {
+     "src": "/media/events/insightful-celebration/insightful-celebration-06.webp",
+     "sm": "/media/events/insightful-celebration/sm/insightful-celebration-06.webp",
+     "w": 1142,
+     "h": 527
+    },
+    {
+     "src": "/media/events/insightful-celebration/insightful-celebration-07.webp",
+     "sm": "/media/events/insightful-celebration/sm/insightful-celebration-07.webp",
+     "w": 1142,
+     "h": 518
+    }
+   ]
+  },
+  {
+   "slug": "pegasus-connect",
+   "title": "Pegasus Connect",
+   "photos": [
+    {
+     "src": "/media/events/pegasus-connect/pegasus-connect-01.webp",
+     "sm": "/media/events/pegasus-connect/sm/pegasus-connect-01.webp",
+     "w": 960,
+     "h": 503
+    },
+    {
+     "src": "/media/events/pegasus-connect/pegasus-connect-02.webp",
+     "sm": "/media/events/pegasus-connect/sm/pegasus-connect-02.webp",
+     "w": 1600,
+     "h": 1066,
+     "real": true
+    },
+    {
+     "src": "/media/events/pegasus-connect/pegasus-connect-03.webp",
+     "sm": "/media/events/pegasus-connect/sm/pegasus-connect-03.webp",
+     "w": 1142,
+     "h": 641,
+     "real": true
+    },
+    {
+     "src": "/media/events/pegasus-connect/pegasus-connect-04.webp",
+     "sm": "/media/events/pegasus-connect/sm/pegasus-connect-04.webp",
+     "w": 1142,
+     "h": 637,
+     "real": true
+    },
+    {
+     "src": "/media/events/pegasus-connect/pegasus-connect-05.webp",
+     "sm": "/media/events/pegasus-connect/sm/pegasus-connect-05.webp",
+     "w": 1142,
+     "h": 642,
+     "real": true
+    },
+    {
+     "src": "/media/events/pegasus-connect/pegasus-connect-06.webp",
+     "sm": "/media/events/pegasus-connect/sm/pegasus-connect-06.webp",
+     "w": 607,
+     "h": 341,
+     "real": true
+    }
+   ]
+  },
+  {
+   "slug": "imaoc-summer-school-2026",
+   "title": "IMAOC Summer School 2026",
+   "photos": [
+    {
+     "src": "/media/events/imaoc-summer-school-2026/imaoc-summer-school-2026-01.webp",
+     "sm": "/media/events/imaoc-summer-school-2026/sm/imaoc-summer-school-2026-01.webp",
+     "w": 684,
+     "h": 684,
+     "real": true
+    },
+    {
+     "src": "/media/events/imaoc-summer-school-2026/imaoc-summer-school-2026-02.webp",
+     "sm": "/media/events/imaoc-summer-school-2026/sm/imaoc-summer-school-2026-02.webp",
+     "w": 684,
+     "h": 684,
+     "real": true
+    },
+    {
+     "src": "/media/events/imaoc-summer-school-2026/imaoc-summer-school-2026-03.webp",
+     "sm": "/media/events/imaoc-summer-school-2026/sm/imaoc-summer-school-2026-03.webp",
+     "w": 684,
+     "h": 684,
+     "real": true
+    },
+    {
+     "src": "/media/events/imaoc-summer-school-2026/imaoc-summer-school-2026-04.webp",
+     "sm": "/media/events/imaoc-summer-school-2026/sm/imaoc-summer-school-2026-04.webp",
+     "w": 684,
+     "h": 684,
+     "real": true
+    },
+    {
+     "src": "/media/events/imaoc-summer-school-2026/imaoc-summer-school-2026-05.webp",
+     "sm": "/media/events/imaoc-summer-school-2026/sm/imaoc-summer-school-2026-05.webp",
+     "w": 684,
+     "h": 684,
+     "real": true
+    }
+   ]
+  },
+  {
+   "slug": "iot-and-smart-technologies-transform-agriculture",
+   "title": "IoT and Smart Technologies Transform Agriculture",
+   "photos": [
+    {
+     "src": "/media/events/iot-and-smart-technologies-transform-agriculture/iot-and-smart-technologies-transform-agriculture-01.webp",
+     "sm": "/media/events/iot-and-smart-technologies-transform-agriculture/sm/iot-and-smart-technologies-transform-agriculture-01.webp",
+     "w": 1600,
+     "h": 1185,
+     "real": true
+    },
+    {
+     "src": "/media/events/iot-and-smart-technologies-transform-agriculture/iot-and-smart-technologies-transform-agriculture-02.webp",
+     "sm": "/media/events/iot-and-smart-technologies-transform-agriculture/sm/iot-and-smart-technologies-transform-agriculture-02.webp",
+     "w": 1600,
+     "h": 1185,
+     "real": true
+    },
+    {
+     "src": "/media/events/iot-and-smart-technologies-transform-agriculture/iot-and-smart-technologies-transform-agriculture-03.webp",
+     "sm": "/media/events/iot-and-smart-technologies-transform-agriculture/sm/iot-and-smart-technologies-transform-agriculture-03.webp",
+     "w": 1600,
+     "h": 1185,
+     "real": true
+    }
+   ]
+  },
+  {
+   "slug": "wie-day-2026",
+   "title": "WIE Day 2026",
+   "photos": [
+    {
+     "src": "/media/events/wie-day-2026/wie-day-2026-01.webp",
+     "sm": "/media/events/wie-day-2026/sm/wie-day-2026-01.webp",
+     "w": 482,
+     "h": 666
+    },
+    {
+     "src": "/media/events/wie-day-2026/wie-day-2026-02.webp",
+     "sm": "/media/events/wie-day-2026/sm/wie-day-2026-02.webp",
+     "w": 1027,
+     "h": 684,
+     "real": true
+    },
+    {
+     "src": "/media/events/wie-day-2026/wie-day-2026-03.webp",
+     "sm": "/media/events/wie-day-2026/sm/wie-day-2026-03.webp",
+     "w": 1032,
+     "h": 684,
+     "real": true
+    },
+    {
+     "src": "/media/events/wie-day-2026/wie-day-2026-04.webp",
+     "sm": "/media/events/wie-day-2026/sm/wie-day-2026-04.webp",
+     "w": 1033,
+     "h": 684,
+     "real": true
+    },
+    {
+     "src": "/media/events/wie-day-2026/wie-day-2026-05.webp",
+     "sm": "/media/events/wie-day-2026/sm/wie-day-2026-05.webp",
+     "w": 1022,
+     "h": 684,
+     "real": true
+    },
+    {
+     "src": "/media/events/wie-day-2026/wie-day-2026-06.webp",
+     "sm": "/media/events/wie-day-2026/sm/wie-day-2026-06.webp",
+     "w": 1022,
+     "h": 684,
+     "real": true
+    },
+    {
+     "src": "/media/events/wie-day-2026/wie-day-2026-07.webp",
+     "sm": "/media/events/wie-day-2026/sm/wie-day-2026-07.webp",
+     "w": 1034,
+     "h": 684,
+     "real": true
+    },
+    {
+     "src": "/media/events/wie-day-2026/wie-day-2026-08.webp",
+     "sm": "/media/events/wie-day-2026/sm/wie-day-2026-08.webp",
+     "w": 1014,
+     "h": 684,
+     "real": true
+    }
+   ]
+  },
+  {
+   "slug": "what-s-next-chnowa-baed",
+   "title": "What's Next (Chnowa Baed)",
+   "photos": [
+    {
+     "src": "/media/events/what-s-next-chnowa-baed/what-s-next-chnowa-baed-01.webp",
+     "sm": "/media/events/what-s-next-chnowa-baed/sm/what-s-next-chnowa-baed-01.webp",
+     "w": 547,
+     "h": 684
+    },
+    {
+     "src": "/media/events/what-s-next-chnowa-baed/what-s-next-chnowa-baed-02.webp",
+     "sm": "/media/events/what-s-next-chnowa-baed/sm/what-s-next-chnowa-baed-02.webp",
+     "w": 1142,
+     "h": 642,
+     "real": true
+    },
+    {
+     "src": "/media/events/what-s-next-chnowa-baed/what-s-next-chnowa-baed-03.webp",
+     "sm": "/media/events/what-s-next-chnowa-baed/sm/what-s-next-chnowa-baed-03.webp",
+     "w": 1142,
+     "h": 643,
+     "real": true
+    }
+   ]
+  },
+  {
+   "slug": "wie-wave",
+   "title": "WIE Wave",
+   "photos": [
+    {
+     "src": "/media/events/wie-wave/wie-wave-01.webp",
+     "sm": "/media/events/wie-wave/sm/wie-wave-01.webp",
+     "w": 552,
+     "h": 684
+    }
+   ]
+  },
+  {
+   "slug": "websec101",
+   "title": "WebSec101",
+   "photos": [
+    {
+     "src": "/media/events/websec101/websec101-01.webp",
+     "sm": "/media/events/websec101/sm/websec101-01.webp",
+     "w": 1080,
+     "h": 1080
+    },
+    {
+     "src": "/media/events/websec101/websec101-02.webp",
+     "sm": "/media/events/websec101/sm/websec101-02.webp",
+     "w": 1142,
+     "h": 648
+    },
+    {
+     "src": "/media/events/websec101/websec101-03.webp",
+     "sm": "/media/events/websec101/sm/websec101-03.webp",
+     "w": 1000,
+     "h": 250
+    }
+   ]
+  },
+  {
+   "slug": "embedded-systems-ai-bootcamp",
+   "title": "Embedded Systems & AI Bootcamp",
+   "photos": [
+    {
+     "src": "/media/events/embedded-systems-ai-bootcamp/embedded-systems-ai-bootcamp-01.webp",
+     "sm": "/media/events/embedded-systems-ai-bootcamp/sm/embedded-systems-ai-bootcamp-01.webp",
+     "w": 1142,
+     "h": 535
+    },
+    {
+     "src": "/media/events/embedded-systems-ai-bootcamp/embedded-systems-ai-bootcamp-02.webp",
+     "sm": "/media/events/embedded-systems-ai-bootcamp/sm/embedded-systems-ai-bootcamp-02.webp",
+     "w": 1142,
+     "h": 517
+    },
+    {
+     "src": "/media/events/embedded-systems-ai-bootcamp/embedded-systems-ai-bootcamp-03.webp",
+     "sm": "/media/events/embedded-systems-ai-bootcamp/sm/embedded-systems-ai-bootcamp-03.webp",
+     "w": 1142,
+     "h": 526
+    },
+    {
+     "src": "/media/events/embedded-systems-ai-bootcamp/embedded-systems-ai-bootcamp-04.webp",
+     "sm": "/media/events/embedded-systems-ai-bootcamp/sm/embedded-systems-ai-bootcamp-04.webp",
+     "w": 1142,
+     "h": 535
+    },
+    {
+     "src": "/media/events/embedded-systems-ai-bootcamp/embedded-systems-ai-bootcamp-05.webp",
+     "sm": "/media/events/embedded-systems-ai-bootcamp/sm/embedded-systems-ai-bootcamp-05.webp",
+     "w": 569,
+     "h": 684
+    }
+   ]
+  },
+  {
+   "slug": "umbrella-technical-pitching-competition",
+   "title": "Umbrella Technical Pitching Competition",
+   "photos": [
+    {
+     "src": "/media/events/umbrella-technical-pitching-competition/umbrella-technical-pitching-competition-01.webp",
+     "sm": "/media/events/umbrella-technical-pitching-competition/sm/umbrella-technical-pitching-competition-01.webp",
+     "w": 921,
+     "h": 1152
+    },
+    {
+     "src": "/media/events/umbrella-technical-pitching-competition/umbrella-technical-pitching-competition-02.webp",
+     "sm": "/media/events/umbrella-technical-pitching-competition/sm/umbrella-technical-pitching-competition-02.webp",
+     "w": 1142,
+     "h": 638,
+     "real": true
+    },
+    {
+     "src": "/media/events/umbrella-technical-pitching-competition/umbrella-technical-pitching-competition-03.webp",
+     "sm": "/media/events/umbrella-technical-pitching-competition/sm/umbrella-technical-pitching-competition-03.webp",
+     "w": 1142,
+     "h": 638,
+     "real": true
+    },
+    {
+     "src": "/media/events/umbrella-technical-pitching-competition/umbrella-technical-pitching-competition-04.webp",
+     "sm": "/media/events/umbrella-technical-pitching-competition/sm/umbrella-technical-pitching-competition-04.webp",
+     "w": 1142,
+     "h": 639,
+     "real": true
+    }
+   ]
+  },
+  {
+   "slug": "panel-discussion-ai-breast-cancer-detection",
+   "title": "Panel Discussion - AI & Breast Cancer Detection",
+   "photos": [
+    {
+     "src": "/media/events/panel-discussion-ai-breast-cancer-detection/panel-discussion-ai-breast-cancer-detection-01.webp",
+     "sm": "/media/events/panel-discussion-ai-breast-cancer-detection/sm/panel-discussion-ai-breast-cancer-detection-01.webp",
+     "w": 1142,
+     "h": 605
+    },
+    {
+     "src": "/media/events/panel-discussion-ai-breast-cancer-detection/panel-discussion-ai-breast-cancer-detection-02.webp",
+     "sm": "/media/events/panel-discussion-ai-breast-cancer-detection/sm/panel-discussion-ai-breast-cancer-detection-02.webp",
+     "w": 1142,
+     "h": 579
+    }
+   ]
+  },
+  {
+   "slug": "bit2bit",
+   "title": "Bit2Bit",
+   "photos": [
+    {
+     "src": "/media/events/bit2bit/bit2bit-01.webp",
+     "sm": "/media/events/bit2bit/sm/bit2bit-01.webp",
+     "w": 526,
+     "h": 526
+    },
+    {
+     "src": "/media/events/bit2bit/bit2bit-02.webp",
+     "sm": "/media/events/bit2bit/sm/bit2bit-02.webp",
+     "w": 1365,
+     "h": 768,
+     "real": true
+    }
+   ]
+  },
+  {
+   "slug": "atec-26-space-mission",
+   "title": "ATEC'26 Space Mission",
+   "photos": [
+    {
+     "src": "/media/events/atec-26-space-mission/atec-26-space-mission-01.webp",
+     "sm": "/media/events/atec-26-space-mission/sm/atec-26-space-mission-01.webp",
+     "w": 912,
+     "h": 684,
+     "real": true
+    },
+    {
+     "src": "/media/events/atec-26-space-mission/atec-26-space-mission-02.webp",
+     "sm": "/media/events/atec-26-space-mission/sm/atec-26-space-mission-02.webp",
+     "w": 993,
+     "h": 684,
+     "real": true
+    },
+    {
+     "src": "/media/events/atec-26-space-mission/atec-26-space-mission-03.webp",
+     "sm": "/media/events/atec-26-space-mission/sm/atec-26-space-mission-03.webp",
+     "w": 992,
+     "h": 684,
+     "real": true
+    },
+    {
+     "src": "/media/events/atec-26-space-mission/atec-26-space-mission-04.webp",
+     "sm": "/media/events/atec-26-space-mission/sm/atec-26-space-mission-04.webp",
+     "w": 912,
+     "h": 684,
+     "real": true
+    },
+    {
+     "src": "/media/events/atec-26-space-mission/atec-26-space-mission-05.webp",
+     "sm": "/media/events/atec-26-space-mission/sm/atec-26-space-mission-05.webp",
+     "w": 513,
+     "h": 684,
+     "real": true
+    },
+    {
+     "src": "/media/events/atec-26-space-mission/atec-26-space-mission-06.webp",
+     "sm": "/media/events/atec-26-space-mission/sm/atec-26-space-mission-06.webp",
+     "w": 912,
+     "h": 684,
+     "real": true
+    },
+    {
+     "src": "/media/events/atec-26-space-mission/atec-26-space-mission-07.webp",
+     "sm": "/media/events/atec-26-space-mission/sm/atec-26-space-mission-07.webp",
+     "w": 513,
+     "h": 684,
+     "real": true
+    },
+    {
+     "src": "/media/events/atec-26-space-mission/atec-26-space-mission-08.webp",
+     "sm": "/media/events/atec-26-space-mission/sm/atec-26-space-mission-08.webp",
+     "w": 912,
+     "h": 684,
+     "real": true
+    },
+    {
+     "src": "/media/events/atec-26-space-mission/atec-26-space-mission-09.webp",
+     "sm": "/media/events/atec-26-space-mission/sm/atec-26-space-mission-09.webp",
+     "w": 513,
+     "h": 684
+    },
+    {
+     "src": "/media/events/atec-26-space-mission/atec-26-space-mission-10.webp",
+     "sm": "/media/events/atec-26-space-mission/sm/atec-26-space-mission-10.webp",
+     "w": 912,
+     "h": 684,
+     "real": true
+    },
+    {
+     "src": "/media/events/atec-26-space-mission/atec-26-space-mission-11.webp",
+     "sm": "/media/events/atec-26-space-mission/sm/atec-26-space-mission-11.webp",
+     "w": 936,
+     "h": 684,
+     "real": true
+    }
+   ]
+  },
+  {
+   "slug": "ieee-day",
+   "title": "IEEE Day",
+   "photos": [
+    {
+     "src": "/media/events/ieee-day/ieee-day-01.webp",
+     "sm": "/media/events/ieee-day/sm/ieee-day-01.webp",
+     "w": 1026,
+     "h": 684,
+     "real": true
+    },
+    {
+     "src": "/media/events/ieee-day/ieee-day-02.webp",
+     "sm": "/media/events/ieee-day/sm/ieee-day-02.webp",
+     "w": 547,
+     "h": 684
+    },
+    {
+     "src": "/media/events/ieee-day/ieee-day-03.webp",
+     "sm": "/media/events/ieee-day/sm/ieee-day-03.webp",
+     "w": 547,
+     "h": 684
+    },
+    {
+     "src": "/media/events/ieee-day/ieee-day-04.webp",
+     "sm": "/media/events/ieee-day/sm/ieee-day-04.webp",
+     "w": 547,
+     "h": 684
+    }
+   ]
+  },
+  {
+   "slug": "ieeextreme-20-0-local-gathering",
+   "title": "IEEEXtreme 20.0 Local Gathering",
+   "photos": [
+    {
+     "src": "/media/events/ieeextreme-20-0-local-gathering/ieeextreme-20-0-local-gathering-01.webp",
+     "sm": "/media/events/ieeextreme-20-0-local-gathering/sm/ieeextreme-20-0-local-gathering-01.webp",
+     "w": 1080,
+     "h": 1080
+    },
+    {
+     "src": "/media/events/ieeextreme-20-0-local-gathering/ieeextreme-20-0-local-gathering-02.webp",
+     "sm": "/media/events/ieeextreme-20-0-local-gathering/sm/ieeextreme-20-0-local-gathering-02.webp",
+     "w": 912,
+     "h": 684,
+     "real": true
+    },
+    {
+     "src": "/media/events/ieeextreme-20-0-local-gathering/ieeextreme-20-0-local-gathering-03.webp",
+     "sm": "/media/events/ieeextreme-20-0-local-gathering/sm/ieeextreme-20-0-local-gathering-03.webp",
+     "w": 912,
+     "h": 684,
+     "real": true
+    },
+    {
+     "src": "/media/events/ieeextreme-20-0-local-gathering/ieeextreme-20-0-local-gathering-04.webp",
+     "sm": "/media/events/ieeextreme-20-0-local-gathering/sm/ieeextreme-20-0-local-gathering-04.webp",
+     "w": 912,
+     "h": 684,
+     "real": true
+    },
+    {
+     "src": "/media/events/ieeextreme-20-0-local-gathering/ieeextreme-20-0-local-gathering-05.webp",
+     "sm": "/media/events/ieeextreme-20-0-local-gathering/sm/ieeextreme-20-0-local-gathering-05.webp",
+     "w": 912,
+     "h": 684,
+     "real": true
+    }
+   ]
+  },
+  {
+   "slug": "iot-spark-4-0",
+   "title": "IoT Spark 4.0",
+   "photos": [
+    {
+     "src": "/media/events/iot-spark-4-0/iot-spark-4-0-01.webp",
+     "sm": "/media/events/iot-spark-4-0/sm/iot-spark-4-0-01.webp",
+     "w": 1600,
+     "h": 901,
+     "real": true
+    },
+    {
+     "src": "/media/events/iot-spark-4-0/iot-spark-4-0-02.webp",
+     "sm": "/media/events/iot-spark-4-0/sm/iot-spark-4-0-02.webp",
+     "w": 1600,
+     "h": 901,
+     "real": true
+    },
+    {
+     "src": "/media/events/iot-spark-4-0/iot-spark-4-0-03.webp",
+     "sm": "/media/events/iot-spark-4-0/sm/iot-spark-4-0-03.webp",
+     "w": 1200,
+     "h": 1600,
+     "real": true
+    },
+    {
+     "src": "/media/events/iot-spark-4-0/iot-spark-4-0-04.webp",
+     "sm": "/media/events/iot-spark-4-0/sm/iot-spark-4-0-04.webp",
+     "w": 1600,
+     "h": 900,
+     "real": true
+    },
+    {
+     "src": "/media/events/iot-spark-4-0/iot-spark-4-0-05.webp",
+     "sm": "/media/events/iot-spark-4-0/sm/iot-spark-4-0-05.webp",
+     "w": 1600,
+     "h": 1200,
+     "real": true
+    },
+    {
+     "src": "/media/events/iot-spark-4-0/iot-spark-4-0-06.webp",
+     "sm": "/media/events/iot-spark-4-0/sm/iot-spark-4-0-06.webp",
+     "w": 1600,
+     "h": 900,
+     "real": true
+    },
+    {
+     "src": "/media/events/iot-spark-4-0/iot-spark-4-0-07.webp",
+     "sm": "/media/events/iot-spark-4-0/sm/iot-spark-4-0-07.webp",
+     "w": 1600,
+     "h": 1200,
+     "real": true
+    },
+    {
+     "src": "/media/events/iot-spark-4-0/iot-spark-4-0-08.webp",
+     "sm": "/media/events/iot-spark-4-0/sm/iot-spark-4-0-08.webp",
+     "w": 1071,
+     "h": 602,
+     "real": true
+    },
+    {
+     "src": "/media/events/iot-spark-4-0/iot-spark-4-0-09.webp",
+     "sm": "/media/events/iot-spark-4-0/sm/iot-spark-4-0-09.webp",
+     "w": 1142,
+     "h": 643,
+     "real": true
+    },
+    {
+     "src": "/media/events/iot-spark-4-0/iot-spark-4-0-10.webp",
+     "sm": "/media/events/iot-spark-4-0/sm/iot-spark-4-0-10.webp",
+     "w": 1142,
+     "h": 642,
+     "real": true
+    },
+    {
+     "src": "/media/events/iot-spark-4-0/iot-spark-4-0-11.webp",
+     "sm": "/media/events/iot-spark-4-0/sm/iot-spark-4-0-11.webp",
+     "w": 1142,
+     "h": 643,
+     "real": true
+    },
+    {
+     "src": "/media/events/iot-spark-4-0/iot-spark-4-0-12.webp",
+     "sm": "/media/events/iot-spark-4-0/sm/iot-spark-4-0-12.webp",
+     "w": 1142,
+     "h": 643,
+     "real": true
+    },
+    {
+     "src": "/media/events/iot-spark-4-0/iot-spark-4-0-13.webp",
+     "sm": "/media/events/iot-spark-4-0/sm/iot-spark-4-0-13.webp",
+     "w": 1142,
+     "h": 643,
+     "real": true
+    },
+    {
+     "src": "/media/events/iot-spark-4-0/iot-spark-4-0-14.webp",
+     "sm": "/media/events/iot-spark-4-0/sm/iot-spark-4-0-14.webp",
+     "w": 912,
+     "h": 684,
+     "real": true
+    },
+    {
+     "src": "/media/events/iot-spark-4-0/iot-spark-4-0-15.webp",
+     "sm": "/media/events/iot-spark-4-0/sm/iot-spark-4-0-15.webp",
+     "w": 912,
+     "h": 684,
+     "real": true
+    },
+    {
+     "src": "/media/events/iot-spark-4-0/iot-spark-4-0-16.webp",
+     "sm": "/media/events/iot-spark-4-0/sm/iot-spark-4-0-16.webp",
+     "w": 820,
+     "h": 312
+    }
+   ]
+  }
+ ],
+ "units": {
+  "sb": {
+   "black": {
+    "src": "/media/units/sb/sb-black.webp",
+    "w": 900,
+    "h": 211
+   },
+   "color": {
+    "src": "/media/units/sb/sb-color.webp",
+    "w": 900,
+    "h": 211
+   },
+   "white": {
+    "src": "/media/units/sb/sb-white.webp",
+    "w": 900,
+    "h": 211
+   }
+  },
+  "aess-mtts": {
+   "black": {
+    "src": "/media/units/aess-mtts/aess-mtts-black.webp",
+    "w": 899,
+    "h": 278
+   },
+   "color": {
+    "src": "/media/units/aess-mtts/aess-mtts-color.webp",
+    "w": 899,
+    "h": 278
+   },
+   "white": {
+    "src": "/media/units/aess-mtts/aess-mtts-white.webp",
+    "w": 899,
+    "h": 278
+   }
+  },
+  "cis": {
+   "black": {
+    "src": "/media/units/cis/cis-black.webp",
+    "w": 892,
+    "h": 400
+   },
+   "color": {
+    "src": "/media/units/cis/cis-color.webp",
+    "w": 892,
+    "h": 401
+   },
+   "white": {
+    "src": "/media/units/cis/cis-white.webp",
+    "w": 892,
+    "h": 400
+   }
+  },
+  "cs": {
+   "black": {
+    "src": "/media/units/cs/cs-black.webp",
+    "w": 900,
+    "h": 345
+   },
+   "color": {
+    "src": "/media/units/cs/cs-color.webp",
+    "w": 900,
+    "h": 345
+   },
+   "white": {
+    "src": "/media/units/cs/cs-white.webp",
+    "w": 900,
+    "h": 345
+   }
+  },
+  "embs": {
+   "black": {
+    "src": "/media/units/embs/embs-black.webp",
+    "w": 824,
+    "h": 391
+   },
+   "color": {
+    "src": "/media/units/embs/embs-color.webp",
+    "w": 824,
+    "h": 391
+   },
+   "white": {
+    "src": "/media/units/embs/embs-white.webp",
+    "w": 823,
+    "h": 390
+   }
+  },
+  "ias-ies-pes": {
+   "black": {
+    "src": "/media/units/ias-ies-pes/ias-ies-pes-black.webp",
+    "w": 900,
+    "h": 195
+   },
+   "color": {
+    "src": "/media/units/ias-ies-pes/ias-ies-pes-color.webp",
+    "w": 900,
+    "h": 195
+   },
+   "white": {
+    "src": "/media/units/ias-ies-pes/ias-ies-pes-white.webp",
+    "w": 900,
+    "h": 195
+   }
+  },
+  "ras": {
+   "black": {
+    "src": "/media/units/ras/ras-black.webp",
+    "w": 794,
+    "h": 361
+   },
+   "color": {
+    "src": "/media/units/ras/ras-color.webp",
+    "w": 794,
+    "h": 361
+   },
+   "white": {
+    "src": "/media/units/ras/ras-white.webp",
+    "w": 794,
+    "h": 361
+   }
+  },
+  "sight": {
+   "black": {
+    "src": "/media/units/sight/sight-black.webp",
+    "w": 776,
+    "h": 434
+   },
+   "color": {
+    "src": "/media/units/sight/sight-color.webp",
+    "w": 776,
+    "h": 434
+   },
+   "white": {
+    "src": "/media/units/sight/sight-white.webp",
+    "w": 776,
+    "h": 434
+   }
+  },
+  "wie": {
+   "black": {
+    "src": "/media/units/wie/wie-black.webp",
+    "w": 900,
+    "h": 847
+   },
+   "color": {
+    "src": "/media/units/wie/wie-color.webp",
+    "w": 900,
+    "h": 847
+   },
+   "white": {
+    "src": "/media/units/wie/wie-white.webp",
+    "w": 900,
+    "h": 847
+   }
+  }
+ },
+ "banners": {
+  "ras": {
+   "src": "/media/banners/ras.webp",
+   "w": 1080,
+   "h": 1080,
+   "alpha": false
+  },
+  "aess-mtts": {
+   "src": "/media/banners/aess-mtts.webp",
+   "w": 1080,
+   "h": 1080,
+   "alpha": false
+  },
+  "cis": {
+   "src": "/media/banners/cis.webp",
+   "w": 1080,
+   "h": 1080,
+   "alpha": false
+  },
+  "cs": {
+   "src": "/media/banners/cs.webp",
+   "w": 1080,
+   "h": 1080,
+   "alpha": false
+  },
+  "embs": {
+   "src": "/media/banners/embs.webp",
+   "w": 1080,
+   "h": 1080,
+   "alpha": false
+  },
+  "ias-ies-pes": {
+   "src": "/media/banners/ias-ies-pes.webp",
+   "w": 1080,
+   "h": 1080,
+   "alpha": false
+  },
+  "sight": {
+   "src": "/media/banners/sight.webp",
+   "w": 1080,
+   "h": 1080,
+   "alpha": false
+  },
+  "wie": {
+   "src": "/media/banners/wie.webp",
+   "w": 1080,
+   "h": 1080,
+   "alpha": false
+  },
+  "sb": {
+   "src": "/media/banners/sb.webp",
+   "w": 1080,
+   "h": 1080,
+   "alpha": false
+  },
+  "sb-wide": {
+   "src": "/media/banners/sb-wide.webp",
+   "w": 1600,
+   "h": 838,
+   "alpha": false
+  }
+ },
+ "art": {
+  "galaxy": {
+   "src": "/media/art/galaxy.webp",
+   "w": 736,
+   "h": 414,
+   "alpha": false
+  },
+  "crystal-pegasus": {
+   "src": "/media/art/crystal-pegasus.webp",
+   "w": 1187,
+   "h": 668,
+   "alpha": true
+  },
+  "crystal-prism": {
+   "src": "/media/art/crystal-prism.webp",
+   "w": 735,
+   "h": 551,
+   "alpha": false
+  },
+  "pixel-pegasus": {
+   "src": "/media/art/pixel-pegasus.webp",
+   "w": 1254,
+   "h": 1254,
+   "alpha": true
+  }
+ },
+ "gems": {
+  "heart": {
+   "src": "/media/decor/gems/heart.webp",
+   "w": 512,
+   "h": 512,
+   "sourceAlpha": true
+  },
+  "star4-silver": {
+   "src": "/media/decor/gems/star4-silver.webp",
+   "w": 512,
+   "h": 512,
+   "sourceAlpha": true
+  },
+  "moon": {
+   "src": "/media/decor/gems/moon.webp",
+   "w": 512,
+   "h": 512,
+   "sourceAlpha": true
+  },
+  "marquise": {
+   "src": "/media/decor/gems/marquise.webp",
+   "w": 512,
+   "h": 512,
+   "sourceAlpha": true
+  },
+  "cloud": {
+   "src": "/media/decor/gems/cloud.webp",
+   "w": 512,
+   "h": 512,
+   "sourceAlpha": true
+  },
+  "clover": {
+   "src": "/media/decor/gems/clover.webp",
+   "w": 512,
+   "h": 512,
+   "sourceAlpha": true
+  },
+  "star": {
+   "src": "/media/decor/gems/star.webp",
+   "w": 512,
+   "h": 512,
+   "sourceAlpha": true
+  },
+  "sparkle-violet": {
+   "src": "/media/decor/gems/sparkle-violet.webp",
+   "w": 512,
+   "h": 512,
+   "sourceAlpha": true
+  },
+  "drop": {
+   "src": "/media/decor/gems/drop.webp",
+   "w": 512,
+   "h": 512,
+   "sourceAlpha": true
+  },
+  "flower": {
+   "src": "/media/decor/gems/flower.webp",
+   "w": 512,
+   "h": 512,
+   "sourceAlpha": true
+  }
+ },
+ "icons": {
+  "handshake": {
+   "src": "/media/decor/icons/handshake.webp",
+   "w": 512,
+   "h": 512,
+   "sourceAlpha": true
+  },
+  "trophy": {
+   "src": "/media/decor/icons/trophy.webp",
+   "w": 512,
+   "h": 512,
+   "sourceAlpha": false
+  },
+  "facebook": {
+   "src": "/media/decor/icons/facebook.webp",
+   "w": 512,
+   "h": 512,
+   "sourceAlpha": true
+  },
+  "sparkles": {
+   "src": "/media/decor/icons/sparkles.webp",
+   "w": 512,
+   "h": 512,
+   "sourceAlpha": true
+  },
+  "five-stars": {
+   "src": "/media/decor/icons/five-stars.webp",
+   "w": 512,
+   "h": 512,
+   "sourceAlpha": true
+  },
+  "trophy-laurel": {
+   "src": "/media/decor/icons/trophy-laurel.webp",
+   "w": 512,
+   "h": 512,
+   "sourceAlpha": true
+  },
+  "rocket": {
+   "src": "/media/decor/icons/rocket.webp",
+   "w": 512,
+   "h": 512,
+   "sourceAlpha": true
+  },
+  "gear-box": {
+   "src": "/media/decor/icons/gear-box.webp",
+   "w": 512,
+   "h": 512,
+   "sourceAlpha": true
+  },
+  "ai-laptop": {
+   "src": "/media/decor/icons/ai-laptop.webp",
+   "w": 512,
+   "h": 512,
+   "sourceAlpha": true
+  },
+  "study": {
+   "src": "/media/decor/icons/study.webp",
+   "w": 512,
+   "h": 512,
+   "sourceAlpha": true
+  },
+  "ai-gears": {
+   "src": "/media/decor/icons/ai-gears.webp",
+   "w": 512,
+   "h": 512,
+   "sourceAlpha": true
+  },
+  "shield": {
+   "src": "/media/decor/icons/shield.webp",
+   "w": 512,
+   "h": 512,
+   "sourceAlpha": true
+  },
+  "robot-arm": {
+   "src": "/media/decor/icons/robot-arm.webp",
+   "w": 512,
+   "h": 512,
+   "sourceAlpha": true
+  },
+  "satellite": {
+   "src": "/media/decor/icons/satellite.webp",
+   "w": 512,
+   "h": 512,
+   "sourceAlpha": true
+  },
+  "robot-arm-green": {
+   "src": "/media/decor/icons/robot-arm-green.webp",
+   "w": 512,
+   "h": 512,
+   "sourceAlpha": true
+  },
+  "satellite-green": {
+   "src": "/media/decor/icons/satellite-green.webp",
+   "w": 512,
+   "h": 512,
+   "sourceAlpha": true
+  },
+  "shield-pink": {
+   "src": "/media/decor/icons/shield-pink.webp",
+   "w": 512,
+   "h": 512,
+   "sourceAlpha": true
+  },
+  "ai-chip": {
+   "src": "/media/decor/icons/ai-chip.webp",
+   "w": 512,
+   "h": 512,
+   "sourceAlpha": true
+  },
+  "bulb": {
+   "src": "/media/decor/icons/bulb.webp",
+   "w": 512,
+   "h": 512,
+   "sourceAlpha": true
+  },
+  "web": {
+   "src": "/media/decor/icons/web.webp",
+   "w": 512,
+   "h": 512,
+   "sourceAlpha": true
+  },
+  "instagram": {
+   "src": "/media/decor/icons/instagram.webp",
+   "w": 512,
+   "h": 512,
+   "sourceAlpha": true
+  },
+  "linkedin": {
+   "src": "/media/decor/icons/linkedin.webp",
+   "w": 512,
+   "h": 512,
+   "sourceAlpha": true
+  },
+  "mail": {
+   "src": "/media/decor/icons/mail.webp",
+   "w": 512,
+   "h": 512,
+   "sourceAlpha": true
+  }
+ },
+ "pixel": {
+  "bee": {
+   "src": "/media/decor/pixel/bee.webp",
+   "w": 62,
+   "h": 53
+  },
+  "camera": {
+   "src": "/media/decor/pixel/camera.webp",
+   "w": 116,
+   "h": 97
+  },
+  "cat": {
+   "src": "/media/decor/pixel/cat.webp",
+   "w": 237,
+   "h": 182
+  },
+  "cd": {
+   "src": "/media/decor/pixel/cd.webp",
+   "w": 213,
+   "h": 213
+  },
+  "star": {
+   "src": "/media/decor/pixel/star.webp",
+   "w": 171,
+   "h": 160
+  },
+  "search": {
+   "src": "/media/decor/pixel/search.webp",
+   "w": 202,
+   "h": 203
+  },
+  "mouse": {
+   "src": "/media/decor/pixel/mouse.webp",
+   "w": 119,
+   "h": 127
+  },
+  "user": {
+   "src": "/media/decor/pixel/user.webp",
+   "w": 179,
+   "h": 168
+  },
+  "progress": {
+   "src": "/media/decor/pixel/progress.webp",
+   "w": 256,
+   "h": 27
+  },
+  "scrollbar": {
+   "src": "/media/decor/pixel/scrollbar.webp",
+   "w": 19,
+   "h": 254
+  }
+ },
+ "lights": [
+  {
+   "id": "R062",
+   "src": "/media/decor/lights/light-01.webp",
+   "w": 900,
+   "h": 900
+  },
+  {
+   "id": "R063",
+   "src": "/media/decor/lights/light-02.webp",
+   "w": 900,
+   "h": 900
+  },
+  {
+   "id": "R064",
+   "src": "/media/decor/lights/light-03.webp",
+   "w": 900,
+   "h": 900
+  },
+  {
+   "id": "R065",
+   "src": "/media/decor/lights/light-04.webp",
+   "w": 900,
+   "h": 900
+  },
+  {
+   "id": "R066",
+   "src": "/media/decor/lights/light-05.webp",
+   "w": 900,
+   "h": 900
+  },
+  {
+   "id": "R067",
+   "src": "/media/decor/lights/light-06.webp",
+   "w": 900,
+   "h": 900
+  },
+  {
+   "id": "R068",
+   "src": "/media/decor/lights/light-07.webp",
+   "w": 900,
+   "h": 900
+  },
+  {
+   "id": "R069",
+   "src": "/media/decor/lights/light-08.webp",
+   "w": 900,
+   "h": 900
+  },
+  {
+   "id": "R070",
+   "src": "/media/decor/lights/light-09.webp",
+   "w": 900,
+   "h": 900
+  },
+  {
+   "id": "R071",
+   "src": "/media/decor/lights/light-10.webp",
+   "w": 900,
+   "h": 900
+  },
+  {
+   "id": "R078",
+   "src": "/media/decor/lights/light-11.webp",
+   "w": 900,
+   "h": 900
+  },
+  {
+   "id": "R167",
+   "src": "/media/decor/lights/light-12.webp",
+   "w": 900,
+   "h": 839
+  },
+  {
+   "id": "R168",
+   "src": "/media/decor/lights/light-13.webp",
+   "w": 782,
+   "h": 864
+  },
+  {
+   "id": "R172",
+   "src": "/media/decor/lights/light-14.webp",
+   "w": 900,
+   "h": 180
+  },
+  {
+   "id": "R173",
+   "src": "/media/decor/lights/light-15.webp",
+   "w": 900,
+   "h": 802
+  },
+  {
+   "id": "R174",
+   "src": "/media/decor/lights/light-16.webp",
+   "w": 900,
+   "h": 900
+  },
+  {
+   "id": "R175",
+   "src": "/media/decor/lights/light-17.webp",
+   "w": 828,
+   "h": 900
+  },
+  {
+   "id": "R176",
+   "src": "/media/decor/lights/light-18.webp",
+   "w": 900,
+   "h": 900
+  },
+  {
+   "id": "R177",
+   "src": "/media/decor/lights/light-19.webp",
+   "w": 900,
+   "h": 900
+  },
+  {
+   "id": "R178",
+   "src": "/media/decor/lights/light-20.webp",
+   "w": 900,
+   "h": 585
+  },
+  {
+   "id": "R179",
+   "src": "/media/decor/lights/light-21.webp",
+   "w": 900,
+   "h": 900
+  },
+  {
+   "id": "R180",
+   "src": "/media/decor/lights/light-22.webp",
+   "w": 900,
+   "h": 900
+  },
+  {
+   "id": "R181",
+   "src": "/media/decor/lights/light-23.webp",
+   "w": 900,
+   "h": 433
+  },
+  {
+   "id": "R182",
+   "src": "/media/decor/lights/light-24.webp",
+   "w": 900,
+   "h": 428
+  },
+  {
+   "id": "R183",
+   "src": "/media/decor/lights/light-25.webp",
+   "w": 900,
+   "h": 838
+  },
+  {
+   "id": "R184",
+   "src": "/media/decor/lights/light-26.webp",
+   "w": 900,
+   "h": 639
+  },
+  {
+   "id": "R185",
+   "src": "/media/decor/lights/light-27.webp",
+   "w": 900,
+   "h": 459
+  },
+  {
+   "id": "R188",
+   "src": "/media/decor/lights/light-28.webp",
+   "w": 900,
+   "h": 900
+  }
+ ],
+ "brand": {
+  "hero-group": {
+   "src": "/media/brand/hero-group.webp",
+   "w": 1920,
+   "h": 1005
+  },
+  "one-name-one-legend": {
+   "src": "/media/brand/one-name-one-legend.webp",
+   "w": 1920,
+   "h": 730
+  },
+  "hero-crowd": {
+   "src": "/media/brand/hero-crowd.webp",
+   "w": 2048,
+   "h": 1176
+  }
+ },
+ "stickers": {
+  "Yosr Samaali": {
+   "src": "/media/stickers/yosr-samaali.webp",
+   "tag": "#ناري على ولدي",
+   "w": 640,
+   "h": 640
+  },
+  "Firas Salhi": {
+   "src": "/media/stickers/firas-salhi.webp",
+   "tag": "#عشيري",
+   "w": 640,
+   "h": 640
+  },
+  "Mimouna Med Aziz": {
+   "src": "/media/stickers/mimouna-med-aziz.webp",
+   "tag": "#C'est un Détail",
+   "w": 640,
+   "h": 640
+  },
+  "Adem Fennani": {
+   "src": "/media/stickers/adem-fennani.webp",
+   "tag": "#عندي إحتراز",
+   "w": 640,
+   "h": 651
+  }
+ }
+}

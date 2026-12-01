@@ -1,291 +1,322 @@
 "use client";
 
-import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ChevronDown, Cpu, Facebook, Globe, Instagram, Linkedin, Network, Trophy, Users, Calendar, MapPin } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { usePegasusReady } from "../components/pegasus-loader/PegasusLoader";
+import { useAfterIntro } from "../components/pegasus-loader/useAfterIntro";
 import SiteNav from "../components/navbar/EditorialNav";
-import Container from "../components/shared/Container";
-import Section from "../components/shared/Section";
-import SectionHeader from "../components/shared/SectionHeader";
-import ScrollReveal from "../components/shared/ScrollReveal";
-import StatCard from "../components/shared/StatCard";
-import GradientBlob from "../components/shared/GradientBlob";
-import Button from "../components/shared/Button";
-import NetworkCanvas from "../components/ui/NetworkCanvas";
-import UnitsDirectory from "../components/units/UnitsDirectory";
-import AwardsGallery from "../components/awards/AwardsGallery";
-import eventsData from "../assets/events.json";
+import Grainient from "../components/reactbits/Grainient";
+import GridMotion from "../components/reactbits/GridMotion";
+import MicroSlats from "../components/reactbits/MicroSlats";
+import FlexCarousel from "../components/reactbits/FlexCarousel";
+import Galaxy from "../components/reactbits/Galaxy";
+import TextPathMarquee from "../components/fx/TextPathMarquee";
+import TextReveal3D from "../components/fx/TextReveal3D";
+import Silk from "../components/reactbits/Silk";
+import DotGrid from "../components/reactbits/DotGrid";
+import InitiativeCards from "../components/home/InitiativeCards";
+import ChapterFolders from "../components/home/ChapterFolders";
+import EventsBrowser from "../components/home/EventsBrowser";
+import TeamSection from "../components/home/TeamSection";
+import FindUs from "../components/home/FindUs";
+import { awards } from "../data/awards";
+import { GRID_PHOTOS, REASONS, brand, icon, light } from "../components/home/homeData";
 import "./home.css";
 
-const STATS = [
-  { value: 315, suffix: "+", label: "Members", description: "Active student members across all chapters" },
-  { value: 8, suffix: "", label: "Chapters", description: "Technical and affinity chapters" },
-  { value: 170, suffix: "+", label: "Activities", description: "Workshops, competitions and events yearly" },
-  { value: 2017, suffix: "", label: "Founded", description: "Serving ESPRIT students since 2017" },
+// Darker IEEE tones (Dark Blue, deep IEEE Blue, Dark Red) so the photo reads through.
+const HERO_COLORS = ["#00142b", "#002855", "#00466e", "#5c0a1e"];
+const HERO_STATS = [
+  { v: "315+", l: "Members" },
+  { v: "6", l: "Chapters" },
+  { v: "2", l: "Groups" },
+  { v: "170+", l: "Activities / Year" },
 ];
+const SOCIALS = [
+  { href: "https://www.facebook.com/IEEEESPRIT", label: "Facebook", icon: icon("facebook") },
+  { href: "https://www.instagram.com/ieee.esprit.sb/", label: "Instagram", icon: icon("instagram") },
+  { href: "https://www.linkedin.com/company/ieee-esprit-sb/", label: "LinkedIn", icon: icon("linkedin") },
+];
+const AWARD_ITEMS = awards.map((a) => ({ src: a.image, alt: a.title, title: `${a.year} · ${a.title}` }));
+// Galaxy stars: IEEE Blue 50% tint, white, IEEE Blue and a little IEEE Red tint.
+const STAR_COLORS = ["#80b1cd", "#ffffff", "#00629b", "#dd8697"];
+const ease = [0.16, 1, 0.3, 1];
 
-const INITIATIVES = [
-  { icon: Cpu, title: "Technical Workshops", description: "Hands-on sessions in AI, embedded systems, software, robotics, and emerging technologies led by students and industry experts.", color: "#00629b" },
-  { icon: Trophy, title: "Competitions", description: "Hackathons, coding challenges, and engineering contests that push members to build, compete, and excel.", color: "#4089b4" },
-  { icon: Globe, title: "Community Impact", description: "Outreach, humanitarian technology, and initiatives that use engineering skills for real social good.", color: "#80b1cd" },
-  { icon: Network, title: "Professional Network", description: "Connections with IEEE Tunisia Section, Region 8, industry partners, and a global community of engineers.", color: "#80b1cd" },
-];
+function Reveal({ children, delay = 0, className = "", as: Tag = motion.div }) {
+  const reduceMotion = useReducedMotion();
+  return (
+    <Tag
+      className={className}
+      initial={reduceMotion ? false : { opacity: 0, y: 36 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 0.8, delay, ease }}
+    >
+      {children}
+    </Tag>
+  );
+}
 
-const REASONS = [
-  { icon: Network, title: "Regional Impact", description: "The largest student branch in the IEEE Tunisia Section and Region 8, with a track record of excellence and recognition.", color: "#00629b" },
-  { icon: Cpu, title: "Learn by Building", description: "From workshops to real projects, members gain practical skills across multiple technical domains and IEEE societies.", color: "#4089b4" },
-  { icon: Users, title: "A Driven Community", description: "Join hundreds of passionate students, collaborate across six chapters and two groups, and grow as an engineer and leader.", color: "#80b1cd" },
-];
+function SectionHead({ eyebrow, title, lede, align = "center" }) {
+  return (
+    <div className={`home-head home-head--${align}`}>
+      <Reveal><p className="home-eyebrow">{eyebrow}</p></Reveal>
+      <TextReveal3D text={title} className="home-title" />
+      {lede && <Reveal delay={0.15}><p className="home-lede">{lede}</p></Reveal>}
+    </div>
+  );
+}
 
 export default function Home() {
   usePegasusReady();
   const reduceMotion = useReducedMotion();
-  const featured = (Array.isArray(eventsData) ? eventsData : []).filter((e) => e.img).slice(0, 3);
+  // Heavy WebGL effects start only once the intro has finished.
+  const fx = useAfterIntro();
+  const enter = (delay) => ({
+    initial: reduceMotion ? false : { opacity: 0, y: 28 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.8, delay, ease },
+  });
 
   return (
     <>
       <SiteNav />
       <main id="main-content" className="home-main">
-        {/* Hero */}
-        <section className="home-hero">
-          <div className="home-hero__media" aria-hidden="true">
-            <div className="home-hero__photo" />
-            <div className="home-hero__shade" />
-            <NetworkCanvas />
-          </div>
-          <div aria-hidden="true" className="home-hero__grid mesh-grid" />
-          <GradientBlob color="accent" size="xl" className="home-hero__blob home-hero__blob--a" />
-          <GradientBlob color="blue" size="xl" className="home-hero__blob home-hero__blob--b" />
-          <GradientBlob color="violet" size="md" className="home-hero__blob home-hero__blob--c" />
-          <div aria-hidden="true" className="wash-vignette" />
+        {/* 1. Hero ------------------------------------------------------ */}
+        <section id="home" className="hero">
+          <img className="hero__photo" src={brand["hero-crowd"]?.src} alt="" aria-hidden="true" fetchPriority="high" />
+          {fx && <Grainient className="hero__gradient" colors={HERO_COLORS} speed={0.45} grainAmount={0.06} />}
+          <div className="hero__veil" aria-hidden="true" />
+          <img className="hero__flare" src={light(0)} alt="" aria-hidden="true" />
 
-          <motion.div
-            className="home-hero__socials"
-            initial={reduceMotion ? false : { opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.35 }}
-          >
-            <span className="home-hero__socials-line" aria-hidden="true" />
-            <a href="https://www.facebook.com/IEEE.ESPRIT.SB/" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)"><Facebook size={15} aria-hidden="true" /></a>
-            <a href="https://www.instagram.com/ieee.esprit.sb/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)"><Instagram size={15} aria-hidden="true" /></a>
-            <a href="https://www.linkedin.com/company/ieee-esprit-sb/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><Linkedin size={15} aria-hidden="true" /></a>
-          </motion.div>
-
-          <Container size="mid" className="home-hero__content">
-            <motion.p
-              className="home-hero__kicker"
-              initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.12 }}
-            >
-              <span className="home-hero__kicker-word home-hero__kicker-word--blue">One</span>{" "}
-              Name, One{" "}
-              <span className="home-hero__kicker-word home-hero__kicker-word--red">Legend</span>
-            </motion.p>
-
-            <motion.h1
-              className="home-hero__title"
-              initial={reduceMotion ? false : { opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.18 }}
-            >
-              <span className="home-hero__title-brand">IEEE ESPRIT</span>
-              <span className="home-hero__title-accent gradient-text"> STUDENT BRANCH</span>
+          <div className="hero__content">
+            <motion.p className="hero__kicker" {...enter(0.1)}>IEEE ESPRIT Student Branch</motion.p>
+            <motion.h1 className="hero__title" {...enter(0.2)}>
+              <span className="pill pill--blue">One</span> Name, One <span className="pill pill--red">Legend</span>
             </motion.h1>
-
-            <motion.p
-              className="home-hero__subtitle"
-              initial={reduceMotion ? false : { opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.26 }}
-            >
-              one of the largest student branch in the IEEE Tunisia Section and in Region 8. Founded in 2017, we empower ESPRIT students through six chapters, two groups, technical excellence, and community impact.
+            <motion.p className="hero__lede" {...enter(0.3)}>
+              One of the largest student branches in the IEEE Tunisia Section and in Region 8. Founded in 2017, we
+              empower ESPRIT students through six chapters, two groups, technical excellence, and community impact.
             </motion.p>
-
-            <motion.div
-              className="home-hero__actions"
-              initial={reduceMotion ? false : { opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.34 }}
-            >
-              <Button to="/about_us" variant="primary" glow>Discover Us <ArrowRight size={18} aria-hidden="true" /></Button>
-              <Button to="/events" variant="ghost">Explore Events</Button>
+            <motion.div className="hero__actions" {...enter(0.4)}>
+              <a href="#about" className="cta cta--primary">Discover Us <ArrowRight size={18} aria-hidden="true" /></a>
+              <a href="#events" className="cta cta--ghost">Explore Events</a>
             </motion.div>
-
-            <motion.div
-              className="home-hero__stats"
-              initial={reduceMotion ? false : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.5 }}
-            >
-              {[{ v: "315+", l: "Members" }, { v: "6", l: "Chapters" }, { v: "2", l: "Groups" }, { v: "170+", l: "Activities/Year" }].map((s) => (
-                <div key={s.l} className="home-hero__stat">
-                  <div className="home-hero__stat-value">{s.v}</div>
-                  <div className="home-hero__stat-label">{s.l}</div>
+            <motion.dl className="hero__stats" {...enter(0.55)}>
+              {HERO_STATS.map((s) => (
+                <div key={s.l} className="hero__stat">
+                  <dt>{s.l}</dt>
+                  <dd>{s.v}</dd>
                 </div>
               ))}
-            </motion.div>
-          </Container>
+            </motion.dl>
+          </div>
 
-          <motion.div
-            aria-hidden="true"
-            className="home-hero__scroll"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1 }}
-          >
-            <span className="home-hero__scroll-text">Scroll</span>
-            <ChevronDown size={16} className="home-hero__scroll-icon" />
-          </motion.div>
+          <motion.ul className="hero__socials" {...enter(0.7)}>
+            {SOCIALS.map((s) => (
+              <li key={s.label}>
+                <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`${s.label} (opens in a new tab)`}>
+                  <img src={s.icon} alt="" />
+                </a>
+              </li>
+            ))}
+          </motion.ul>
+        </section>
 
-          <div className="home-hero__marquee" aria-hidden="true">
-            <div className="marquee-track">
-              <span>Innovation <b>•</b> Leadership <b>•</b> Impact <b>•</b> Community <b>•</b> Excellence <b>•</b></span>
-              <span>Innovation <b>•</b> Leadership <b>•</b> Impact <b>•</b> Community <b>•</b> Excellence <b>•</b></span>
-            </div>
+        {/* 2. Values on a wave ------------------------------------------- */}
+        <TextPathMarquee className="home-wave" words={["Innovation", "Leadership", "Impact", "Community", "Excellence"]} />
+
+        {/* 3. What we do -------------------------------------------------- */}
+        <section id="about" className="build">
+          <div className="build__wall" aria-hidden="true">
+            {fx && <GridMotion items={GRID_PHOTOS} rows={5} aspectRatio={1.55} gap={14} radius={22} angle={-10} speed={20} dim={0.55} />}
+            <div className="build__wall-veil" />
+          </div>
+          <div className="build__intro">
+            <SectionHead
+              eyebrow="What we do"
+              title="Building the Future Together"
+              lede="A full ecosystem of learning, building, and competing, designed to turn ESPRIT students into engineers who lead with impact."
+            />
+          </div>
+          <div className="home-container build__cards">
+            <InitiativeCards />
           </div>
         </section>
 
-        {/* Stats */}
-        <Section tone="deep" wash="top">
-          <Container>
-            <div className="home-stats-grid">
-              {STATS.map((stat, i) => (
-                <ScrollReveal key={stat.label} delay={i * 0.1} className="h-full">
-                  <StatCard {...stat} className="h-full" />
-                </ScrollReveal>
-              ))}
-            </div>
-          </Container>
-        </Section>
-
-        {/* Initiatives */}
-        <Section>
-          <Container>
-            <ScrollReveal>
-              <SectionHeader
-                chip="What We Do"
-                title="Building the Future Together"
-                subtitle="A full ecosystem of learning, building, and competing — designed to turn ESPRIT students into engineers who lead with impact."
-                className="home-section-header"
-              />
-            </ScrollReveal>
-            <div className="home-initiatives-grid">
-              {INITIATIVES.map((item, i) => {
-                const Icon = item.icon;
-                return (
-                  <ScrollReveal key={item.title} delay={i * 0.1} className="h-full">
-                    <div className="glass home-initiative-card card-hover" style={{ borderColor: `${item.color}22` }}>
-                      <div className="home-initiative-card__icon" style={{ background: `${item.color}18` }}>
-                        <Icon size={24} style={{ color: item.color }} aria-hidden="true" />
-                      </div>
-                      <h3 className="home-initiative-card__title">{item.title}</h3>
-                      <p className="home-initiative-card__desc">{item.description}</p>
-                    </div>
-                  </ScrollReveal>
-                );
-              })}
-            </div>
-          </Container>
-        </Section>
-
-        {/* Why */}
-        <Section tone="deep" wash="bottom-right">
-          <Container>
-            <ScrollReveal>
-              <SectionHeader
-                chip="Why IEEE ESPRIT SB"
+        {/* 4. Why us -------------------------------------------------------- */}
+        <section className="why">
+          <div className="why__slats" aria-hidden="true">
+            {fx && <MicroSlats color="#00629b" backgroundColor="#030a17" glintColor="#80b1cd" preset="tide" />}
+          </div>
+          <div className="home-container why__layout">
+            <div className="why__intro">
+              <SectionHead
+                align="left"
+                eyebrow="Why IEEE ESPRIT SB"
                 title="Where Ambition Meets Opportunity"
-                subtitle="More than a student branch — a community, a launchpad, and a place to grow your technical and leadership potential."
-                className="home-section-header"
+                lede="More than a student branch: a community, a launchpad, and a place to grow your technical and leadership potential."
               />
-            </ScrollReveal>
-            <div className="home-why-grid">
-              {REASONS.map((item, i) => {
-                const Icon = item.icon;
-                return (
-                  <ScrollReveal key={item.title} delay={i * 0.12} className="h-full">
-                    <div className="glass home-why-card card-hover">
-                      <div className="home-why-card__line" style={{ color: item.color }} aria-hidden="true" />
-                      <div className="home-why-card__icon" style={{ background: `${item.color}15` }}>
-                        <Icon size={28} style={{ color: item.color }} aria-hidden="true" />
-                      </div>
-                      <h3 className="home-why-card__title">{item.title}</h3>
-                      <p className="home-why-card__desc">{item.description}</p>
-                    </div>
-                  </ScrollReveal>
-                );
-              })}
             </div>
-          </Container>
-        </Section>
+            <ol className="why__list">
+              {REASONS.map((r, i) => (
+                <Reveal key={r.title} as={motion.li} className="why__item" delay={i * 0.12}>
+                  <span className="why__num" aria-hidden="true">0{i + 1}</span>
+                  {r.gem && <img className="why__gem" src={r.gem} alt="" aria-hidden="true" />}
+                  <h3 className="why__title">{r.title}</h3>
+                  <p className="why__text">{r.description}</p>
+                </Reveal>
+              ))}
+            </ol>
+          </div>
+        </section>
 
-        {/* Featured Events */}
-        {featured.length > 0 && (
-          <Section>
-            <Container>
-              <div className="home-events-head">
-                <ScrollReveal>
-                  <SectionHeader chip="Latest Events" title="From Workshops to the Big Stage" subtitle="Real events. Real impact. Real community." align="left" />
-                </ScrollReveal>
-                <ScrollReveal direction="left">
-                  <Link href="/events" className="home-events-all">
-                    View all events <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
-                </ScrollReveal>
-              </div>
-              <div className="home-events-grid">
-                {featured.map((event, i) => (
-                  <ScrollReveal key={`${event.title}-${i}`} delay={i * 0.1} className="h-full">
-                    <Link href="/events" className="glass home-event-card card-hover">
-                      <div className="home-event-card__img-wrap">
-                        <img src={`/assets/events/${event.img}`} alt={event.title} loading="lazy" className="home-event-card__img" />
-                        <div className="home-event-card__img-overlay" />
-                        <span className="home-event-card__cat">{event.category || "Event"}</span>
-                      </div>
-                      <div className="home-event-card__body">
-                        <div className="home-event-card__meta">
-                          <span><Calendar size={12} aria-hidden="true" /> {event.date || event.dateLabel || ""}</span>
-                          <span><MapPin size={12} aria-hidden="true" /> {event.location}</span>
-                        </div>
-                        <h3 className="home-event-card__title">{event.title}</h3>
-                        <p className="home-event-card__desc">{event.description || "Details coming soon."}</p>
-                      </div>
-                    </Link>
-                  </ScrollReveal>
-                ))}
-              </div>
-            </Container>
-          </Section>
-        )}
+        {/* 5. Events (all events, search, filters, pages) --------------- */}
+        <section id="events" className="home-section latest">
+          <div className="latest__silk" aria-hidden="true">
+            {fx && (
+              <Silk
+                color="#0a2c52"
+                sheenColor="#80b1cd"
+                speed={3}
+                scale={1.1}
+                noiseIntensity={0.8}
+                sheen={0.35}
+                glow={0.25}
+                rotation={0.3}
+                mouseInteraction={false}
+                clickRipple={false}
+              />
+            )}
+          </div>
+          <div className="home-container latest__inner">
+            <SectionHead align="left" eyebrow="Events" title="From Workshops to the Big Stage" lede="Real events. Real impact. Real community. Search every event we have organized." />
+            <EventsBrowser />
+          </div>
+        </section>
 
-        {/* Units */}
-        <div id="home-units" className="bg-surface">
-          <UnitsDirectory />
-        </div>
+        {/* 6. Chapters ------------------------------------------------------ */}
+        <section id="units" className="home-section chapters">
+          <div className="home-container">
+            <SectionHead
+              eyebrow="Chapters & groups"
+              title="Six Chapters, Two Groups, One Branch"
+              lede="Open a folder to meet a chapter: what it does, its numbers, and where to follow it."
+            />
+            <ChapterFolders />
+          </div>
+        </section>
 
-        {/* Awards */}
-        <div id="home-awards" className="bg-surface-deep">
-          <AwardsGallery />
-        </div>
+        {/* 7. Executive Committee ------------------------------------------ */}
+        <section id="team" className="home-section team-section">
+          <div className="team-section__dots" aria-hidden="true">
+            {fx && (
+              <DotGrid
+                dotSize={4}
+                gap={22}
+                baseColor="#0a1d33"
+                activeColor="#80b1cd"
+                proximity={150}
+                glow={0.6}
+                clickShock={false}
+              />
+            )}
+          </div>
+          <div className="home-container team-section__inner">
+            <TeamSection
+              intro={
+                <SectionHead
+                  align="left"
+                  eyebrow="Executive Committee"
+                  title="The Team Behind the Branch"
+                  lede="Meet the officers leading IEEE ESPRIT Student Branch this year. Reach out to any of us directly."
+                />
+              }
+            />
+          </div>
+        </section>
 
-        {/* CTA */}
-        <Section tone="deep">
-          <GradientBlob color="accent" size="lg" className="home-cta-blob home-cta-blob--a" />
-          <GradientBlob color="blue" size="lg" className="home-cta-blob home-cta-blob--b" />
-          <Container size="reading" className="home-cta">
-            <ScrollReveal>
-              <span className="chip">Join the Community</span>
-              <h2 className="home-cta__title">Ready to Make an Impact?</h2>
-              <p className="home-cta__text">Become part of the largest IEEE student branch in Tunisia and Region 8. Learn, build, compete, and grow with us.</p>
-              <div className="home-cta__actions">
-                <Button href="https://www.facebook.com/IEEE.ESPRIT.SB/" variant="primary" glow>Get in Touch <ArrowRight size={18} aria-hidden="true" /></Button>
-                <Button to="/units" variant="ghost">Explore Units</Button>
-              </div>
-            </ScrollReveal>
-          </Container>
-        </Section>
+        {/* 8. Awards -------------------------------------------------------- */}
+        <section id="awards" className="home-section awards-flex">
+          <div className="home-container">
+            <SectionHead
+              eyebrow="Awards & recognition"
+              title="A Track Record of Excellence"
+              lede="Recognition from the IEEE Tunisia Section and Region 8."
+            />
+          </div>
+          <div className="awards-flex__stage">
+            {/* Gentler than the default "liquid" look: the "arch" preset with
+                half the bend, little colour fringing and no wheel capture,
+                so the page keeps scrolling normally over it. */}
+            {fx && (
+              <FlexCarousel
+                items={AWARD_ITEMS}
+                preset="arch"
+                intro="fade"
+                cardHeight={0.56}
+                gap={18}
+                radius={24}
+                bend={0.16}
+                reach={0.3}
+                dispersion={0.08}
+                squeeze={0.1}
+                autoplay
+                interval={5}
+                captureWheel={false}
+              />
+            )}
+          </div>
+          <p className="awards-flex__hint">Drag, or use the ← → keys</p>
+        </section>
+
+        {/* 9. Find us ----------------------------------------------------------- */}
+        <section id="contact" className="home-section">
+          <div className="home-container">
+            <FindUs
+              intro={
+                <SectionHead
+                  align="left"
+                  eyebrow="Find us"
+                  title="We're Located in ESPRIT, Obviously!"
+                  lede="Check if we're neighbours!"
+                />
+              }
+            />
+          </div>
+        </section>
+
+        {/* 10. Call to action ------------------------------------------------ */}
+        <section className="home-section closing">
+          <div className="closing__galaxy" aria-hidden="true">
+            {fx && (
+              <Galaxy
+                starColors={STAR_COLORS}
+                density={1.2}
+                glowIntensity={0.4}
+                twinkleIntensity={0.4}
+                starSpeed={0.4}
+                rotationSpeed={0.06}
+                mouseRepulsion
+                repulsionStrength={1.5}
+                clickWarp={false}
+                transparent
+              />
+            )}
+          </div>
+          <div className="home-container closing__inner">
+            <SectionHead
+              eyebrow="Join the community"
+              title="Ready to Make an Impact?"
+              lede="Become part of the largest IEEE student branch in Tunisia and Region 8. Learn, build, compete, and grow with us."
+            />
+            <Reveal delay={0.2} className="hero__actions">
+              <a href="https://www.facebook.com/IEEEESPRIT" target="_blank" rel="noopener noreferrer" className="cta cta--primary">
+                Get in Touch <ArrowRight size={18} aria-hidden="true" />
+              </a>
+              <a href="#units" className="cta cta--ghost">Explore Units</a>
+            </Reveal>
+          </div>
+        </section>
       </main>
     </>
   );

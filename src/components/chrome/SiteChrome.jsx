@@ -1,6 +1,6 @@
 "use client";
 
-import Cursor from "./Cursor";
+import SplashCursorLayer from "./SplashCursorLayer";
 import "./SiteChrome.css";
 
 export default function SiteChrome() {
@@ -22,7 +22,7 @@ export default function SiteChrome() {
       </div>
       <div className="vignette-overlay" aria-hidden="true" />
       <div className="grain-overlay" aria-hidden="true" />
-      <Cursor />
+      <SplashCursorLayer />
     </>
   );
 }

@@ -6,7 +6,6 @@ import PegasusLoader from "../components/pegasus-loader/PegasusLoader";
 import { bootstrapScript } from "../components/pegasus-loader/policy";
 import SiteChrome from "../components/chrome/SiteChrome";
 import SiteFooter from "../components/chrome/SiteFooter";
-import BackgroundFX from "../components/shared/BackgroundFX";
 
 import { OG_IMAGE } from "../lib/siteMeta";
 
@@ -70,7 +69,6 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <PegasusLoader>
-          <BackgroundFX />
           <SiteChrome />
           <div className="page-shell">
             {children}
