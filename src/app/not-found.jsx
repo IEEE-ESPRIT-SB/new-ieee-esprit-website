@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { PegasusPageReady } from "../components/pegasus-loader/PegasusLoader";
 import "./not-found.css";
 
 const SUGGESTIONS = [
@@ -21,7 +20,6 @@ export const metadata = {
 export default function NotFound() {
   return (
     <main className="notfound">
-      <PegasusPageReady />
       <p className="notfound__code">404</p>
       <h1 className="notfound__title">This page has drifted out of orbit</h1>
       <p className="notfound__copy">

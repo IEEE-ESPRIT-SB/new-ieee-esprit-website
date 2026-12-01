@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from "react";
 import GradientWaves from "../reactbits/GradientWaves";
-import { useAfterIntro } from "../pegasus-loader/useAfterIntro";
+import { useAfterPaint } from "../fx/useAfterPaint";
 
 /** Gradient Waves rolling behind the footer content, below the horizon rim. */
 export default function FooterWaves() {
-  const ready = useAfterIntro();
+  const ready = useAfterPaint();
   const [motionOk, setMotionOk] = useState(false);
   useEffect(() => {
     setMotionOk(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
